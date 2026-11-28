@@ -62,6 +62,9 @@ h1{font-family:var(--display);font-weight:900;color:var(--gold);font-size:38px;l
 .sub{font-family:var(--display);font-style:italic;color:var(--parch);opacity:.85;margin:8px 0 18px;font-size:17px}
 .rules{color:var(--parch);font-size:15px;line-height:1.5;margin-bottom:18px;text-align:left}
 .rules b{color:var(--gold)}
+.rules-h{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.rules-p{margin:2px 0 8px}
+.rules-p:last-child{margin-bottom:0}
 .big{font-family:var(--display);font-size:64px;font-weight:900;color:var(--gold);line-height:1;margin:6px 0}
 .tag{display:inline-block;background:var(--wood);border:2px solid var(--oak);border-radius:999px;padding:4px 12px;
   font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--parch);margin:4px 2px}
@@ -133,10 +136,11 @@ button.ghost{background:none;color:var(--parch);box-shadow:none;border:2px solid
     <h1>Milk Bottle Knockdown</h1>
     <div class="sub">A Broom &amp; Blade carnival booth</div>
     <div class="rules">
-      <b>Drag</b> a ball up and <b>flick</b> it at the milk bottles. You get <b>20 balls</b>.<br>
-      A soft flick hits <b>low</b>, a <b>hard</b> flick hits high. Too soft falls short.<br>
-      Every bottle knocked <b>off the shelf</b>: <b>1</b>. Knocked over but still on the shelf doesn't count.<br>
-      Clear a pyramid with <b>one ball</b>: <b>+5 CLEAN KNOCK</b> (two balls: +2). One bottle is secretly <b>golden</b>: <b>5</b>. Clear all <b>three</b> pyramids (the lamps light up): <b>+10 FULL SHELF</b>.
+      <div class="rules-h">How to play</div>
+      <p class="rules-p"><b>Drag</b> a ball up and <b>flick</b> it at the milk bottles. A soft flick hits <b>low</b>, and a <b>hard</b> flick hits high. You get <b>20 balls</b>.</p>
+      <div class="rules-h">How to score</div>
+      <p class="rules-p">Every bottle you knock <b>off the shelf</b> is worth <b>1 point</b>. A bottle that tips over but stays on the shelf doesn't count. One bottle is secretly <b>golden</b> and worth <b>5</b>.</p>
+      <p class="rules-p">Knock down a whole pyramid with <b>one ball</b> for 5 bonus points, or with two balls for 2. Clear all <b>three</b> pyramids for <b>10</b> more.</p>
     </div>
     <div id="best" class="tag">Best: 0 pts</div>
     <button id="play">Throw a ball</button>

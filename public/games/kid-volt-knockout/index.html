@@ -114,6 +114,7 @@
   .how li { padding-left: 16px; position: relative; }
   .how li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 6px; height: 6px; background: var(--volt); }
   .how b { color: var(--text); }
+  .lbl { font-size: 11px; letter-spacing: .24em; color: var(--cyan); text-align: left; margin: 0 0 -5px; font-weight: 400; }
   .go {
     font-size: 22px; font-weight: 700; letter-spacing: .14em; padding: 14px 0; border-radius: 14px; cursor: pointer;
     border: 3px solid var(--volt); background: var(--volt); color: var(--ink); box-shadow: 0 5px 0 #7a6200;
@@ -226,14 +227,19 @@
     <div class="meta" id="tMeta"></div>
     <p id="tBlurb"></p>
   </div>
+  <h2 class="lbl">HOW TO PLAY</h2>
   <ul class="how">
-    <li>A <b>sparkle</b> marks where he's open. Punch that spot during his wind-up to <b>counter</b>.</li>
-    <li>He hits <b>on the beat</b>. Jabs: dodge, duck or block. Uppercuts: <b>dodge</b>. Every fighter's big move has its own answer.</li>
-    <li>Counters charge <b>SUPER</b>. When he's dizzy, hit him as he sways back to center.</li>
+    <li><b>Dodge</b>, <b>duck</b> or <b>block</b> his punches. Uppercuts smash through a block, so dodge those.</li>
+    <li>A <b>sparkle</b> shows where he's open. Punch that spot while he winds up to <b>counter</b> him.</li>
+    <li>Counters charge your <b>SUPER</b>. Tap it to throw a huge punch.</li>
+  </ul>
+  <h2 class="lbl">HOW TO WIN</h2>
+  <ul class="how">
+    <li>Knock him down <b>three times</b> before the clock runs out. The faster you win, the better your grade.</li>
   </ul>
   <button class="go" id="startBtn">FIGHT</button>
-  <div class="fine keys">Keyboard: A / D dodge · S duck · W block · J / K jab · N / M body · Space super</div>
-  <div class="fine" id="bestLine">3 knockdowns = TKO · beat the clock</div>
+  <div class="fine keys">On a keyboard, use A and D to dodge, S to duck, W to block, J and K to jab, N and M to punch low, and Space for SUPER.</div>
+  <div class="fine" id="bestLine"></div>
 </div>
 
 <div id="pause" class="ov" hidden>
@@ -242,7 +248,7 @@
   <button class="go" id="resumeBtn">RESUME</button>
   <div class="row"><button class="ghost" id="soundBtn">SOUND: ON</button><button class="ghost" id="restartBtn">RESTART</button></div>
   <button class="ghost" id="quitBtn">BACK TO THE LADDER</button>
-  <div class="fine">Keyboard: A / D dodge · S duck · W block · J / K jab · N / M body · Space super</div>
+  <div class="fine">On a keyboard, use A and D to dodge, S to duck, W to block, J and K to jab, N and M to punch low, and Space for SUPER.</div>
 </div>
 
 <div id="result" class="ov" hidden>
@@ -1314,7 +1320,7 @@
   function addFlow(n) {
     var before = G.flow;
     G.flow = Math.min(5, G.flow + n);
-    if (G.flow >= 3 && before < 3) showTip("flow", "<b>FLOW x3!</b> Keep reading him without getting hit to go <b>ON FIRE</b>.");
+    if (G.flow >= 3 && before < 3) showTip("flow", "<b>FLOW x3!</b> Keep dodging and countering without getting hit. At x5 you are <b>ON FIRE</b> and punch faster.");
     if (G.flow === 5 && before < 5) { pop("ON FIRE!", 60, 26, 45, 2, 1.2); cheer(0.2, 1.2); }
   }
   function addSuper(v) {
@@ -1496,7 +1502,7 @@
     if (nx) nextBtn.textContent = "NEXT: " + nx.short;
     againBtn.textContent = o.win ? "FIGHT AGAIN" : "REMATCH";
     againBtn.className = nextBtn.hidden ? "go" : "ghost";
-    document.getElementById("rNext").innerHTML = o.win ? (nx ? "NEXT ON THE ROOFTOP: " + nx.name : "THE ROOFTOP BELT IS YOURS") : "TIP: " + LOSE_TIPS[stageIx];
+    document.getElementById("rNext").innerHTML = o.win ? (nx ? "UP NEXT: " + nx.name : "THE ROOFTOP BELT IS YOURS") : "TIP: " + LOSE_TIPS[stageIx];
     document.getElementById("result").hidden = false;
   }
   var LOSE_TIPS = [
@@ -2456,7 +2462,7 @@
     document.getElementById("tMeta").textContent = FT.meta;
     document.getElementById("tBlurb").textContent = FT.blurb;
     var b2 = loadBest();
-    document.getElementById("bestLine").textContent = (b2 === null ? "3 knockdowns = TKO · beat the clock" : "BEST KO TIME " + fmtClock(b2));
+    document.getElementById("bestLine").textContent = (b2 === null ? "" : "YOUR FASTEST WIN: " + fmtClock(b2));
   }
   function toTitle() {
     G.mode = "title"; G.paused = false; if (AC && AC.state === "suspended") AC.resume();
