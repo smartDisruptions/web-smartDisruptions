@@ -62,6 +62,9 @@ h1{font-family:var(--display);font-weight:900;color:var(--gold);font-size:38px;l
 .sub{font-family:var(--display);font-style:italic;color:var(--parch);opacity:.85;margin:8px 0 18px;font-size:17px}
 .rules{color:var(--parch);font-size:15px;line-height:1.5;margin-bottom:18px;text-align:left}
 .rules b{color:var(--gold)}
+.rules-h{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.rules-p{margin:2px 0 8px}
+.rules-p:last-child{margin-bottom:0}
 .big{font-family:var(--display);font-size:64px;font-weight:900;color:var(--gold);line-height:1;margin:6px 0}
 .tag{display:inline-block;background:var(--wood);border:2px solid var(--oak);border-radius:999px;padding:4px 12px;
   font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--parch);margin:4px 2px}
@@ -133,11 +136,11 @@ button.ghost{background:none;color:var(--parch);box-shadow:none;border:2px solid
     <h1>Ring Toss</h1>
     <div class="sub">A Broom &amp; Blade carnival booth</div>
     <div class="rules">
-      <b>Drag</b> a ring up and <b>flick</b> it at the bottles. You get <b>30 rings</b>.<br>
-      A soft flick lands up front, a <b>hard</b> flick reaches the back.<br>
-      Front row <b>2</b> · then <b>3</b> · <b>4</b> · back row <b>5</b>. The <b>golden bottle</b> is worth <b>10</b>.<br>
-      One ring per bottle. <b>Bonuses:</b> fill a <b>row</b> (+5× its value), a <b>column</b> (+15), all <b>four corners</b> (+20).<br>
-      Ring <b>every bottle</b> for a <b>BLACKOUT</b>: the round ends in style, +50, and +5 for every ring you didn't need.
+      <div class="rules-h">How to play</div>
+      <p class="rules-p"><b>Drag</b> a ring up and <b>flick</b> it at the bottles. A soft flick lands up front, and a <b>hard</b> flick reaches the back. You get <b>30 rings</b>.</p>
+      <div class="rules-h">How to score</div>
+      <p class="rules-p">A front-row bottle is worth <b>2 points</b>. Each row back is worth one more, up to <b>5</b> in the back row. The <b>golden bottle</b> is worth <b>10</b>.</p>
+      <p class="rules-p">Ring a whole <b>row</b>, a whole <b>column</b> or all <b>four corners</b> for bonus points. Ring <b>every bottle</b> for a <b>BLACKOUT</b> and the biggest bonus of all.</p>
     </div>
     <div id="best" class="tag">Best: 0 pts</div>
     <button id="play">Toss a ring</button>

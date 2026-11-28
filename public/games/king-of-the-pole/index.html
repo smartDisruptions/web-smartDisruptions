@@ -449,6 +449,9 @@ input[type="range"]:focus-visible::-webkit-slider-thumb, .sl.held input[type="ra
 .m-opt { flex: 1; min-width: 0; height: 40px; padding: 0 6px; border: 0; border-radius: 9px; background: none; font: 700 14px/1 var(--ui); color: var(--dim); white-space: nowrap; }
 .m-opt[aria-checked="true"] { background: rgba(255,255,255,.14); color: var(--text); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
 .m-note { margin: -4px 0 0; font: 500 12.5px/1.4 var(--ui); color: var(--dim); }
+.m-how { display: grid; gap: 6px; }
+.m-how .m-lab { margin: 4px 0 0; }
+.m-how .m-note { margin: 0; font-size: 14px; color: var(--text); }
 .m-bar { position: sticky; top: calc(-1 * (var(--st) + 14px)); z-index: 2; display: flex; align-items: center; gap: 6px; margin: calc(-1 * (var(--st) + 14px)) -6px 0; padding: calc(var(--st) + 10px) 0 8px; background: linear-gradient(180deg, rgba(9,11,19,.98) 70%, rgba(9,11,19,0)); }
 .m-bar h2 { margin: 0; font: 900 21px/1 var(--ui); }
 .m-back { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.07); display: grid; place-items: center; }
@@ -711,7 +714,7 @@ body.st-on #panel.full { background: rgb(12,15,24); }
         <div class="tug" aria-label="Rope: who it is winding for"><span class="tl tk"><b id="hTK">0.0</b><span class="k">Kage</span></span><div class="tbar" aria-hidden="true"><i id="hTugK"></i><i id="hTugY"></i></div><span class="tl ty"><span class="k">You</span><b id="hTY">0.0</b></span></div>
       </div>
     </div>
-    <div id="hint" role="status"><span id="hintText">Swipe the ball</span></div>
+    <div id="hint" role="status"><span id="hintText">Swipe the ball to hit it</span></div>
     <div id="energy">
       <div id="eKage" class="eg ek" role="img" aria-label="Kage's energy" data-st="fill">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="20"/><circle id="eKageR" class="fl" cx="24" cy="24" r="20" pathLength="100" transform="rotate(-90 24 24)"/><path class="ic" d="M14.5 34.5 Q18.5 17.5 34.5 12.5 Q24.5 20.5 19.5 35.5 Z"/></svg>
@@ -6501,12 +6504,12 @@ function createEnergy() {
 
 const SUPERS = [ // the setting's value is the index. Colours as fire.js's: core, body, edge, glow
   { key: 'signature', name: 'Signature', word: '' }, // Raijin or Shadow cut: energy.js and fx.js draw them, as before
-  { key: 'swerve', name: 'Swerve', word: 'SWERVE!', core: '#eafff8', mid: '#36f2b4', outer: '#0d9474', glow: '#2be0b0', hint: 'Swerve! It cuts in' },
+  { key: 'swerve', name: 'Swerve', word: 'SWERVE!', core: '#eafff8', mid: '#36f2b4', outer: '#0d9474', glow: '#2be0b0', hint: 'Swerve! It curves in' },
   { key: 'spike', name: 'Spike', word: 'SPIKE!', core: '#fff0f2', mid: '#ff4b6e', outer: '#b0102e', glow: '#ff3358', hint: 'Spike! Hit it first' },
-  { key: 'phantom', name: 'Phantom', word: 'PHANTOM!', core: '#f6f2ff', mid: '#b9a6ff', outer: '#6a4fd8', glow: '#a88cff', hint: 'Watch its shadow 👻' },
-  { key: 'decoys', name: 'Decoys', word: 'DECOYS!', core: '#ffffff', mid: '#d5d9e3', outer: '#7c8395', glow: '#c9cfdd', hint: 'Decoys! Follow the rope' },
+  { key: 'phantom', name: 'Phantom', word: 'PHANTOM!', core: '#f6f2ff', mid: '#b9a6ff', outer: '#6a4fd8', glow: '#a88cff', hint: 'Phantom! Watch its shadow 👻' },
+  { key: 'decoys', name: 'Decoys', word: 'DECOYS!', core: '#ffffff', mid: '#d5d9e3', outer: '#7c8395', glow: '#c9cfdd', hint: 'Decoys! The real ball is on the rope' },
   { key: 'slip', name: 'Slip', word: 'SLIP!', core: '#f9ffe8', mid: '#c4ff4d', outer: '#5fae12', glow: '#b5ff3a', hint: 'Slip! Swing again' },
-  { key: 'warp', name: 'Warp', word: 'WARP!', core: '#f2feff', mid: '#2ef2ff', outer: '#ff2bd6', glow: '#7ff6ff', hint: 'Warp! Wait for it' }, // a glitch: cyan split from magenta
+  { key: 'warp', name: 'Warp', word: 'WARP!', core: '#f2feff', mid: '#2ef2ff', outer: '#ff2bd6', glow: '#7ff6ff', hint: 'Warp! Wait for it to blink back' }, // a glitch: cyan split from magenta
   { key: 'zap', name: 'Zap', word: 'ZAP!', core: '#ffffff', mid: '#ffe94d', outer: '#3a7bff', glow: '#9fdcff', hint: 'Zap! Lightning ⚡', down: 'ZAPPED!' }, // a bolt: yellow-white on electric blue
   { key: 'wind', name: 'Wind', word: 'GUST!', core: '#ffffff', mid: '#c4f7ff', outer: '#2fa7b8', glow: '#9ff0ff', hint: 'Whirlwind! Down you go 🌪️', down: 'BLOWN AWAY!' },
   { key: 'stomp', name: 'Stomp', word: 'STOMP!', core: '#fff3d6', mid: '#ffb347', outer: '#8a5a2b', glow: '#ffc670', hint: 'Stomp! Feel the quake 💥', down: 'STOMPED!' }, // earth and dust
@@ -15661,10 +15664,22 @@ function createMenu(doc, opts) {
       btn('m-btn', 'Create your character', () => { makeFrom = 'home'; show('make'); }));
     if (opts.onDev) acts.appendChild(btn('m-btn', 'Dev settings', () => opts.onDev()));
     s.appendChild(acts);
+    s.appendChild(howTo());
     s.appendChild(seg('Mode', ['Versus', 'Time trial'], () => (CFG.match.opponent > 0 ? 0 : 1), (i) => { CFG.match.opponent = i === 0 ? 1 : 0; changed(); }, 'm-mode'));
     s.appendChild(seg('Graphics', ['Auto', 'Low', 'Medium', 'High'], () => Math.round(CFG.gfx.quality), (i) => { CFG.gfx.quality = i; changed(); }, 'm-gfx'));
     s.appendChild(el('p', 'm-note', 'Low is for older phones. Auto lowers the resolution by itself if the game ever runs slow.'));
     return s;
+  }
+  // the directions, for a player: how to play and how to win, each a full sentence (Josh, 2026-11-28: "Nothing is labeled")
+  function howTo() {
+    const fine = typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches; // a mouse
+    const w = el('div', 'm-how');
+    w.append(el('h2', 'm-lab', 'How to play'),
+      el('p', 'm-note', (fine ? 'Flick the mouse through the ball' : 'Swipe through the ball') + ' to hit it when it is on your half of the court.'),
+      el('p', 'm-note', 'Every hit charges your special ⚡. When it is full, swipe a curve ' + (fine ? 'or press E' : 'or tap ⚡') + ' to use it.'),
+      el('h2', 'm-lab', 'How to win'),
+      el('p', 'm-note', 'Wind the rope all the way around the pole before your opponent does to win the round. Win enough rounds to win the match.'));
+    return w;
   }
   // the story: Start the story, or Continue story and New story (which asks twice: it starts again from the first morning)
   function storyCard() {
@@ -15712,7 +15727,7 @@ function createMenu(doc, opts) {
   function arcade() {
     const s = el('div', 'm-scr m-pick m-arc');
     s.appendChild(bar('Arcade', () => show('home')));
-    s.appendChild(el('p', 'm-lead', 'Pick who you play as. Then beat everyone from the story, one match each, in the order you meet them, up to Yuji and Rei.'));
+    s.appendChild(el('p', 'm-lead', 'Pick who you play as. Then win one match against each player in order, all the way up to Yuji and Rei.'));
     const grid = el('div', 'm-grid');
     grid.setAttribute('role', 'list'); grid.setAttribute('aria-label', 'Play the arcade as');
     for (let i = 0; i < ROSTER.length; i++) {
@@ -15741,7 +15756,7 @@ function createMenu(doc, opts) {
       const yi = Math.round(CFG.roster.you);
       grid.querySelectorAll('.m-card').forEach((c) => { const on = +c.dataset.i === yi; c.classList.toggle('is-you', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       const L = arcadeLadder(rosterEntry('you').key);
-      lh.textContent = L.length + ' matches, in the story\'s order';
+      lh.textContent = L.length + ' matches, in order';
       row.textContent = '';
       L.forEach((st, n) => {
         const e = ROSTER[ROSTER_BY[st.key]], li = el('li', 'm-step');
@@ -15934,7 +15949,7 @@ function createMenu(doc, opts) {
     const head = el('div', 'm-title');
     if (o.clear) {
       head.append(el('div', 'm-kick', 'Arcade clear'), el('h1', '', 'King of the Pole'));
-      s.append(head, fig, el('p', 'm-lead', nameOf(you) + ' beat all ' + o.of + ', the whole story, up to Rei.'));
+      s.append(head, fig, el('p', 'm-lead', nameOf(you) + ' beat all ' + o.of + ', all the way up to Rei.'));
     } else {
       head.append(el('div', 'm-kick', 'Match ' + o.stage + ' of ' + o.of), el('h1', '', e.name + ' wins'));
       s.append(head, fig, el('p', 'm-lead', 'Take them on again, or stop here.'));
@@ -16281,9 +16296,9 @@ function createMenu(doc, opts) {
   }
 
   function hintText() {
-    if (!vs()) return 'Swipe the ball';
+    if (!vs()) return 'Swipe the ball to hit it';
     if (versus.state !== 'ready') return null;
-    return versus.snap.server === 'you' ? 'Your serve · swipe up' : oppName() + ' serves';
+    return versus.snap.server === 'you' ? 'Your serve! Swipe up' : oppName() + ' serves';
   }
 
   // a fresh ball: the start of a round. Against Kage it hangs on the server's half (the rope tied on that side of the pole).
@@ -16707,7 +16722,7 @@ function createMenu(doc, opts) {
     audio.fire('won');
     if (k === 'you') {
       const tap = (CFG.energy.trigger | 0) !== 0 ? (coarse ? ' or tap' : ' or press F') : ''; // the flame by your ring takes a tap when the ring does
-      audio.vibrate([20, 30, 20]); ui.hint(fire.fireball ? 'Fireball! Curve ↻' + tap + ' 🔥' : 'Special! Curve ↻' + tap + ' ⚡'); hintUntil = now + 2400;
+      audio.vibrate([20, 30, 20]); ui.hint(fire.fireball ? 'Fireball! Swipe a ↻ curve' + tap + ' 🔥' : 'Special! Swipe a ↻ curve' + tap + ' ⚡'); hintUntil = now + 2400;
     }
     if (!roundEnd) kage.onVolley(k === 'you' ? 'lost' : 'won'); // at a round's end he has his own words
   }
@@ -16719,9 +16734,9 @@ function createMenu(doc, opts) {
   // how to use a full bar, by the trigger setting and the device
   function readyHint() {
     const m = CFG.energy.trigger | 0;
-    if (m === 1) return coarse ? 'Special ready · tap ⚡' : 'Special ready · press E';
-    if (m === 2) return coarse ? 'Curve ↺ or tap ⚡' : 'Curve ↺ or press E ⚡';
-    return 'Curve ↺ to unleash ⚡';
+    if (m === 1) return coarse ? 'Special ready! Tap ⚡' : 'Special ready! Press E';
+    if (m === 2) return coarse ? 'Swipe a ↺ curve or tap ⚡' : 'Swipe a ↺ curve or press E ⚡';
+    return 'Special ready! Swipe a ↺ curve ⚡';
   }
 
   // the special button (or E), when the trigger setting allows a tap: arm a full bar, or disarm it again
@@ -16729,7 +16744,7 @@ function createMenu(doc, opts) {
     audio.unlock();
     if (!vs() || !energy.tapOn || versus.state === 'wound' || !energy.full('you')) return false;
     if (holeYou()) { // a black hole is held, not armed: by itself (the hint says so), or by this tap
-      if (CFG.legends.hole.auto > 0) { ui.hint('Black hole holds · it waits for ' + oppName() + ' 🕳️'); hintUntil = performance.now() + 1600; audio.vibrate(8); return true; }
+      if (CFG.legends.hole.auto > 0) { ui.hint('Your black hole is waiting for ' + oppName() + '\'s special 🕳️'); hintUntil = performance.now() + 1600; audio.vibrate(8); return true; }
       const h = legends.hold('you');
       audio.energy(h ? 'arm' : 'disarm'); audio.vibrate(h ? 18 : 8);
       return h;
@@ -16742,7 +16757,7 @@ function createMenu(doc, opts) {
   function specialNotReady() {
     if (!vs() || versus.state === 'wound') return;
     const n = Math.max(1, Math.ceil((1 - energy.snap.you) * hitsToFill('you') - 1e-6));
-    ui.hint('Charging · ' + n + (n === 1 ? ' more hit' : ' more hits') + ' ⚡'); hintUntil = performance.now() + 1500;
+    ui.hint(n + (n === 1 ? ' more hit' : ' more hits') + ' to charge it ⚡'); hintUntil = performance.now() + 1500;
     audio.vibrate(6);
   }
   // F, on a keyboard: arm the power-up a fire volley won you (or disarm it again)
