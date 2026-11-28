@@ -8,7 +8,8 @@
  * no sixth tab). You play a game and you press play on a video, so one word
  * covers both, and a switch under the top bar moves between the two rooms
  * (PlayRooms.tsx). A wide window has room for both words, so the header
- * names each one.
+ * names each one. The 3D models (/models) joined as a third room in
+ * November 2026: you pick them up and play with them.
  *
  * What I Built left the nav in October 2026, when its page was folded into
  * About (the work), so About took the last tab: on a phone it is Josh's
@@ -32,6 +33,7 @@ export const NAV: NavItem[] = [
   { href: '/learn', label: 'Learn', short: 'Learn', tab: true },
   { href: '/games', label: 'Arcade', short: 'Play', tab: true },
   { href: '/videos', label: 'Videos', short: 'Videos', tab: false },
+  { href: '/models', label: 'Models', short: 'Models', tab: false },
   { href: '/content', label: 'About', short: 'About', tab: true },
 ];
 
@@ -72,11 +74,12 @@ export function sectionOf(segment: string | null): string {
 }
 
 /**
- * Sections that are a room inside another section's phone tab. Videos lives
- * in the Play tab, whose own address is the Arcade's.
+ * Sections that are a room inside another section's phone tab. Videos and
+ * the 3D models live in the Play tab, whose own address is the Arcade's.
  */
 const ROOM_OF: Record<string, string> = {
   '/videos': '/games',
+  '/models': '/games',
 };
 
 /** The phone tab a section lights: its own, or the tab it is a room of. */
