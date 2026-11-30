@@ -10208,7 +10208,9 @@ function createFinale(doc) {
 //          sil: { name: pose fields }               silhouettes to bake (optional),  tint: true  keep the scratch canvas,
 //          box: { head, torso, back: [x0, y0, x1, y1] }  where each part's art lies, if not the rig's own boxes (a kid's puffs or
 //                                                   braids reach outside them: roster.js); back: null for none }
-// colors may also carry fistB / fistBS (the back hand, if not the front's), armW and legW (thicker limbs: Big Ben's).
+// colors may also carry fistB / fistBS (the back hand, if not the front's), armW and legW (thicker limbs: Big Ben's), and handed:
+// the two hands' colours belong to the hands, not to front and back (Milo's bandaged hand), so a kid facing the other way
+// (mir -1: the whole body is mirrored, and what was the front hand is now the back one) swaps them.
 // The rig reads colors as it draws, so a look whose wearer changes (roster.js) changes it in place.
 
 const NINJA = {
@@ -10339,21 +10341,25 @@ function createNinja(doc, look) {
     ctx.save(); headFrame(ctx, P); look.tails(H, ctx, P); ctx.restore(); // the tails ride the head, behind everything
     if (art.back) blit(ctx, art.back);
     const aw = C.armW || 15, hk = 9.5 * (aw / 15), across = P.bFront > 0.5; // a thicker arm, a bigger hand (Big Ben's)
+    // each hand's colours: a handed look (Milo's bandage) keeps them on their own hand when he turns round, or the bandage jumped
+    // from one hand to the other every time he turned to face the ball (Josh, 2026-11-30: "Milo's glove switches between his hands")
+    const sw = C.handed && P.mir < 0;
+    const fC = sw ? C.fistB || C.fist : C.fist, fS = sw ? C.fistBS || C.fistS : C.fistS, bC = sw ? C.fist : C.fistB, bS = sw ? C.fistS : C.fistBS;
     // the back arm is behind the body, unless it reaches across in front of it (Akira's cross: Josh, 2026-10-23, "His hand should
     // cross in front of him, not behind him"), when it is drawn after the head, under the front arm
-    if (!across) fist(ctx, P.bx, P.by, hk, limb(ctx, N.SH_B.x, N.SH_B.y, P.bx, P.by, P.bBend, C.armB, aw), C.fistB, C.fistBS);
+    if (!across) fist(ctx, P.bx, P.by, hk, limb(ctx, N.SH_B.x, N.SH_B.y, P.bx, P.by, P.bBend, C.armB, aw), bC, bS);
     leg(ctx, N.HIP_B.x, N.HIP_B.y, P.rax, P.ray, P.rknee, C.legB); leg(ctx, N.HIP_F.x, N.HIP_F.y, P.lax, P.lay, P.lknee, C.legF);
     shoe(ctx, P.rax, P.ray, P.rrot); shoe(ctx, P.lax, P.lay, P.lrot);
     blit(ctx, art.torso);
     ctx.save(); headFrame(ctx, P); blit(ctx, art.heads[P.face] || art.heads.open); ctx.restore();
-    if (across) fist(ctx, P.bx, P.by, hk, limb(ctx, N.SH_B.x, N.SH_B.y, P.bx, P.by, P.bBend, C.armB, aw), C.fistB, C.fistBS);
+    if (across) fist(ctx, P.bx, P.by, hk, limb(ctx, N.SH_B.x, N.SH_B.y, P.bx, P.by, P.bBend, C.armB, aw), bC, bS);
     if (P.smear > 0.05) { // a strike: a ghost of the arm, in the look's colour, behind the fist
       ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.5 * P.smear * (look.smearA ? look.smearA() : 1);
       ctx.beginPath(); ctx.moveTo(P.sx0, P.sy0); ctx.lineTo(P.fx, P.fy);
       ctx.strokeStyle = C.smear; ctx.lineWidth = 22; ctx.stroke();
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     }
-    fist(ctx, P.fx, P.fy, hk + 2 * P.smear, limb(ctx, N.SH_F.x, N.SH_F.y, P.fx, P.fy, P.fBend, C.armF, aw));
+    fist(ctx, P.fx, P.fy, hk + 2 * P.smear, limb(ctx, N.SH_F.x, N.SH_F.y, P.fx, P.fy, P.fBend, C.armF, aw), fC, fS);
   }
   function frame(ctx, kx, ky, P) {
     ctx.setTransform(kx, 0, 0, ky, 0, 0);
@@ -14170,7 +14176,9 @@ function castLook(draw, accent, faces) {
   const torso = img(Ly.torso, tb), back = bb ? img(Ly.back, bb) : null;
   const put = (g, im, b) => { if (im && im.complete && im.naturalWidth > 0) g.drawImage(im, b[0], b[1], b[2] - b[0], b[3] - b[1]); };
   return {
-    colors: Object.assign({}, Ly.colors, { smear: accent, ghost: accent }),
+    // handed: one hand bare and the other not (Milo's bandage), so the rig keeps each on its own hand when the kid turns round
+    // (ninja.js). Two covered hands (Noah's sleeves) differ only in shade, front and back, and stay as they are
+    colors: Object.assign({}, Ly.colors, { smear: accent, ghost: accent, handed: (Ly.colors.fist === Ly.colors.skin) !== ((Ly.colors.fistB || Ly.colors.fist) === Ly.colors.skin) }),
     heads: faces,
     box: { head: hb, torso: tb, back: bb },
     key: () => (got >= want ? 1 : 0), // rebaked once, when every layer has come in
