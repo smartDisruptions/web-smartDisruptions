@@ -108,12 +108,12 @@ export default function SiteHeader() {
             type="button"
             onClick={() => window.dispatchEvent(new Event('sd:palette'))}
             className="group flex h-10 items-center gap-2 rounded-full border border-border px-2.5 text-text-secondary transition-colors hover:border-[var(--sd-border-strong)] hover:text-text-primary sm:px-3"
-            aria-label="Search"
           >
             <IconSearch size={19} />
-            {/* The visible word and the name agree ("Search"), so a voice-control
-                user can say what they see; ⌘K is a hint, kept out of the name. */}
-            <span className="hidden text-sm sm:inline">Search</span>
+            {/* The button's name is its word, "Search", so a voice-control user
+                can say what they see. On a phone the word is for screen readers
+                only; ⌘K is a hint, kept out of the name. */}
+            <span className="sr-only text-sm sm:not-sr-only">Search</span>
             <kbd
               aria-hidden="true"
               className="hidden rounded-md border border-border px-1.5 py-0.5 font-sans text-[0.7rem] text-text-secondary xl:inline"
