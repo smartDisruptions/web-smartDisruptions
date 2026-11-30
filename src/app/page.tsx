@@ -1,9 +1,16 @@
+import type { Metadata } from 'next';
 import HeroScene from '@/components/home/hero/HeroScene';
 import HeroSeam from '@/components/home/HeroSeam';
 import DojoMap from '@/components/home/DojoMap';
 import AboutTeaser from '@/components/home/AboutTeaser';
 import CTASection from '@/components/home/CTASection';
 import '@/components/home/home.css';
+
+// The root layout's title, words and share card are the home page's own;
+// this adds the canonical the root can't carry (every page would inherit it).
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 // The newest notes, the reel of builds and the Market Storm panel moved to
 // the work (now /apps) in October 2026. The four doors are Apps, Learn,

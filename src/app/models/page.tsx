@@ -6,13 +6,14 @@ import { models, modelFile, totals } from '@/data/models';
 import PlayRooms from '@/components/nav/PlayRooms';
 import Viewer from './Viewer';
 import './models.css';
+import { metaDescription } from '@/lib/metaDescription';
 
 const TITLE = '3D Models — SmartDisruptions';
 const DESCRIPTION = `${totals.models} 3D models from a game I am building, on a turntable you can walk around. Play their moves, then take each one apart to see what a 3D model is made of, how these were made with AI tools, and what each one cost.`;
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: DESCRIPTION,
+  description: metaDescription(DESCRIPTION),
   alternates: { canonical: '/models' },
   ...shareMeta({ title: TITLE, description: DESCRIPTION, path: '/models' }),
 };
