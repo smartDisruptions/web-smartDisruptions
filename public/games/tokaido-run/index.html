@@ -259,7 +259,9 @@ h1 .l3::after { content: ''; position: absolute; left: 104%; bottom: .2em; width
 .tgl[aria-pressed="false"] .x { opacity: 1; }
 .tgl[aria-pressed="false"] .w { opacity: 0; }
 .t-bot { position: absolute; left: var(--pl); right: var(--pr); bottom: var(--pb); display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.2vmin, 18px); }
-.go { position: relative; display: inline-flex; align-items: center; gap: .5em; padding: .58em 1.5em .52em; border-radius: 999px; font: 400 clamp(20px, 5.4vmin, 30px)/1 var(--display); color: var(--paper); background: var(--red); border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink), 0 10px 26px rgba(232, 67, 42, .35); animation: goPulse 1.5s ease-in-out infinite; }
+/* bold (synthesised: Dela Gothic One has one weight) so the label counts as large text on a phone, where it is under 24px:
+   paper on --red is 3.5:1, which only large text may be (WCAG 1.4.3) */
+.go { position: relative; display: inline-flex; align-items: center; gap: .5em; padding: .58em 1.5em .52em; border-radius: 999px; font: 700 clamp(20px, 5.4vmin, 30px)/1 var(--display); color: var(--paper); background: var(--red); border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink), 0 10px 26px rgba(232, 67, 42, .35); animation: goPulse 1.5s ease-in-out infinite; }
 .go kbd { font-size: .55em; }
 .go::after { content: ''; position: absolute; inset: -9px; border-radius: inherit; border: 2px solid rgba(246, 210, 122, .8); opacity: 0; animation: goRing 1.5s ease-out infinite; }
 @keyframes goPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.055); } }
