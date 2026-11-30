@@ -6,11 +6,12 @@ import {
   ESCAPE_ROOM_SLUGS,
 } from '@/data/apps';
 import { videos } from '@/data/videos';
+import { models } from '@/data/models';
 import RoomLink from './RoomLink';
 
 /**
- * The Play tab's two rooms: the Arcade (things you play) and Videos (things
- * you press play on). This strip sits right under the top bar on both pages,
+ * The Play tab's rooms: the Arcade (things you play), Videos (things you
+ * press play on) and Models (things you pick up and turn around). This strip sits right under the top bar on both pages,
  * the way a phone app splits one tab in two, and switches between them.
  *
  * It is two links, not two tabs: each room is its own page with its own
@@ -47,6 +48,14 @@ const ROOMS = [
     one: 'video',
     many: 'videos',
   },
+  {
+    id: 'models',
+    href: '/models',
+    name: 'Models',
+    kanji: '形',
+    one: 'model',
+    many: 'models',
+  },
 ] as const;
 type RoomId = (typeof ROOMS)[number]['id'];
 
@@ -69,6 +78,7 @@ export default function PlayRooms({
   const count: Record<RoomId, number> = {
     arcade: GAMES,
     videos: videos.length,
+    models: models.length,
   };
   const here = ROOMS.findIndex((r) => r.id === current);
   return (

@@ -103,6 +103,13 @@ export function GET() {
       x: 'video videos music song lofi film films short movie animation shader code generative trailer trailers game showcase model benchmark compare claude opus 5.5 fable 5.2 keep the light on learn again lyrics 186,282 speed of light three against four fox moon rose window one drop escapement kiru tether ball slap champion',
     },
     {
+      t: '3D Models',
+      u: '/models',
+      k: 'Page',
+      d: 'Game characters, weapons and props on a turntable, taken apart and explained',
+      x: '3d model models animation animations character rig skeleton bones mesh triangles texture paint viewer turntable rotate lantern district oni kappa tengu yokai keeper bow katana shotgun godot blender tripo mixamo how it was made',
+    },
+    {
       t: 'About Josh',
       u: '/about-me',
       k: 'Page',
