@@ -151,7 +151,9 @@ const nextConfig: NextConfig = {
         },
         // King of the Pole: tetherball against the kids from the story, one
         // file in public/games (the vault's Tools/tether-ball, built with
-        // --prod), and its fourteen music tracks are scripts beside it in
+        // `--site public/games/king-of-the-pole`: the --prod game under its
+        // site name, with its canonical and share card), and its fourteen
+        // music tracks are scripts beside it in
         // music/, each fetched when it is about to play. Real files are served
         // before this rewrite runs, so they need no rule of their own.
         {
