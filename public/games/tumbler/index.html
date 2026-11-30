@@ -154,7 +154,7 @@ body.land .wbtns .btn{font-size:11px;height:46px;letter-spacing:.14em;padding:0 
 #doors.in-l{animation:floorL .34s cubic-bezier(.2,.8,.3,1)}#doors.in-r{animation:floorR .34s cubic-bezier(.2,.8,.3,1)}
 @keyframes floorL{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes floorR{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
-.door.off{display:none}
+.dcell{flex:1 1 0;min-width:0;max-width:84px;display:flex}.dcell.off{display:none}
 #floors{display:flex;justify-content:center;gap:6px;width:min(372px,100%);margin-bottom:-6px}
 .ftab{appearance:none;-webkit-appearance:none;flex:1 1 0;min-width:0;height:46px;padding:0 4px;border:1px solid rgba(201,162,79,.45);border-radius:3px;background:linear-gradient(180deg,rgba(25,24,29,.85),rgba(9,9,11,.9));
   color:#a8916a;font-family:var(--deco);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
@@ -231,7 +231,7 @@ body.land #btnNext{height:48px;font-size:13px}
   </div>
   <div id="tip" aria-live="polite"></div>
   <div id="plaque" class="live" role="status">
-    <div class="pblock"><span class="lbl">Tumblers</span><div class="pins" aria-label="Rings the ball can reach"><i></i><i></i><i></i><i></i></div></div>
+    <div class="pblock"><span class="lbl">Tumblers</span><div class="pins" role="img" aria-label="Rings the ball can reach"><i></i><i></i><i></i><i></i></div></div>
     <div class="pdiv"></div>
     <div class="pblock"><span class="lbl">Turns</span><b id="turnN">0</b><span class="lbl sm" id="parN">Par 3</span></div>
   </div>
@@ -1323,11 +1323,11 @@ let FLOOR=Math.floor(SEL/PER),swiped=false;
 function buildSelect(){const row=$('doors');row.innerHTML='';
   $('floors').innerHTML=FLOORS.slice(0,Math.ceil(LEVELS.length/PER)).map((f,k)=>'<button class="ftab" role="tab" data-f="'+k+'"><b>'+f[0]+'</b><span>'+f[1]+'</span></button>').join('');
   [...document.querySelectorAll('.ftab')].forEach(t=>t.addEventListener('click',()=>{audioInit();SFX.ui();goFloor(+t.dataset.f)}));
-  LEVELS.forEach((L,n)=>{const b=document.createElement('button');b.className='door';b.dataset.n=n;b.setAttribute('role','listitem');
+  LEVELS.forEach((L,n)=>{const c=document.createElement('div');c.className='dcell';c.setAttribute('role','listitem');const b=document.createElement('button');b.className='door';b.dataset.n=n;
     b.innerHTML='<span class="dface">'+doorSVG(n)+LOCK_SVG+'</span><span class="dnum">'+(n+1)+'</span>'+miniStars(0);
     b.addEventListener('click',()=>{if(swiped)return;audioInit();if(n>=PROG.open){SFX.held();haptic([8,40,8]);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}else SFX.ui();
       if(SEL===n&&n<PROG.open){enterLevel(n);return}SEL=n;refreshSelect()});
-    row.appendChild(b)});
+    c.appendChild(b);row.appendChild(c)});
   // swipe the row of doors to change floor
   let sx=null,sy=0;row.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;swiped=false});
   row.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
@@ -1341,7 +1341,7 @@ function refreshSelect(){
   if(SEL>=LEVELS.length)SEL=0;FLOOR=Math.floor(SEL/PER);
   [...document.querySelectorAll('.ftab')].forEach((t,k)=>{t.setAttribute('aria-selected',String(k===FLOOR));t.classList.toggle('shut',k*PER>=PROG.open);
     t.setAttribute('aria-label','Floor '+(k+1)+', '+FLOORS[k][1]+', vaults '+(k*PER+1)+' to '+Math.min(LEVELS.length,k*PER+PER))});
-  [...document.querySelectorAll('.door')].forEach((b,n)=>{const L=LEVELS[n],open=n<PROG.open;b.classList.toggle('off',Math.floor(n/PER)!==FLOOR);b.classList.toggle('locked',!open);b.classList.toggle('sel',n===SEL);
+  [...document.querySelectorAll('.door')].forEach((b,n)=>{const L=LEVELS[n],open=n<PROG.open;b.parentNode.classList.toggle('off',Math.floor(n/PER)!==FLOOR);b.classList.toggle('locked',!open);b.classList.toggle('sel',n===SEL);
     b.querySelector('.ms').outerHTML=miniStars(PROG.best[n]);
     b.setAttribute('aria-label',L.name+(L.room?', '+L.room:'')+(open?', '+PROG.best[n]+' of 3 stars':', locked'));b.setAttribute('aria-pressed',String(n===SEL))});
   const L=LEVELS[SEL],open=SEL<PROG.open;

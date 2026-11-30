@@ -2,14 +2,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { apps, ARCADE_ARCHIVE_SLUGS, type App } from '@/data/apps';
 import Kanji from '@/components/brand/Kanji';
+import { shareMeta } from '@/lib/shareCard';
 import Cabinets from '../Cabinets';
 import '../arcade.css';
 
+const DESCRIPTION =
+  "The Arcade's older cabinets, both still free to play: a cloth simulator and chores turned into a game.";
+
 export const metadata: Metadata = {
-  title: 'Arcade archive',
-  description:
-    "The Arcade's older cabinets, both still free to play: a cloth simulator and chores turned into a game.",
+  title: 'Arcade archive — SmartDisruptions',
+  description: DESCRIPTION,
   alternates: { canonical: '/games/archive' },
+  ...shareMeta({ title: 'Arcade archive', description: DESCRIPTION, path: '/games/archive' }),
 };
 
 /**

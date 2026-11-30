@@ -76,10 +76,12 @@ function allowedOrigin(origin: string | null): boolean {
   ) {
     return true;
   }
-  // This project's Vercel preview deployments
+  // This project's Vercel preview deployments. Both ends are pinned: the
+  // project's name in front and the team's slug at the back, so another
+  // Vercel account's web-smart-disruptions-anything.vercel.app doesn't pass.
   return (
     origin.startsWith('https://web-smart-disruptions-') &&
-    origin.endsWith('.vercel.app')
+    origin.endsWith('-smartdisruptions-projects.vercel.app')
   );
 }
 
@@ -146,16 +148,23 @@ function ensureSchema(sql: NeonQueryFunction<false, false>): Promise<void> {
 
 const TOO_MANY = 'Too many attempts — try again later.';
 const BROKEN = 'Something went wrong — try again in a minute.';
+// Not a blip a minute will fix: the site isn't set up to take signups.
+const PAUSED = 'Signups are paused right now. Please check back soon.';
 
 export async function POST(request: Request) {
   if (!allowedOrigin(request.headers.get('origin'))) {
     return NextResponse.json({ error: 'Forbidden.' }, { status: 403 });
   }
 
-  let body: { email?: string; source?: string; company?: string };
+  let body: { email?: unknown; source?: unknown; company?: unknown };
   try {
     body = await request.json();
   } catch {
+    return NextResponse.json({ error: 'Invalid request.' }, { status: 400 });
+  }
+  // Valid JSON that isn't an object (null, a number, a list) used to throw
+  // below and come back as a 500.
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return NextResponse.json({ error: 'Invalid request.' }, { status: 400 });
   }
 
@@ -164,7 +173,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const email = (body.email ?? '').trim().toLowerCase();
+  const email = (typeof body.email === 'string' ? body.email : '').trim().toLowerCase();
   if (!EMAIL_RE.test(email) || email.length > 320) {
     return NextResponse.json(
       { error: 'That does not look like an email address.' },
@@ -172,7 +181,8 @@ export async function POST(request: Request) {
     );
   }
 
-  const source = SOURCES.has(body.source ?? '') ? body.source! : 'site';
+  const source =
+    typeof body.source === 'string' && SOURCES.has(body.source) ? body.source : 'site';
 
   const ip = limitKey(
     request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown',
@@ -184,7 +194,7 @@ export async function POST(request: Request) {
   const url = process.env.DATABASE_URL;
   if (!url) {
     console.error('[subscribe] DATABASE_URL is not set — signups are failing');
-    return NextResponse.json({ error: BROKEN }, { status: 503 });
+    return NextResponse.json({ error: PAUSED }, { status: 503 });
   }
 
   try {

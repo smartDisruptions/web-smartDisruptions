@@ -125,6 +125,7 @@ export default function PaletteDialog({ open, onClose }: { open: boolean; onClos
               }
             }}
             placeholder="Search notes, reports, builds, games…"
+            aria-label="Search the site"
             className="h-16 w-full bg-transparent text-[1.05rem] outline-none placeholder:text-text-secondary focus-visible:outline-none"
             role="combobox"
             aria-expanded="true"
@@ -137,6 +138,16 @@ export default function PaletteDialog({ open, onClose }: { open: boolean; onClos
             esc
           </kbd>
         </div>
+        {/* Says how many things matched, so a screen reader hears the list
+            change as you type (the list itself is silent until you arrow
+            into it). Empty until there is a query. */}
+        <p role="status" className="sr-only">
+          {q.trim() && items.length
+            ? results.length
+              ? `${results.length} ${results.length === 1 ? 'result' : 'results'}`
+              : 'No results'
+            : ''}
+        </p>
         <ul id="sd-palette-list" role="listbox" className="max-h-[min(60vh,480px)] overflow-y-auto overscroll-contain p-2">
           {results.length === 0 && (
             <li className="px-4 py-10 text-center text-sm text-text-secondary">

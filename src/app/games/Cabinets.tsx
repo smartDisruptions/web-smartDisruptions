@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { App } from '@/data/apps';
 import { builtHref } from '@/data/projects';
+import { CABINET_SIZES, screenSrcSet } from './screens';
 
 /**
  * A room of arcade cabinets. The Arcade's front room (/games) and its archive
@@ -91,9 +92,11 @@ export default function Cabinets({
                       name link instead. */}
                   <Link href={href} className="arc-screen" tabIndex={-1} aria-hidden="true">
                     <span className="arc-screen-in">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- small static thumbnails, sized by the screen box */}
+                      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized screens (./screens), sized by the screen box */}
                       <img
                         src={game.thumbnailUrl}
+                        srcSet={screenSrcSet(game.thumbnailUrl)}
+                        sizes={CABINET_SIZES}
                         alt={`${game.name} screenshot`}
                         width={800}
                         height={420}

@@ -90,6 +90,8 @@
     border: 2px solid var(--line); background: rgba(18,14,44,.85); color: var(--mute);
     font-size: 12px; display: flex; align-items: center; justify-content: center; padding: 0;
   }
+  /* The pause sign, drawn rather than typed ("II"), so the button's only name is "Pause". */
+  #pauseBtn .pz { width: 4px; height: 8px; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; }
 
   .ov {
     position: fixed; inset: 0; z-index: 10; box-sizing: border-box; overflow-y: auto; touch-action: pan-y;
@@ -194,25 +196,25 @@
 <canvas id="sides" aria-hidden="true"></canvas>
 <div id="app">
   <div class="pad" id="padL">
-    <button class="btn hi" data-act="jabL" data-key="J" aria-label="Left jab">JAB<small>LEFT · HIGH</small></button>
-    <button class="btn lo" data-act="bodyL" data-key="N" aria-label="Left body blow">BODY<small>LEFT · LOW</small></button>
+    <button class="btn hi" data-act="jabL" data-key="J" aria-label="Jab left, high (J)">JAB <small>LEFT · HIGH</small></button>
+    <button class="btn lo" data-act="bodyL" data-key="N" aria-label="Body left, low (N)">BODY <small>LEFT · LOW</small></button>
     <button class="btn mv" data-act="dodgeL" data-key="A" aria-label="Dodge left">&#9664; DODGE</button>
   </div>
   <div id="center">
     <div id="stage">
       <canvas id="screen"></canvas>
       <div id="tip" hidden></div>
-      <button id="pauseBtn" aria-label="Pause">II</button>
+      <button id="pauseBtn" aria-label="Pause"><span class="pz" aria-hidden="true"></span></button>
     </div>
     <div class="pad" id="padM">
       <button class="btn sup" id="superBtn" data-act="super" data-key="SPACE" aria-label="Super punch">SUPER<span class="pips"><span class="pip"><i></i></span><span class="pip"><i></i></span><span class="pip"><i></i></span></span></button>
-      <button class="btn blk" data-act="block" data-key="W" aria-label="Block (hold)">BLOCK<small>HOLD</small></button>
+      <button class="btn blk" data-act="block" data-key="W" aria-label="Block, hold (W)">BLOCK <small>HOLD</small></button>
       <button class="btn mv" data-act="duck" data-key="S" aria-label="Duck">DUCK &#9660;</button>
     </div>
   </div>
   <div class="pad" id="padR">
-    <button class="btn hi" data-act="jabR" data-key="K" aria-label="Right jab">JAB<small>RIGHT · HIGH</small></button>
-    <button class="btn lo" data-act="bodyR" data-key="M" aria-label="Right body blow">BODY<small>RIGHT · LOW</small></button>
+    <button class="btn hi" data-act="jabR" data-key="K" aria-label="Jab right, high (K)">JAB <small>RIGHT · HIGH</small></button>
+    <button class="btn lo" data-act="bodyR" data-key="M" aria-label="Body right, low (M)">BODY <small>RIGHT · LOW</small></button>
     <button class="btn mv" data-act="dodgeR" data-key="D" aria-label="Dodge right">DODGE &#9654;</button>
   </div>
 </div>
@@ -2452,8 +2454,9 @@
       var b = document.createElement("button");
       b.className = "rung" + (n === stageIx ? " sel" : "") + (n < prog ? " done" : "");
       b.disabled = n > prog;
-      b.innerHTML = "<b>" + (n < prog ? "&#10003;" : n + 1) + "</b><span>" + (n > prog ? "LOCKED" : f.short) + "</span>";
-      b.setAttribute("aria-label", "Stage " + (n + 1) + (n > prog ? ", locked" : ": " + f.name));
+      b.innerHTML = "<b>" + (n < prog ? "&#10003;" : n + 1) + "</b> <span>" + (n > prog ? "LOCKED" : f.short) + "</span>";
+      // Named by what the rung shows (the number and the word under it), so voice control can say it.
+      b.setAttribute("aria-label", "Stage " + (n + 1) + ", " + (n > prog ? "locked" : f.short + (n < prog ? ", won" : "")));
       b.addEventListener("click", function () { setStage(n); refreshTitle(); });
       ladderEl.appendChild(b);
     });

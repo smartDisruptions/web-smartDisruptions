@@ -3,12 +3,17 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Kiru from '@/components/kiru/Kiru';
 import Kanji, { Seal } from '@/components/brand/Kanji';
+import { shareMeta } from '@/lib/shareCard';
 import './privacy.css';
+
+const DESCRIPTION =
+  'What this site collects (very little), what I do with it (send you new builds if you asked for them), and how to be removed (just ask).';
 
 export const metadata: Metadata = {
   title: 'Privacy — SmartDisruptions',
-  description:
-    'What this site collects (very little), what I do with it (send you new builds if you asked for them), and how to be removed (just ask).',
+  description: DESCRIPTION,
+  alternates: { canonical: '/privacy' },
+  ...shareMeta({ title: 'Privacy', description: DESCRIPTION, path: '/privacy' }),
 };
 
 // Plain-language privacy page. Everything stated here must stay TRUE of the

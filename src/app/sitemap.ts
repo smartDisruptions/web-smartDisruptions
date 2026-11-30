@@ -71,6 +71,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.4,
     },
+    // The Moon Pearl, the first escape room (a single-file game like these).
+    {
+      url: `${BASE}/games/the-moon-pearl`,
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
     {
       url: `${BASE}/games/moondrift`,
       changeFrequency: 'monthly',

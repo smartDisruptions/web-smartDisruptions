@@ -396,6 +396,9 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
                         alt=""
                         width={280}
                         height={280}
+                        // Most of the shelf is scrolled off to the side, so
+                        // its pictures wait until they come near (~115 KB).
+                        loading="lazy"
                         decoding="async"
                       />
                       <span>{m.name}</span>

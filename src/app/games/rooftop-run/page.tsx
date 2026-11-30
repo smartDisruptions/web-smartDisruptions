@@ -2,13 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import RooftopCabinet from '../RooftopCabinet';
 import MarketFX from '../MarketFX';
+import { shareMeta } from '@/lib/shareCard';
 import '../arcade.css';
 
+const DESCRIPTION =
+  'Kiru runs the rooftops of his town: six levels, each timed to its own song, and six ways to move through them. It plays right here on the page.';
+
 export const metadata: Metadata = {
-  title: "Kiru's Rooftop Run",
-  description:
-    'Kiru runs the rooftops of his town: six levels, each timed to its own song, and six ways to move through them. It plays right here on the page.',
+  title: "Kiru's Rooftop Run — SmartDisruptions",
+  description: DESCRIPTION,
   alternates: { canonical: '/games/rooftop-run' },
+  ...shareMeta({ title: "Kiru's Rooftop Run", description: DESCRIPTION, path: '/games/rooftop-run' }),
 };
 
 /**

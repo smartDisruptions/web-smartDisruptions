@@ -110,7 +110,7 @@ h2 span { font-size: .5em; color: var(--muted); letter-spacing: .2em; margin-lef
 .info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .name h3 { margin: 0; font: 400 21px/1.1 var(--display); }
-.name span { font-size: 12px; color: var(--acc); letter-spacing: .04em; }
+.name span { font-size: 12px; color: color-mix(in srgb, var(--acc) 92%, #fff); letter-spacing: .04em; } /* a touch lighter than the accent: the vermilion was 4.3:1 here, under AA for 12px */
 .role { font: 500 11px/1.35 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0; }
 .bio { margin: 2px 0 0; font-size: 14px; color: #c4c9ea; line-height: 1.5; flex: 1; }
 .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px dashed #2d3566; padding-top: 10px; margin-top: 4px; }
@@ -442,7 +442,7 @@ footer code { font: 500 12px var(--mono); color: var(--moon); }
   <section class="lineup-sec" aria-labelledby="lineup-h">
     <h2 id="lineup-h">Height lineup</h2>
     <p class="sub">Everyone on one ground line, at the same scale, in the order above. Heights are in Kiru units (Kiru standing is 1.00). Scroll sideways.</p>
-    <div class="lineup-scroll"><div class="lineup"><div class="lu"><div style="width:100%"><svg viewBox="-24 -26 288 264" role="img" aria-label="Kiru"><g class="char">
+    <div class="lineup-scroll" tabindex="0" role="region" aria-label="Height lineup, scrolls sideways"><div class="lineup"><div class="lu"><div style="width:100%"><svg viewBox="-24 -26 288 264" role="img" aria-label="Kiru"><g class="char">
   <path d="M166 74 Q192 78 206 94 Q218 108 238 108 L234 117 Q212 120 199 103 Q188 89 166 83 Z" fill="#bd3019" stroke="#3d4c95" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke" />
   <path d="M166 61 Q194 50 213 63 Q229 75 248 68 L247 79 Q227 90 208 77 Q193 67 167 71 Z" fill="#e8432a" stroke="#3d4c95" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke" />
   <path d="M134 188 L157 224" fill="none" stroke="#3d4c95" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /><path d="M134 188 L157 224" fill="none" stroke="#3a1f2a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />

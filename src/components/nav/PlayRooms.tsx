@@ -97,7 +97,6 @@ export default function PlayRooms({
                 href={room.href}
                 current={on}
                 types={on ? [] : [i > here ? 'nav-forward' : 'nav-back']}
-                label={`${room.name}, ${n} ${n === 1 ? room.one : room.many}`}
               >
                 {on ? (
                   <span
@@ -115,8 +114,17 @@ export default function PlayRooms({
                     <Kanji char={room.kanji} />
                   )}
                 </span>
+                {/* The name is what's on the link, so a voice-control user can
+                    say "Arcade"; a screen reader hears "Arcade, 17 games". */}
                 <span className="sd-room-name">{room.name}</span>
-                <span className="sd-room-n">{n}</span>
+                <span className="sr-only">, </span>
+                <span className="sd-room-n">
+                  {n}
+                  <span className="sr-only">
+                    {' '}
+                    {n === 1 ? room.one : room.many}
+                  </span>
+                </span>
               </RoomLink>
             </li>
           );

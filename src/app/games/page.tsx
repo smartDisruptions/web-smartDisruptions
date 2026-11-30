@@ -1,8 +1,9 @@
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { apps, ARCADE_SLUGS, ARCADE_FEATURED_SLUG, ARCADE_ARCHIVE_SLUGS, BROOM_BLADE_ARCADE_SLUGS, ESCAPE_ROOM_SLUGS, type App } from '@/data/apps';
+import { apps, ARCADE_SLUGS, ARCADE_FEATURED_SLUG, ARCADE_FEATURED_SCREEN, ARCADE_ARCHIVE_SLUGS, BROOM_BLADE_ARCADE_SLUGS, ESCAPE_ROOM_SLUGS, type App } from '@/data/apps';
 import Kanji from '@/components/brand/Kanji';
+import { shareMeta } from '@/lib/shareCard';
 import PlayRooms from '@/components/nav/PlayRooms';
 import Featured from './Featured';
 import Cabinets, { ArrowIcon } from './Cabinets';
@@ -11,11 +12,16 @@ import GuildHall from './guild/GuildHall';
 import EscapeRooms from './escape/EscapeRooms';
 import { LANTERNS, TICKER_INK, WIRE_PATH, ticker } from './market';
 import './arcade.css';
+import { metaDescription } from '@/lib/metaDescription';
+
+const DESCRIPTION =
+  "Hand-built browser games: King of the Pole, tetherball against thirteen kids with specials, up front as the featured game, Kiru and the Neo Dojo Cast, Kiru's Rooftop Run, a rhythm duel in pre-alpha, Cosmo moonboarding under a ringed giant planet and flying his ship from a canyon floor to orbit, forty buildings to bring down with a rocket launcher, Tumbler, ten 1928 bank vaults to crack, The Moon Pearl escape room in the Lantern Theater, and downstairs, Pip's Broom & Blade Arcade.";
 
 export const metadata: Metadata = {
-  title: 'Arcade',
-  description:
-    "Hand-built browser games: King of the Pole, tetherball against thirteen kids with specials, up front as the featured game, Kiru and the Neo Dojo Cast, Kiru's Rooftop Run, a rhythm duel in pre-alpha, Cosmo moonboarding under a ringed giant planet and flying his ship from a canyon floor to orbit, forty buildings to bring down with a rocket launcher, Tumbler, ten 1928 bank vaults to crack, The Moon Pearl escape room in the Lantern Theater, and downstairs, Pip's Broom & Blade Arcade.",
+  title: 'Arcade — SmartDisruptions',
+  description: metaDescription(DESCRIPTION),
+  alternates: { canonical: '/games' },
+  ...shareMeta({ title: 'Arcade', description: DESCRIPTION, path: '/games' }),
 };
 
 /**
@@ -138,7 +144,7 @@ export default function Arcade() {
           <Featured
             game={featured}
             seal="王"
-            screen="/images/apps/king-of-the-pole-3.webp"
+            screen={ARCADE_FEATURED_SCREEN}
             alt="King of the Pole: Marcus, a kid in a grey hoodie, hits the tetherball and a row of five balls swings round the pole toward a kid in a lime-green gi, on a school blacktop with four-square and hopscotch painted on it. The caption says “Decoys! Which one’s real?”"
             newRelease
           />
