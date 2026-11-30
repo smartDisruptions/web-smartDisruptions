@@ -45,13 +45,20 @@ export default function Button({
       disabled ? 'pointer-events-none opacity-50' : ''
     } ${className}`.trim();
 
-  // Past designs under /archive and the single-file games under /games/<name>
-  // are plain files with their own scripts, not pages of this app: open them
-  // with a full page load, never the router (which would also prefetch them).
+  // Past designs under /archive, the single-file games under /games/<name>,
+  // the demos under /demo/<name> and Kiru's two cast pages are plain files
+  // with their own scripts, not pages of this app: open them with a full page
+  // load, never the router. The router would also prefetch them, and a
+  // prefetch of a plain file is a 404 (a wasted request and a console error
+  // on every demo's page until 2026-11-30).
   if (
     href &&
     !disabled &&
-    (href.startsWith('/archive/') || href.startsWith('/games/'))
+    (href.startsWith('/archive/') ||
+      href.startsWith('/games/') ||
+      href.startsWith('/demo/') ||
+      href.startsWith('/kiru/cast') ||
+      href.startsWith('/kiru/path-not-taken-cast'))
   ) {
     return (
       <a href={href} className={base}>

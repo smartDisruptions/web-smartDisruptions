@@ -26,7 +26,23 @@ const nextConfig: NextConfig = {
    * to reach people. See public/sw.js.
    */
   async headers() {
+    // Pictures, video files and 3D models in public/ keep their names when
+    // they change rarely, if ever, so a browser may reuse its copy for a day,
+    // then use it once more while it fetches a fresh one in the background.
+    // Vercel's default for these was max-age=0, must-revalidate: a round trip
+    // per image on every visit (audit, 2026-11-30). `:path+` needs at least one
+    // segment, so the /videos and /models pages themselves are not matched.
+    const media = 'public, max-age=86400, stale-while-revalidate=604800';
     return [
+      ...[
+        '/images/:path+',
+        '/videos/:path+',
+        '/films/:path+',
+        '/models/:path+',
+      ].map((source) => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: media }],
+      })),
       {
         source: '/sw.js',
         headers: [

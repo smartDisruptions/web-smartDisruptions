@@ -1,0 +1,115 @@
+{
+  "/images/apps/broom-blade-cabinet.webp": {
+    "hash": "ea2516b306bd",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/broom-blade-cabinet-480.webp",
+      "880": "/images/arcade/broom-blade-cabinet-880.webp"
+    }
+  },
+  "/images/apps/cloth-simulator-thumbnail.webp": {
+    "hash": "758ad75e32ac",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/cloth-simulator-thumbnail-480.webp",
+      "880": "/images/arcade/cloth-simulator-thumbnail-880.webp"
+    }
+  },
+  "/images/apps/cosmo-outbound-thumbnail.webp": {
+    "hash": "907ac9d6ece2",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/cosmo-outbound-thumbnail-480.webp",
+      "880": "/images/arcade/cosmo-outbound-thumbnail-880.webp"
+    }
+  },
+  "/images/apps/king-of-the-pole-3.webp": {
+    "hash": "5ff1c12f602f",
+    "width": 1600,
+    "sizes": {
+      "480": "/images/arcade/king-of-the-pole-3-480.webp",
+      "880": "/images/arcade/king-of-the-pole-3-880.webp",
+      "1280": "/images/arcade/king-of-the-pole-3-1280.webp"
+    }
+  },
+  "/images/apps/king-of-the-pole-thumbnail.webp": {
+    "hash": "09a0fe5c1727",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/king-of-the-pole-thumbnail-480.webp",
+      "880": "/images/arcade/king-of-the-pole-thumbnail-880.webp"
+    }
+  },
+  "/images/apps/lantern-night-thumbnail.webp": {
+    "hash": "548fb5701260",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/lantern-night-thumbnail-480.webp",
+      "880": "/images/arcade/lantern-night-thumbnail-880.webp"
+    }
+  },
+  "/images/apps/moondrift-thumbnail.webp": {
+    "hash": "05153dab99b1",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/moondrift-thumbnail-480.webp",
+      "880": "/images/arcade/moondrift-thumbnail-880.webp"
+    }
+  },
+  "/images/apps/neo-dojo-survivors-2.webp": {
+    "hash": "0b42987a1bf5",
+    "width": 1600,
+    "sizes": {
+      "480": "/images/arcade/neo-dojo-survivors-2-480.webp",
+      "880": "/images/arcade/neo-dojo-survivors-2-880.webp"
+    }
+  },
+  "/images/apps/night-parade-thumbnail.webp": {
+    "hash": "1b38bb3506c0",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/night-parade-thumbnail-480.webp",
+      "880": "/images/arcade/night-parade-thumbnail-880.webp"
+    }
+  },
+  "/images/apps/rhythm-and-blade-thumbnail.webp": {
+    "hash": "ff6a75990892",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/rhythm-and-blade-thumbnail-480.webp",
+      "880": "/images/arcade/rhythm-and-blade-thumbnail-880.webp"
+    }
+  },
+  "/images/apps/rooftop-run-thumbnail.webp": {
+    "hash": "5bb1f36b74c1",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/rooftop-run-thumbnail-480.webp",
+      "880": "/images/arcade/rooftop-run-thumbnail-880.webp"
+    }
+  },
+  "/images/apps/rubble-rouser-thumbnail.webp": {
+    "hash": "5509e3ef5cdf",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/rubble-rouser-thumbnail-480.webp",
+      "880": "/images/arcade/rubble-rouser-thumbnail-880.webp"
+    }
+  },
+  "/images/apps/tokaido-run-thumbnail.webp": {
+    "hash": "858a22e61219",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/tokaido-run-thumbnail-480.webp",
+      "880": "/images/arcade/tokaido-run-thumbnail-880.webp"
+    }
+  },
+  "/images/apps/tumbler-thumbnail.webp": {
+    "hash": "1fe89a7fdf26",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/tumbler-thumbnail-480.webp",
+      "880": "/images/arcade/tumbler-thumbnail-880.webp"
+    }
+  }
+}

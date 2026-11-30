@@ -1569,6 +1569,8 @@ export const ARCADE_SLUGS = ['lantern-night', 'night-parade', 'tokaido-run', 'ro
  * call); Tumbler, featured from 2026-11-17, is a cabinet in the row again.
  */
 export const ARCADE_FEATURED_SLUG = 'king-of-the-pole';
+/** The featured cabinet's screen, wide with what matters in the middle. */
+export const ARCADE_FEATURED_SCREEN = '/images/apps/king-of-the-pole-3.webp';
 
 /**
  * The Broom & Blade Arcade, the last room on /games before the archive's door

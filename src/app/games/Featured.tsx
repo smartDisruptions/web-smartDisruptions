@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import PriorityImg from '@/components/PriorityImg';
+import { FEATURED_SIZES, screenSrcSet } from './screens';
 import type { App } from '@/data/apps';
 import { builtHref } from '@/data/projects';
 import Kiru from '@/components/kiru/Kiru';
@@ -57,10 +59,13 @@ export default function Featured({
         <div className="rr-bezel">
           <div className="rr-screen">
             <div className="rr-poster">
-              {/* eslint-disable-next-line @next/next/no-img-element -- one static screenshot, sized by the screen box */}
-              <img
+              {/* PriorityImg: high priority here, but not preloaded onto every
+                  page that prefetches the Arcade (it's 125 KB). */}
+              <PriorityImg
                 className="rr-poster-art ft-art"
                 src={screen}
+                srcSet={screenSrcSet(screen)}
+                sizes={FEATURED_SIZES}
                 alt={alt}
                 width={1600}
                 height={900}
