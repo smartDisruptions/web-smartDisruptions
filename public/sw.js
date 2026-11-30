@@ -18,21 +18,37 @@
   no-cache; see next.config.ts), so the fix reaches everyone on their next
   visit.
 */
-const VERSION = 'sd-2026-10-01';
+const VERSION = 'sd-2026-11-30';
 const ASSETS = `${VERSION}-assets`;
 const PAGES = `${VERSION}-pages`;
+// The offline page and its stylesheets, kept apart from PAGES and ASSETS so
+// trimming those never touches them. Until 2026-11-30 /offline sat in PAGES,
+// first in line, so the 61st page a reader opened pushed it out and an
+// offline tap on a new link got the browser's own error page.
+const SHELL = `${VERSION}-shell`;
 const OFFLINE = '/offline';
 const MAX_PAGES = 60;
 // Hashed build files pile up across deploys; keep the newest few hundred.
 const MAX_ASSETS = 400;
 
+// The offline page with the stylesheets it links to, so it is styled even
+// after ASSETS has trimmed the build it came from.
+async function cacheShell() {
+  const c = await caches.open(SHELL);
+  const res = await fetch(OFFLINE, { cache: 'reload' });
+  if (!cacheable(res)) throw new Error('offline page unavailable');
+  const html = await res.clone().text();
+  const css = [...html.matchAll(/<link\b[^>]*>/g)]
+    .map((m) => m[0])
+    .filter((tag) => /\brel=["']?stylesheet/.test(tag))
+    .map((tag) => (tag.match(/\bhref=["']([^"']+)["']/) || [])[1])
+    .filter((href) => href && href.startsWith('/'));
+  await c.put(OFFLINE, res);
+  await c.addAll(css);
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(PAGES)
-      .then((c) => c.addAll([OFFLINE]))
-      .then(() => self.skipWaiting()),
-  );
+  event.waitUntil(cacheShell().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {

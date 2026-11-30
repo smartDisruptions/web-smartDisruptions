@@ -12,14 +12,12 @@ export default function RoomLink({
   href,
   current,
   types,
-  label,
   children,
 }: {
   href: string;
   current: boolean;
   /** Which way the page slides: see `direction()` in nav.ts. */
   types: string[];
-  label: string;
   children: ReactNode;
 }) {
   return (
@@ -28,7 +26,6 @@ export default function RoomLink({
       prefetch={current ? false : undefined}
       transitionTypes={types}
       aria-current={current ? 'page' : undefined}
-      aria-label={label}
       className="sd-room"
       onClick={() => {
         if (!current) navigator.vibrate?.(8);
