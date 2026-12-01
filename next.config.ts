@@ -26,7 +26,23 @@ const nextConfig: NextConfig = {
    * to reach people. See public/sw.js.
    */
   async headers() {
+    // Pictures, video files and 3D models in public/ keep their names when
+    // they change rarely, if ever, so a browser may reuse its copy for a day,
+    // then use it once more while it fetches a fresh one in the background.
+    // Vercel's default for these was max-age=0, must-revalidate: a round trip
+    // per image on every visit (audit, 2026-11-30). `:path+` needs at least one
+    // segment, so the /videos and /models pages themselves are not matched.
+    const media = 'public, max-age=86400, stale-while-revalidate=604800';
     return [
+      ...[
+        '/images/:path+',
+        '/videos/:path+',
+        '/films/:path+',
+        '/models/:path+',
+      ].map((source) => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: media }],
+      })),
       {
         source: '/sw.js',
         headers: [
@@ -135,7 +151,9 @@ const nextConfig: NextConfig = {
         },
         // King of the Pole: tetherball against the kids from the story, one
         // file in public/games (the vault's Tools/tether-ball, built with
-        // --prod), and its fourteen music tracks are scripts beside it in
+        // `--site public/games/king-of-the-pole`: the --prod game under its
+        // site name, with its canonical and share card), and its fourteen
+        // music tracks are scripts beside it in
         // music/, each fetched when it is about to play. Real files are served
         // before this rewrite runs, so they need no rule of their own.
         {

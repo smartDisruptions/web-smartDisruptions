@@ -16,6 +16,7 @@ import SubscribeForm from '@/components/SubscribeForm';
 import Kiru from '@/components/kiru/Kiru';
 import Kanji from '@/components/brand/Kanji';
 import { formatDate } from '@/lib/format';
+import { metaDescription } from '@/lib/metaDescription';
 
 // Every real page is known at build time (publishing is a rebuild), so an
 // unknown one is a plain static 404 rather than an on-demand render that
@@ -50,14 +51,14 @@ export async function generateMetadata({
 
   return {
     title: `${ticker}${report.title} · Market Storm`,
-    description: report.excerpt,
+    description: metaDescription(report.excerpt),
     alternates: { canonical: `/market-storm/${report.slug}` },
     openGraph: {
       title: `Market Storm — ${report.ticker ? `${report.ticker}: ` : ''}${report.title}`,
       description: report.excerpt,
       type: 'article',
       url: `/market-storm/${report.slug}`,
-      publishedTime: new Date(report.publishDate).toISOString(),
+      publishedTime: report.publishDate,
       authors: ['Josh'],
       tags: report.tags,
       images,
@@ -88,7 +89,7 @@ export default async function MarketStormDetail({
     '@type': 'AnalysisNewsArticle',
     headline: report.title,
     description: report.excerpt,
-    datePublished: new Date(report.publishDate).toISOString(),
+    datePublished: report.publishDate,
     author: {
       '@type': 'Person',
       name: 'Josh',

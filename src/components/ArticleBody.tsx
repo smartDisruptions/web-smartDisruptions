@@ -11,6 +11,27 @@ import './writing/article.css';
 //
 // The look lives in components/writing/article.css (prefix wr-), in the
 // `components` cascade layer, so a caller's utility classes still override it.
+type HastNode = { type: string; value?: string; tagName?: string; children?: HastNode[] };
+
+/** The text inside a markdown node (a table cell, a heading row). */
+function textOf(node: HastNode | undefined): string {
+  if (!node) return '';
+  if (node.type === 'text') return node.value ?? '';
+  return (node.children ?? []).map(textOf).join('');
+}
+
+/** "Table: Metric, Q2 2026, Q2 2025", from the first row's headings. */
+function tableLabel(node: HastNode | undefined): string {
+  const find = (n: HastNode | undefined, tag: string): HastNode | undefined =>
+    !n ? undefined : n.tagName === tag ? n : (n.children ?? []).map((c) => find(c, tag)).find(Boolean);
+  const row = find(find(node, 'thead'), 'tr');
+  const heads = (row?.children ?? [])
+    .filter((c) => c.tagName === 'th')
+    .map((c) => textOf(c).trim())
+    .filter(Boolean);
+  return heads.length ? `Table: ${heads.join(', ')}` : 'Table';
+}
+
 const components: Components = {
   h2: ({ children }) => (
     <h2 className="wr-h2 font-display sd-brush-under">{children}</h2>
@@ -72,17 +93,30 @@ const components: Components = {
   // border (a bordered wrapper reads as "cramped" when the table sits flush);
   // the header tint + row rules define the table instead.
   // Focusable and named, so a keyboard reader can scroll a wide table too.
-  table: ({ children }) => (
-    <div className="wr-table-wrap" tabIndex={0} role="region" aria-label="Table">
+  // The region is named after the table's own column headings, so a page
+  // with several tables doesn't offer a screen reader several regions all
+  // called "Table" (two Market Storm reports did, until 2026-11-30).
+  table: ({ children, node }) => (
+    <div
+      className="wr-table-wrap"
+      tabIndex={0}
+      role="region"
+      aria-label={tableLabel(node)}
+    >
       <table className="wr-table">{children}</table>
     </div>
   ),
   thead: ({ children }) => <thead className="wr-thead">{children}</thead>,
-  th: ({ children, style }) => (
-    <th scope="col" style={style} className="wr-th">
-      {children}
-    </th>
-  ),
+  // An empty heading cell (the corner over a column of row labels) is a plain
+  // cell: a header with nothing in it names nothing.
+  th: ({ children, style, node }) =>
+    textOf(node).trim() ? (
+      <th scope="col" style={style} className="wr-th">
+        {children}
+      </th>
+    ) : (
+      <td style={style} className="wr-th" />
+    ),
   td: ({ children, style }) => (
     <td style={style} className="wr-td">
       {children}

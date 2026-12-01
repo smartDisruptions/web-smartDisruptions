@@ -1119,6 +1119,23 @@
 .rr-keys .rr-touch {
   display: none;
 }
+/* The labeled directions: one full sentence a line, no dot separators. */
+.rr-how-box {
+  display: grid;
+  gap: 0.45rem;
+}
+.rr-keys.rr-how {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.rr-keys.rr-how > span {
+  white-space: normal; /* each line wraps as a sentence; the grid makes it a row of its own */
+}
+.rr-keys.rr-how > span:not(:first-child)::before {
+  content: none;
+}
 @media (hover: none) and (pointer: coarse) {
   .rr-keys .rr-touch {
     display: inline-flex;

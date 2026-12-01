@@ -24,6 +24,7 @@ import {
   WORDS,
 } from '@/components/guide/copy';
 import './guide.css';
+import { metaDescription } from '@/lib/metaDescription';
 
 // A field guide, not a post. It has its own route because it is built out of
 // things you use (a meter, a switch, a card game, a calculator) rather than
@@ -46,7 +47,7 @@ const PATH = `/guides/${SLUG}`;
 
 export const metadata: Metadata = {
   title: `${TITLE} — SmartDisruptions`,
-  description: EXCERPT,
+  description: metaDescription(EXCERPT),
   alternates: { canonical: PATH },
   openGraph: {
     type: 'article',

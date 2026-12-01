@@ -140,7 +140,6 @@ function Lineup({ room, game }: { room: Room; game: App }) {
             data-who={p.id}
             data-voice={p.voice}
             aria-pressed="false"
-            aria-label={`${p.name}, ${p.role}: hear the alibi`}
             style={vars({ '--ink': p.ink })}
           >
             <span className="er-spot" aria-hidden="true" />
@@ -154,9 +153,13 @@ function Lineup({ room, game }: { room: Room; game: App }) {
               loading="lazy"
               decoding="async"
             />
-            <span className="er-plate" aria-hidden="true">
+            {/* The plate names the button, so voice control can say the
+                name it shows: "Ivy, Madame's assistant: hear the alibi". */}
+            <span className="er-plate">
               <b>{p.name}</b>
+              <span className="sr-only">, </span>
               <small>{p.role}</small>
+              <span className="sr-only">: hear the alibi</span>
             </span>
             <span className="er-wave" aria-hidden="true">
               <i />

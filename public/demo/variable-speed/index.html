@@ -773,11 +773,14 @@ function renderBoard() {
     const stat = oc ? (!next ? `PB ${best} \u00b7 MAX` : `PB ${best} \u2192 ${next}`) : !un ? 'LOCKED' : s.runs.length ? `PB ${best}/${c.aim}` : 'START';
     const barTo = oc ? (next || c.tiers[TOP - 1]) : c.aim, barCol = oc ? (next ? TIERS[t].color : 'var(--gold)') : 'var(--cold)';
     const pips = TIERS.map((T, k) => k < t ? `<i class="on" style="--tc:${T.color}"></i>` : '<i></i>').join('');
-    const label = `${c.full}. ${t ? TIERS[t - 1].name + ' earned. ' : ''}${stat.replace('\u2192', 'next')}`;
-    h += `<button class="chip ${cls}" data-id="${c.id}" style="grid-column:${c.col};grid-row:${c.row}" aria-label="${label}">` +
+    // its name is what it shows (SIGN, then START or PB 18 → 22, the arrow said as "next"), then what only a screen reader
+    // hears: the chip's full name and its medal. No aria-label, so voice control finds it by the words on it (WCAG 2.5.3)
+    const more = `. ${c.full}.${t ? ' ' + TIERS[t - 1].name + ' earned.' : ''}`;
+    h += `<button class="chip ${cls}" data-id="${c.id}" style="grid-column:${c.col};grid-row:${c.row}">` +
       `<span class="pins l"></span><span class="pins r"></span><span class="led"></span>` +
-      `<span class="glyph">${c.glyph}</span><span class="cname">${c.name}</span><span class="pips">${pips}</span>` +
-      `<span class="cstat${stat === 'START' ? ' start' : ''}">${stat}</span>` +
+      `<span class="glyph" aria-hidden="true">${c.glyph}</span><span class="cname">${c.name}</span><span class="pips">${pips}</span>` +
+      `<span class="cstat${stat === 'START' ? ' start' : ''}">${stat.replace('\u2192', '<span aria-hidden="true">\u2192</span><span class="sr-only">next</span>')}</span>` +
+      `<span class="sr-only">${more}</span>` +
       `<span class="cbar"><i style="width:${Math.min(100, Math.round(best / barTo * 100))}%;background:${barCol}"></i></span></button>`;
   }
   h += `<div class="chip teaser" data-id="${TEASER.id}" style="grid-column:${TEASER.col};grid-row:${TEASER.row}">` +

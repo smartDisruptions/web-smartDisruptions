@@ -8,6 +8,7 @@ import AboutNext from '@/components/about/AboutNext';
 import { shareMeta } from '@/lib/shareCard';
 import { GAME_SLUGS } from '@/data/apps';
 import './about.css';
+import PriorityImg from '@/components/PriorityImg';
 
 const TITLE = 'About me — SmartDisruptions';
 const DESCRIPTION =
@@ -87,8 +88,9 @@ export default function AboutPage() {
         <section className="ab-card" aria-labelledby="ab-name">
           <span className="ab-band" aria-hidden />
           <div className="ab-top">
-            {/* eslint-disable-next-line @next/next/no-img-element -- a 12 KB pre-sized webp; it is the LCP image, so it loads eagerly at high priority */}
-            <img
+            {/* A 12 KB pre-sized webp; it is the LCP image, so it loads eagerly
+                at high priority, on this page only (see PriorityImg). */}
+            <PriorityImg
               src="/images/josh.webp"
               alt=""
               width={320}

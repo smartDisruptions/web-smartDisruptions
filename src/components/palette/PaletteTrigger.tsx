@@ -2,8 +2,19 @@
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 
-// The dialog (and the index it fetches) loads on first open, not with the page.
-const PaletteDialog = lazy(() => import('./PaletteDialog'));
+// The dialog (7 KB) and the index it fetches stay out of the page's own
+// load. The dialog's code is fetched once the page is idle, so the first
+// open doesn't wait on it: lazy-loaded at the moment of opening, the first
+// open took 1.3–1.9 s even on a fast desktop, and keys typed in that gap were
+// lost (audit, 2026-11-30). Once loaded it renders directly, never suspending.
+type Dialog = typeof import('./PaletteDialog').default;
+let loaded: Dialog | null = null;
+const loadDialog = () =>
+  import('./PaletteDialog').then((m) => {
+    loaded = m.default;
+    return m;
+  });
+const LazyDialog = lazy(loadDialog);
 
 /**
  * ⌘K / Ctrl+K, "/" or the header's search button opens the command palette.
@@ -19,6 +30,20 @@ export default function PaletteTrigger() {
   useEffect(() => {
     openRef.current = open;
   }, [open]);
+
+  // Warm the dialog's code when the browser has nothing else to do.
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => void loadDialog(), { timeout: 4000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => void loadDialog(), 2500);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const show = () => {
@@ -48,6 +73,7 @@ export default function PaletteTrigger() {
   }, []);
 
   if (!mounted) return null;
+  const PaletteDialog = loaded ?? LazyDialog;
   return (
     <Suspense fallback={null}>
       <PaletteDialog key={session} open={open} onClose={() => setOpen(false)} />

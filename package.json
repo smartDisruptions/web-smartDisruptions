@@ -11,15 +11,17 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:posts": "node --import ./scripts/ts-resolve-register.mjs scripts/test-posts.mjs",
-    "test": "npm run test:posts && npm run test:skills && npm run test:resume && npm run test:storm && npm run test:rooftop && npm run test:wall && npm run test:helix",
+    "test": "npm run test:posts && npm run test:skills && npm run test:resume && npm run test:storm && npm run test:rooftop && npm run test:wall && npm run test:helix && npm run test:arcade",
     "test:skills": "node --import ./scripts/ts-resolve-register.mjs scripts/test-skills.mjs",
     "test:resume": "node --import ./scripts/ts-resolve-register.mjs scripts/test-resume.mjs",
     "test:storm": "node --import ./scripts/ts-resolve-register.mjs scripts/test-market-storm.mjs",
     "test:rooftop": "node --import ./scripts/ts-resolve-register.mjs scripts/test-rooftop.mjs",
     "test:wall": "node --import ./scripts/ts-resolve-register.mjs scripts/make-wall-thumbs.mjs --check",
+    "test:arcade": "node --import ./scripts/ts-resolve-register.mjs scripts/make-arcade-thumbs.mjs --check",
     "test:helix": "node --import ./scripts/ts-resolve-register.mjs scripts/test-helix.mjs",
     "check:sources": "node --import ./scripts/ts-resolve-register.mjs scripts/check-sources.mjs",
-    "wall:thumbs": "node --import ./scripts/ts-resolve-register.mjs scripts/make-wall-thumbs.mjs"
+    "wall:thumbs": "node --import ./scripts/ts-resolve-register.mjs scripts/make-wall-thumbs.mjs",
+    "arcade:thumbs": "node --import ./scripts/ts-resolve-register.mjs scripts/make-arcade-thumbs.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.1",
@@ -29,13 +31,15 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "three": "^0.180.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.180.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.1",
     "eslint-config-prettier": "^10.1.8",

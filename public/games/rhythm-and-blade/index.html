@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Rhythm and Blade</title>
-<meta name="description" content="Rhythm and Blade: a rhythm duel under construction, the first gameplay tests against a greybox attacker on six film-score battle songs. Dodge left, down and right on glowing lines, hold a blue line for bullet time or press an orange one for a burst of rapid dodges, and strike when the red button appears. The last strike is a hold: let go on the notch, or keep holding to spare him. You have three hearts: a miss costs one.">
+<meta name="description" content="Rhythm and Blade: a sword duel set to six epic battle songs. Dodge left, down and right on the beat, slow time on the blue lines, dodge rapid bursts on the orange ones, and strike back when the red button appears. You have three hearts.">
 <meta name="theme-color" content="#090b16">
 <link rel="canonical" href="https://smartdisruptions.com/games/rhythm-and-blade">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Smart Disruptions">
 <meta property="og:title" content="Rhythm and Blade">
-<meta property="og:description" content="A rhythm duel under construction: the first gameplay tests against a greybox attacker, on six film-score battles. Three hearts, then you start again. A browser game from the Smart Disruptions Arcade.">
+<meta property="og:description" content="A sword duel to the beat of six epic battle songs. Dodge on the beat, strike back, and keep your three hearts. A browser game from the Smart Disruptions Arcade.">
 <meta property="og:url" content="https://smartdisruptions.com/games/rhythm-and-blade">
 <meta property="og:image" content="https://smartdisruptions.com/images/apps/rhythm-and-blade-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Rhythm and Blade title screen over the duel: a greybox attacker, sword raised, above three glowing lanes">
+<meta property="og:image:alt" content="The Rhythm and Blade title screen over the duel: a sword fighter, blade raised, above three glowing lanes">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +51,8 @@ h2.bad { color: var(--pen); }
 h1 small { font: 600 .32em/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); white-space: nowrap; vertical-align: .55em; }
 .faint a { color: var(--indigo); text-underline-offset: 2px; }
 .keys { display: grid; gap: 8px; font-size: 14px; color: var(--moon); }
+.keys .kicker { margin-top: 4px; }
+.c-blue { color: var(--indigo); } .c-orange { color: rgb(255, 150, 70); } .c-red { color: var(--pen); }
 kbd { display: inline-block; min-width: 1.9em; padding: .15em .45em; text-align: center; border: 1px solid rgba(155, 176, 255, .45); border-bottom-width: 3px;
   border-radius: 7px; background: rgba(155, 176, 255, .10); font: 700 13px var(--ui); color: var(--moon); }
 kbd.atk { border-color: var(--pen); background: rgba(255, 91, 61, .14); color: #ffd9cf; }
@@ -85,9 +87,9 @@ output { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums
   <div id="safe"></div>
   <div id="ui">
     <section class="card" id="c-title">
-      <div class="kicker">Under construction · a rhythm duel</div>
+      <div class="kicker">A rhythm duel</div>
       <h1>Rhythm and Blade</h1>
-      <p class="sub">These are the first gameplay tests, against a greybox attacker, on six film-score battles. Every glowing line is a hit in the music. You have three hearts: each miss costs one, and losing the third starts the duel again.</p>
+      <p class="sub">Dodge his sword to the beat of the music, then strike back. You have three hearts.</p>
       <div class="levels" id="levels" role="group" aria-label="Choose a level"></div>
       <div class="levelinfo"><div><b id="level-name"></b> <span class="faint" id="level-tag"></span></div><p id="level-blurb"></p></div>
       <div class="row">
@@ -95,15 +97,19 @@ output { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums
         <button data-act="timing">Timing</button>
       </div>
       <div class="keys">
-        <div><kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> press when a glowing line <b>touches its pad</b> to dodge: left, down, right. He strikes from the side you dodge away from, and slices across at head height when you duck.</div>
-        <div><b>Blue line = bullet time.</b> Press it and keep holding: the world slows and one blow crawls in. <b>Let go as its tail touches the pad</b> to dodge it. <b>Orange line = rapid.</b> Press it, then dodge the quick blows in the other two lanes: tap them, or slide the finger that holds the line between them.</div>
-        <div>The <b>glowing band</b> at the pads is the timing window: press while a line is inside it (switch it off under Timing).</div>
-        <div>At an opening the pads become one red <b>ATTACK</b> button: tap it on the beat (<kbd class="atk">W</kbd> or Space). The last one is a long red line with a <b>notch</b>: <b>press and hold</b>, then <b>let go on the notch to strike</b>, or <b>keep holding past it to spare him</b>.</div>
-        <div class="faint">On a phone, just tap: the lanes, then the red bottom row. Arrow keys work too. Esc pauses.</div>
+        <div class="kicker">How to play</div>
+        <div>Press <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> when a line reaches the <b>glowing band</b> at its pad, and you dodge left, down or right.</div>
+        <div>Hold a <b class="c-blue">blue</b> line for bullet time, which slows everything down, and let go when its tail touches the pad.</div>
+        <div>Press an <b class="c-orange">orange</b> line for a rapid burst, then dodge the fast blows that follow in the other two lanes.</div>
+        <div>When a <b class="c-red">red</b> line comes, the pads turn into one ATTACK button, so press <kbd class="atk">W</kbd> or Space on the beat.</div>
+        <div>The last red line has a <b>notch</b>. Hold it, then let go on the notch to strike him down, or keep holding to spare him.</div>
+        <div class="kicker">How to win</div>
+        <div>Make it to the end of the song with at least one heart left. Each miss costs a heart.</div>
+        <div class="faint">On a phone, tap the lanes and the red button instead of using keys. Press Esc to pause.</div>
       </div>
       <div class="phases" id="phases"><span class="kicker">Practice from</span></div>
       <p class="faint" id="boot">Loading the score.</p>
-      <p class="faint"><a class="credit" href="https://smartdisruptions.com/games">A Smart Disruptions arcade game</a>. Music generated with ElevenLabs Music. A death skips the intro.</p>
+      <p class="faint"><a class="credit" href="https://smartdisruptions.com/games">A Smart Disruptions arcade game</a>. Music generated with ElevenLabs Music. After a death, the retry skips the intro.</p>
     </section>
 
     <section class="card" id="c-settings" hidden>
@@ -2643,14 +2649,14 @@ const UI = {
 function deathText(reason, err) {
   const ms = err == null ? '' : Math.abs(err), win = Math.round(WIN().good * 1000);
   switch (reason) {
-    case 'too early': return `Too early: ${ms} ms before the line landed. The window opens ${win} ms before.`;
-    case 'too late': return `Too late: ${ms} ms after the line landed. The window closes ${win} ms after.`;
-    case 'nothing there yet': return `Nothing was due yet: that press was ${ms} ms before the nearest line landed.`;
-    case 'nothing there': return 'That lane had no line due.';
-    case 'nothing to strike': return 'The red button was pressed with no attack tile due.';
-    case 'missed the beat': return 'A line slid past its pad without a press.';
-    case 'missed the blow': return 'The slow blow landed: let go of the line as its tail touches the pad (or tap its lane then).';
-    case 'missed the opening': return 'The red line slid past without a strike.';
+    case 'too early': return `Too early! You pressed ${ms} ms before the line reached its pad. The window opens ${win} ms before.`;
+    case 'too late': return `Too late! You pressed ${ms} ms after the line reached its pad. The window closes ${win} ms after.`;
+    case 'nothing there yet': return `Too early! The nearest line was still ${ms} ms away.`;
+    case 'nothing there': return 'You pressed a lane with no line in it.';
+    case 'nothing to strike': return 'You pressed ATTACK when no red line was there.';
+    case 'missed the beat': return 'A line slid past its pad. You didn\'t press it.';
+    case 'missed the blow': return 'The slow blow hit you. Let go of the blue line when its tail touches the pad.';
+    case 'missed the opening': return 'The red line slid past. You didn\'t strike.';
     default: return reason;
   }
 }
