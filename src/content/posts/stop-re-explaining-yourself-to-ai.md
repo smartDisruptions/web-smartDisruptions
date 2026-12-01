@@ -63,7 +63,7 @@ Open a note, or make a plain text file, and put in it:
 
 1. **Who you are** — your work, your field, the thing you're genuinely good at.
 2. **What you're working on right now** — the current project, the current problem.
-3. **What you've done before** — a few real things you've built or shipped, so it has receipts to draw on.
+3. **What you've done before** — a few real things you've built or shipped, so it has real examples to draw on.
 4. **How you like to work** — short answers or full reasoning? Blunt or gentle? Say it plainly.
 
 Then paste it in as your first message before you ask an AI for anything — or, if your tool has a "custom instructions" or memory box you *can* edit, put it there so it loads every time.
