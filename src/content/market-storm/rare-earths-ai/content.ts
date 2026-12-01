@@ -745,7 +745,7 @@ export const METHOD = {
   ],
 };
 export const SOURCES_HEAD = {
-  eyebrow: 'Receipts',
+  eyebrow: 'References',
   title: 'Sources',
 };
 export const FOOTER = {

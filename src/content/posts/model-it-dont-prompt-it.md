@@ -88,7 +88,7 @@ Five decisions, in the order I'd make them next time.
 
 **How:** I wrote my label the way you'd write any document, and the AI wrapped it around the can like a printed label.
 
-**Why:** this is what makes wrong numbers *impossible* instead of just unlikely. An AI paints things that look like words. Typed text says what you typed. My 170-calorie surprise is the receipt.
+**Why:** this is what makes wrong numbers *impossible* instead of just unlikely. An AI paints things that look like words. Typed text says what you typed. My 170-calorie surprise is the proof.
 
 ### 5. When two versions look good, pick with numbers, not vibes
 

@@ -114,9 +114,7 @@ export default function WorkThreshold() {
             <span className="au-rc-dots" aria-hidden />
             <b>Included. Always.</b>
           </p>
-          <p className="au-rc-foot">
-            Receipts over claims. All of it, on one wall.
-          </p>
+          <p className="au-rc-foot">All of it, on one wall.</p>
           <GlyphSeal char="作" className="au-rc-seal" />
         </div>
         {/* The till the slip comes out of: a lacquered box with a slot, a

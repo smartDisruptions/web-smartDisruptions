@@ -9,7 +9,7 @@ import './work.css';
 
 const TITLE = 'Apps — SmartDisruptions';
 const DESCRIPTION =
-  'Everything I’ve built with AI: websites, apps and games, all online and free to try. Receipts included.';
+  'Everything I’ve built with AI: websites, apps and games, all online and free to try.';
 
 export const metadata: Metadata = {
   title: TITLE,

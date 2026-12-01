@@ -92,8 +92,8 @@ export function GET() {
       t: 'Apps',
       u: '/apps',
       k: 'Page',
-      d: 'The work: everything I built, with receipts',
-      x: 'apps builds built projects receipts work about',
+      d: 'The work: everything I built',
+      x: 'apps builds built projects work about',
     },
     {
       t: 'Videos',

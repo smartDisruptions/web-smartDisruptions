@@ -466,7 +466,7 @@ export const skillGroups: SkillGroup[] = [
         name: 'Writing in public',
         plain:
           'Publishing how the work actually went, including the parts where I was wrong.',
-        used: 'Fourteen articles so far, all about my own builds, and the ones people respond to are the ones where something broke. The rule I write to is receipts over claims: if I cannot point at the thing, I do not say it.',
+        used: 'Fourteen articles so far, all about my own builds, and the ones people respond to are the ones where something broke. The rule I write to: if I cannot point at the thing, I do not say it.',
         links: [
           {
             kind: 'site',
