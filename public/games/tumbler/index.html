@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#03100b">
-<meta name="description" content="Tumbler: crack an Art Deco bank vault from 1928. Turn the geared rings until a channel runs from the rim to the lock.">
+<meta name="description" content="Tumbler: crack an Art Deco bank vault from 1928. Turn the geared rings until the ball can roll from the rim to the lock.">
 <title>Tumbler · The 1928 Vault</title>
 <link rel="canonical" href="https://smartdisruptions.com/games/tumbler">
 <meta property="og:type" content="website">
@@ -93,6 +93,9 @@ h1 svg{width:100%;height:auto;overflow:visible}
   radial-gradient(circle at 50% 50%,#22b07a 0 3px,#0c4a31 3.4px,transparent 4px),
   linear-gradient(90deg,transparent,rgba(233,200,119,.85) 30%,transparent 45%,transparent 55%,rgba(233,200,119,.85) 70%,transparent) center/100% 1px no-repeat}
 .sub{font-size:12.5px;letter-spacing:.2em;color:#e6d3a3;text-transform:uppercase;line-height:1.6;font-weight:500;text-shadow:0 1px 3px #000}
+.howto{max-width:330px;margin:0 auto;text-shadow:0 1px 3px #000}
+.howto .lbl{margin-top:8px}.howto .lbl:first-child{margin-top:0}
+.howto p{margin:3px 0 0;font-size:13.5px;line-height:1.4;color:#f1e2bb;font-weight:500}
 .tBottom{display:flex;flex-direction:column;align-items:center;gap:10px}
 .btn{min-width:180px;height:54px;border-radius:3px;font-size:15px;letter-spacing:.42em;padding:0 22px 0 calc(22px + .42em);
   text-transform:uppercase;font-weight:600;display:inline-flex;align-items:center;justify-content:center;
@@ -151,7 +154,7 @@ body.land .wbtns .btn{font-size:11px;height:46px;letter-spacing:.14em;padding:0 
 #doors.in-l{animation:floorL .34s cubic-bezier(.2,.8,.3,1)}#doors.in-r{animation:floorR .34s cubic-bezier(.2,.8,.3,1)}
 @keyframes floorL{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes floorR{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
-.door.off{display:none}
+.dcell{flex:1 1 0;min-width:0;max-width:84px;display:flex}.dcell.off{display:none}
 #floors{display:flex;justify-content:center;gap:6px;width:min(372px,100%);margin-bottom:-6px}
 .ftab{appearance:none;-webkit-appearance:none;flex:1 1 0;min-width:0;height:46px;padding:0 4px;border:1px solid rgba(201,162,79,.45);border-radius:3px;background:linear-gradient(180deg,rgba(25,24,29,.85),rgba(9,9,11,.9));
   color:#a8916a;font-family:var(--deco);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
@@ -228,7 +231,7 @@ body.land #btnNext{height:48px;font-size:13px}
   </div>
   <div id="tip" aria-live="polite"></div>
   <div id="plaque" class="live" role="status">
-    <div class="pblock"><span class="lbl">Tumblers</span><div class="pins" aria-label="Rings the ball can reach"><i></i><i></i><i></i><i></i></div></div>
+    <div class="pblock"><span class="lbl">Tumblers</span><div class="pins" role="img" aria-label="Rings the ball can reach"><i></i><i></i><i></i><i></i></div></div>
     <div class="pdiv"></div>
     <div class="pblock"><span class="lbl">Turns</span><b id="turnN">0</b><span class="lbl sm" id="parN">Par 3</span></div>
   </div>
@@ -238,9 +241,9 @@ body.land #btnNext{height:48px;font-size:13px}
     <div class="kicker">Vault Nº 1 · 1928</div>
     <h1 id="ttl"><span class="sr">Tumbler</span><svg id="ttlSvg" aria-hidden="true"></svg></h1>
     <div class="rule"></div>
-    <div class="sub">Turn the geared rings.<br>Roll the bearing home.</div>
+    <div class="howto"><div class="lbl">How to play</div><p>Drag a ring to turn it. Geared rings turn together.</p><div class="lbl">How to win</div><p>Line up the paths so the ball rolls from the top into the lock in the middle.</p><div class="lbl">Stars</div><p>Open the vault for one star. Use no hints for another. Finish within par, the turn limit at the bottom, for the third.</p></div>
   </div>
-  <div class="tBottom"><button id="btnPlay" class="btn big">Play</button><div class="hint2">Sound on for the tumblers</div></div>
+  <div class="tBottom"><button id="btnPlay" class="btn big">Play</button><div class="hint2">Turn sound on to hear the lock click</div></div>
 </section>
 <section id="select" class="screen" aria-labelledby="selH">
   <button id="btnLobby" class="pill" aria-label="Back to the title">‹&nbsp;Lobby</button>
@@ -392,7 +395,7 @@ function computeLayout(){
   S=clamp(Math.min((W/2-3)/BEZ1,(botY-topY)/span,1.7),.35,1.7);SC=S*DPR;
   const slack=Math.max(0,(botY-topY)-span*S);
   LAY.play={x:W/2,y:topY-WT*S+slack*.5,k:1};
-  const tTop=SAFE.t+Math.min(H*.37,310),tBot=H-SAFE.b-136;
+  const tTopEl=document.querySelector('#title .tTop'),tTop=Math.max(SAFE.t+Math.min(H*.37,310),tTopEl?tTopEl.getBoundingClientRect().bottom+6:0),tBot=H-SAFE.b-136;
   let k=clamp((tBot-tTop)/(span*S),.45,1);
   LAY.title={x:W/2,y:tTop-WT*S*k+Math.max(0,(tBot-tTop)-span*S*k)*.5,k};
 }
@@ -697,11 +700,11 @@ const BRONZE_T=['#c9965a','rgba(255,236,200,.8)'],ROSE_T=['#d79a72','rgba(255,23
 // ordered by how many there are. Five no-latch vaults were cut as too easy: without a
 // latch the right notch can be read straight off the channels.
 const LEVELS=[
-  Object.assign(LEVEL,{room:'The Gold Room',idea:'One geared pair',
+  Object.assign(LEVEL,{room:'The Gold Room',idea:'One geared pair',blurb:'Two rings are geared together.',
     theme:{bg:'#03100b',marble:{b0:[5,24,18],bk:[15,42,30],v1:[55,95,78],v2:[14,30,24]},
       acc:{deep:'#064a30',mid:'#18a56c',tri:'#0f7a4f',dot:'#1aa36c',gem:['#d8ffee','#3fe0a0','#0b7a4c','#03301d'],rgb:[60,255,170],rgb2:[90,255,180],stamp:['#0c4a31','#b9ffe0']}}}),
-  {name:'Vault 2',room:'The Counting Room',idea:'A two-to-one gear',
-    intro:'One gear runs at double speed',teach:{ratio:'Two notches for every one'},hints:['It stops on every other notch','Pick a gap it can reach'],
+  {name:'Vault 2',room:'The Counting Room',idea:'A two-to-one gear',blurb:'One ring spins twice as fast as its partner.',
+    intro:'One ring spins twice as fast',teach:{ratio:'It moves two notches for every one'},hints:['The fast ring stops on every other notch','Line up a gap it can reach'],
     rings:[{O:[3,9],I:[8],G:[3,8]},             // ring 1: curve 9->8, pocket 3->4
            {O:[3,8],I:[5],G:[3,4,7]},          // ring 2: curve 3->5, pocket 8->7
            {O:[2,8,10],I:[2],G:[7,10,11]},     // ring 3 (slow, 2:1): straight gap at 2, pockets 8->7 and 10->12
@@ -716,8 +719,8 @@ const LEVELS=[
              ST_('gold',{prof:metalProf(METAL.gold,1.2),deco:'rays'}),
              ST_('gold',{prof:metalProf(METAL.rose,2.4),deco:'chev',teeth:['#d79a72','rgba(255,236,220,.8)']}),
              ST_('ivory',{prof:ivoryProf([122,104,92],[236,224,206]),deco:'dots'})]}},
-  {name:'Vault 3',room:'The Strong Room',idea:'A relocker latch',
-    intro:'A latch holds the gear pair',teach:{latch:'Latched. Find its key notch'},hints:['Turn the outer ring to free it','Then turn the outer ring back'],
+  {name:'Vault 3',room:'The Strong Room',idea:'A relocker latch',blurb:'A latch locks two rings. Find its key.',
+    intro:'A latch locks the geared rings',teach:{latch:'Locked! Turn the ring next to it until its slot is under the latch'},hints:['Turn the outer ring to free the latch','Then turn the outer ring back'],
     rings:[{O:[2,7,9],I:[2],G:[5,6,9]},{O:[4,8],I:[4],G:[8]},{O:[6,9],I:[2,9],G:[2,3,6]},{O:[3,11],I:[8],G:[3,8,9,10]},{O:[3,7],I:[3],G:[6]}],
     gears:[{a:1,b:2,ratio:-1}],latches:[{lock:1,key:0,at:7.5,notch:7.5}],start:[10,6,5,10,2],
     theme:{bg:'#07050c',marble:{seed:9,b0:[7,6,11],bk:[18,14,28],v1:[150,138,168],v2:[38,32,50],gv:[[206,40],[200,40],[214,38]],halo:'rgba(220,210,240,.05)'},
@@ -728,23 +731,23 @@ const LEVELS=[
              ST_('gold',{prof:metalProf(METAL.plat,2.1),deco:'rays',ch:SILVER_CH,teeth:SILVER_T}),
              ST_('lacq',{prof:lacqProf([5,6,8],[34,36,42]),deco:'inlay'}),
              ST_('ivory',{prof:ivoryProf([116,106,104],[234,226,222]),deco:'dots'})]}},
-  {name:'Vault 4',room:'The Night Depository',idea:'A latch your own turn can close',
-    intro:'The latch is open. Keep it so',teach:{close:'Your turn closed the latch',latch:'Latched. Find its key notch'},hints:['Turn the held pair before its key','Leave the key ring for last'],
+  {name:'Vault 4',room:'The Night Depository',idea:'A latch your own turn can close',blurb:'The latch starts open. One wrong turn shuts it.',
+    intro:'The latch is open. Try to keep it open',teach:{close:'That turn closed the latch',latch:'Locked! Turn the ring next to it until its slot is under the latch'},hints:['Turn the geared pair before you move its key ring','Move the key ring last'],
     rings:[{O:[3,9],I:[11],G:[3,9,10]},{O:[0,8],I:[0],G:[6,7]},{O:[7],I:[5,10],G:[5,6,9]},{O:[2,10],I:[9],G:[1,9]},{O:[5,7,10],I:[11],G:[5,6,10]}],
     gears:[{a:2,b:3,ratio:-1}],latches:[{lock:2,key:1,at:8.5,notch:3.5}],start:[10,5,6,3,10],
     theme:{bg:'#04050c',marble:{seed:47,b0:[4,5,12],bk:[12,14,32],v1:[90,96,140],v2:[22,24,40],gv:[[196,40],[200,40],[214,38]],halo:'rgba(210,214,240,.05)'},acc:{deep:'#20264a',mid:'#c6cdf6',tri:'#7a84c4',dot:'#d8ddff',gem:['#ffffff','#e4e8ff','#8a96d8','#161a3a'],rgb:[200,210,255],rgb2:[205,214,255]},room:{bg:'#04050c',ceil:'#080a16',side:[[10,12,24],[96,104,140]],back:[[34,38,60],[160,168,200],[18,20,36],[100,106,138]],floor:[[50,52,62],[150,152,166]]},treasure:'deposit',rings:[ST_('lacq',{prof:lacqProf([4,5,16],[30,36,86]),deco:'inlay'}),ST_('gold',{prof:metalProf(METAL.plat,1.2),deco:'chev',ch:SILVER_CH,teeth:SILVER_T}),ST_('gold',{prof:metalProf(METAL.gold,.2),deco:'rays'}),ST_('lacq',{prof:lacqProf([5,6,8],[34,36,42]),deco:'inlay'}),ST_('ivory',{prof:ivoryProf([108,110,122],[226,228,240]),deco:'dots'})]}},
-  {name:'Vault 5',room:'The Bullion Lift',idea:'A key ring inside a gear pair',
-    intro:'This latch\'s key is geared',teach:{latch:'Latched. Its key is geared'},hints:['Freeing the latch moves two rings','Turn the pair away, then home'],
+  {name:'Vault 5',room:'The Bullion Lift',idea:'A key ring inside a gear pair',blurb:'The key to this latch is a geared ring.',
+    intro:'The key ring for this latch is geared',teach:{latch:'Locked! Its key ring is part of a geared pair'},hints:['Freeing the latch turns two rings at once','Turn the pair away, then turn it back'],
     rings:[{O:[5,9],I:[9],G:[5]},{O:[3,9],I:[4],G:[3,8]},{O:[7,10,11],I:[5],G:[5,6,10]},{O:[0,4],I:[2],G:[2,3,11]},{O:[2,7],I:[2],G:[6]}],
     gears:[{a:1,b:2,ratio:-1}],latches:[{lock:3,key:2,at:7.5,notch:6.5}],start:[0,9,6,1,6],
     theme:{bg:'#060a0e',marble:{seed:41,b0:[8,11,15],bk:[22,30,40],v1:[112,132,152],v2:[30,36,46],gv:[[190,40],[200,40],[210,40]],halo:'rgba(210,225,240,.05)'},acc:{deep:'#0c3a44',mid:'#3ec8d8',tri:'#1e8fa0',dot:'#56d6e4',gem:['#eafcff','#8ef0fa','#1a98aa','#04262c'],rgb:[100,230,245],rgb2:[110,235,248]},room:{bg:'#060a0e',ceil:'#0a1016',side:[[12,18,24],[100,120,136]],back:[[40,50,60],[170,186,200],[22,30,38],[110,124,138]],floor:[[52,58,64],[152,160,168]]},treasure:'gold',rings:[ST_('gold',{prof:metalProf(METAL.silver,.7),deco:'chev',ch:SILVER_CH,teeth:SILVER_T}),ST_('lacq',{prof:lacqProf([2,10,14],[18,78,92]),deco:'inlay'}),ST_('gold',{prof:metalProf(METAL.silver,2),deco:'rays',ch:SILVER_CH,teeth:SILVER_T}),ST_('lacq',{prof:lacqProf([5,6,8],[34,36,42]),deco:'inlay'}),ST_('ivory',{prof:ivoryProf([112,114,116],[230,232,234]),deco:'dots'})]}},
-  {name:'Vault 6',room:'The Trust Vault',idea:'The entry ring, latched from inside',
-    intro:'The outer ring is latched',teach:{latch:'Latched. Its key is one ring in',ratio:'Three notches for every one'},hints:['The second ring is the key','Free the outer ring, then go back'],
+  {name:'Vault 6',room:'The Trust Vault',idea:'The entry ring, latched from inside',blurb:'The outer ring is locked from the inside.',
+    intro:'The outer ring is locked',teach:{latch:'Locked! Its key is the next ring in',ratio:'It moves three notches for every one'},hints:['The second ring is the key ring','Free the outer ring, then turn the key ring back'],
     rings:[{O:[4,6],I:[6],G:[2,3]},{O:[5,10],I:[0],G:[3,4,10,11]},{O:[9],I:[7,9],G:[6]},{O:[4,10],I:[10],G:[3]},{O:[3,9],I:[9],G:[2]}],
     gears:[{a:2,b:3,ratio:-3}],latches:[{lock:0,key:1,at:11.5,notch:7.5}],start:[4,2,10,1,4],
     theme:{bg:'#0c0c0e',marble:{seed:61,b0:[92,92,96],bk:[46,46,48],v1:[-60,-58,-52],v2:[-26,-26,-24],halo:'rgba(30,30,34,.05)'},acc:{deep:'#0e1e5a',mid:'#3a5ad8',tri:'#22389c',dot:'#4a6ae6',gem:['#eef2ff','#8aa2ff','#2440b0','#081040'],rgb:[110,150,255],rgb2:[120,160,255]},room:{bg:'#0c0c0e',ceil:'#16161a',side:[[30,30,34],[180,180,188]],back:[[70,70,76],[220,220,228],[40,40,46],[150,150,158]],floor:[[60,60,64],[170,170,176]]},treasure:'jewels',rings:[ST_('lacq',{prof:lacqProf([4,4,6],[32,32,36]),deco:'inlay'}),ST_('gold',{prof:metalProf(METAL.silver,.9),deco:'chev',ch:SILVER_CH,teeth:SILVER_T}),ST_('gold',{prof:metalProf(METAL.gold,.3),deco:'rays'}),ST_('gold',{prof:metalProf(METAL.plat,1.5),deco:'chev',ch:SILVER_CH,teeth:SILVER_T}),ST_('ivory',{prof:ivoryProf([118,116,112],[236,234,230]),deco:'dots'})]}},
-  {name:'Vault 7',room:'The Reserve',idea:'Two latches and a 2:1 train',
-    intro:'Two latches. Find the order',teach:{latch:'Latched. Find its key notch',ratio:'Two notches for every one'},hints:['Every latch has a key ring','The 2:1 pair must leave home'],
+  {name:'Vault 7',room:'The Reserve',idea:'Two latches and a 2:1 train',blurb:'Two latches. Open them in the right order.',
+    intro:'Two latches. Work out which goes first',teach:{latch:'Locked! Turn the ring next to it until its slot is under the latch',ratio:'It moves two notches for every one'},hints:['Every latch has its own key ring','The geared pair has to move away and come back'],
     rings:[{O:[3,6],I:[1],G:[1,2,5]},{O:[0,4,8],I:[0,5],G:[4,8,9]},{O:[2,10],I:[2,8],G:[7,10,11]},{O:[4,8],I:[8],G:[3]},{O:[2,6,10],I:[6],G:[2,10,11]}],
     gears:[{a:2,b:3,ratio:-2}],latches:[{lock:3,key:4,at:3.5,notch:8.5},{lock:1,key:2,at:9.5,notch:.5}],start:[3,8,8,2,5],
     theme:{bg:'#0a0804',marble:{seed:14,b0:[6,5,3],bk:[16,13,8],v1:[120,96,46],v2:[36,28,12],gv:[[214,40],[168,50],[70,40]]},
@@ -755,18 +758,18 @@ const LEVELS=[
              ST_('gold',{prof:metalProf(METAL.gold,1.7),deco:'rays'}),
              ST_('gold',{prof:metalProf(METAL.rose,.9),deco:'chev'}),
              ST_('ivory',{prof:ivoryProf([120,104,78],[232,220,190]),deco:'dots'})]}},
-  {name:'Vault 8',room:'The Clearing House',idea:'One key, two latches',
-    intro:'One key ring serves two latches',teach:{latch:'Latched. One key, two notches'},hints:['The key frees one latch at a time','Free one, turn it, then the other'],
+  {name:'Vault 8',room:'The Clearing House',idea:'One key, two latches',blurb:'One key ring opens two latches.',
+    intro:'One key ring opens two latches',teach:{latch:'Locked! This key ring has two slots'},hints:['The key ring frees one latch at a time','Free one ring and turn it. Then do the other'],
     rings:[{O:[6,9,11],I:[9],G:[4,5,11]},{O:[3,8],I:[8],G:[2]},{O:[1,6],I:[6],G:[0]},{O:[7,9],I:[7],G:[9]},{O:[2,4],I:[2],G:[4,5]}],
     gears:[{a:0,b:1,ratio:-1}],latches:[{lock:1,key:2,at:7.5,notch:5.5},{lock:3,key:2,at:0.5,notch:11.5}],start:[6,1,6,11,6],
     theme:{bg:'#060a04',marble:{seed:53,b0:[6,12,5],bk:[18,34,14],v1:[110,140,80],v2:[26,36,18]},acc:{deep:'#2e4208',mid:'#a8d43a',tri:'#6e9a1c',dot:'#b8e04c',gem:['#f8ffe0','#d4f878','#6a9a10','#1a2804'],rgb:[190,240,90],rgb2:[195,245,100]},room:{bg:'#060a04',ceil:'#0c1208',side:[[14,22,8],[110,130,70]],back:[[40,52,24],[170,190,120],[22,30,12],[110,128,70]],floor:[[54,58,46],[154,160,136]]},treasure:'counting',rings:[ST_('gold',{prof:metalProf(METAL.gold,.8),deco:'chev'}),ST_('lacq',{prof:lacqProf([4,10,4],[30,70,24]),deco:'inlay'}),ST_('gold',{prof:metalProf(METAL.plat,1.4),deco:'rays',ch:SILVER_CH,teeth:SILVER_T}),ST_('gold',{prof:metalProf(METAL.gold,2.3),deco:'chev'}),ST_('gold',{prof:metalProf(METAL.rose,.6),deco:'dots',teeth:ROSE_T})]}},
-  {name:'Vault 9',room:'The Cash Vault',idea:'One pair, two latches at once',
-    intro:'Two latches hold one pair',teach:{gear:'This pair turns the same way',latch:'Held twice. Free both latches'},hints:['Both keys under their latches','Turn the pair, then send keys home'],
+  {name:'Vault 9',room:'The Cash Vault',idea:'One pair, two latches at once',blurb:'Two latches lock the same pair of rings.',
+    intro:'Two latches lock one pair',teach:{gear:'These two rings turn the same way',latch:'Locked twice! Free both latches'},hints:['Get both key slots under their latches','Turn the pair, then turn both key rings back'],
     rings:[{O:[6],I:[6,11],G:[0,11]},{O:[6,11],I:[11],G:[5]},{O:[0,7],I:[11],G:[7,11]},{O:[5,10],I:[9],G:[3,4,9]},{O:[0,6,7],I:[0],G:[6]}],
     gears:[{a:1,b:2,ratio:1}],latches:[{lock:1,key:0,at:2.5,notch:0.5},{lock:2,key:3,at:3.5,notch:4.5}],start:[6,8,7,1,1],
     theme:{bg:'#0e0a02',marble:{seed:67,b0:[16,9,3],bk:[48,28,8],v1:[170,120,40],v2:[44,28,8],gv:[[230,25],[180,45],[70,40]]},acc:{deep:'#4a3a04',mid:'#e8c830',tri:'#a88a10',dot:'#f0d440',gem:['#fffbe0','#ffe870','#b09010','#302602'],rgb:[255,225,90],rgb2:[255,230,100]},room:{bg:'#0e0a02',ceil:'#160f04',side:[[28,18,4],[150,110,46]],back:[[58,40,12],[196,150,72],[34,22,6],[128,92,38]],floor:[[60,54,44],[158,146,120]]},treasure:'gold',rings:[ST_('gold',{prof:metalProf(METAL.gun,.6),deco:'chev',ch:SILVER_CH,teeth:SILVER_T}),ST_('gold',{prof:metalProf(METAL.bronze,1.3),deco:'rays',teeth:BRONZE_T}),ST_('lacq',{prof:lacqProf([6,4,2],[52,36,14]),deco:'inlay'}),ST_('gold',{prof:metalProf(METAL.gun,2),deco:'chev',ch:SILVER_CH,teeth:SILVER_T}),ST_('ivory',{prof:ivoryProf([124,110,88],[238,226,200]),deco:'dots'})]}},
-  {name:'Vault 10',room:'The Directors\' Vault',idea:'Everything at once',
-    intro:'Three latches. Take your time',teach:{latch:'Latched. Follow the keys'},hints:['Work from the inside out','The pair keys two latches in turn'],
+  {name:'Vault 10',room:'The Directors\' Vault',idea:'Everything at once',blurb:'Three latches. The biggest vault of all.',
+    intro:'Three latches. Take your time',teach:{latch:'Locked! Find the key ring for each latch'},hints:['Work from the inside out','The geared pair is the key for two latches'],
     rings:[{O:[1,8,9],I:[1],G:[8]},{O:[8,11],I:[3,8],G:[3,4,11]},{O:[1,8],I:[0,7],G:[0,7]},{O:[7,11],I:[7],G:[0,11]},{O:[0,9],I:[11],G:[8,11]}],
     gears:[{a:1,b:2,ratio:-1}],latches:[{lock:0,key:1,at:2.5,notch:0.5},{lock:3,key:2,at:7.5,notch:4.5},{lock:4,key:3,at:4.5,notch:3.5}],start:[4,4,4,4,7],
     theme:{bg:'#0e0404',marble:{seed:71,b0:[10,3,4],bk:[28,8,8],v1:[150,70,44],v2:[40,14,10],gv:[[226,30],[176,50],[72,40]]},acc:{deep:'#2a2418',mid:'#f4e6c0',tri:'#b8a070',dot:'#fff0cc',gem:['#ffffff','#fff2d0','#c0a060','#2a2010'],rgb:[255,240,200],rgb2:[255,242,210]},room:{bg:'#0e0404',ceil:'#180606',side:[[34,10,8],[170,90,60]],back:[[70,24,18],[220,150,100],[40,12,8],[150,80,52]],floor:[[60,50,44],[160,140,120]]},treasure:'reserve',rings:[ST_('gold',{prof:metalProf(METAL.gold,0),deco:'chev'}),ST_('lacq',{prof:lacqProf([16,2,4],[112,16,26]),deco:'inlay'}),ST_('gold',{prof:metalProf(METAL.gold,1.5),deco:'rays'}),ST_('gold',{prof:metalProf(METAL.rose,.8),deco:'chev',teeth:ROSE_T}),ST_('lacq',{prof:lacqProf([5,5,6],[38,34,30]),deco:'inlay'})]}}
@@ -1222,7 +1225,7 @@ function release(e){
 // same way, since two moves of one ring in a row are one move (Josh, 2026-11-17).
 let sameTold=false;
 function countTurn(i){const c=COMP[i];
-  if(c===ST.lastComp){if(!sameTold){sameTold=true;tip('Same ring again · still one turn','',3)}return}
+  if(c===ST.lastComp){if(!sameTold){sameTold=true;tip('Moving the same ring again is still one turn','',3)}return}
   ST.lastComp=c;ST.turns++;setTurns();onTurn(i)}
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);cv.addEventListener('lostpointercapture',e=>{if(DR&&e.pointerId===DR.id)release(e)});
 function teachGear(i){
@@ -1240,9 +1243,9 @@ function onTurn(i){
 }
 // Hints wait behind a button that turns up after nine turns. Using one costs the
 // no-hint star, so asking for help is the player's choice (Josh, 2026-11-17).
-const hintsOf=()=>LEVEL.hints||['Find where the geared gaps meet','Then bring the outer ring’s curve to it'];
+const hintsOf=()=>LEVEL.hints||['Line up the gaps in the two geared rings','Then turn the outer ring so its curve meets them'];
 function offerHint(){const b=$('btnHint');if(!b.hidden)return;b.hidden=false;b.classList.add('new');setTimeout(()=>b.classList.remove('new'),2700);
-  tip('Stuck? Tap ? · costs one star','',4)}
+  tip('Stuck? Tap ? for a hint. It costs one star','',4)}
 function useHint(){if(ST.phase!=='play')return false;const H=hintsOf(),k=Math.min(ST.hint,H.length-1);
   ST.hintUsed=true;ST.hint=Math.min(ST.hint+1,H.length);$('btnHint').hidden=false;tip(H[k],'em',7);return H[k]}
 $('btnHint').addEventListener('click',()=>{audioInit();SFX.ui();useHint()});
@@ -1320,11 +1323,11 @@ let FLOOR=Math.floor(SEL/PER),swiped=false;
 function buildSelect(){const row=$('doors');row.innerHTML='';
   $('floors').innerHTML=FLOORS.slice(0,Math.ceil(LEVELS.length/PER)).map((f,k)=>'<button class="ftab" role="tab" data-f="'+k+'"><b>'+f[0]+'</b><span>'+f[1]+'</span></button>').join('');
   [...document.querySelectorAll('.ftab')].forEach(t=>t.addEventListener('click',()=>{audioInit();SFX.ui();goFloor(+t.dataset.f)}));
-  LEVELS.forEach((L,n)=>{const b=document.createElement('button');b.className='door';b.dataset.n=n;b.setAttribute('role','listitem');
+  LEVELS.forEach((L,n)=>{const c=document.createElement('div');c.className='dcell';c.setAttribute('role','listitem');const b=document.createElement('button');b.className='door';b.dataset.n=n;
     b.innerHTML='<span class="dface">'+doorSVG(n)+LOCK_SVG+'</span><span class="dnum">'+(n+1)+'</span>'+miniStars(0);
     b.addEventListener('click',()=>{if(swiped)return;audioInit();if(n>=PROG.open){SFX.held();haptic([8,40,8]);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}else SFX.ui();
       if(SEL===n&&n<PROG.open){enterLevel(n);return}SEL=n;refreshSelect()});
-    row.appendChild(b)});
+    c.appendChild(b);row.appendChild(c)});
   // swipe the row of doors to change floor
   let sx=null,sy=0;row.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;swiped=false});
   row.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
@@ -1338,12 +1341,12 @@ function refreshSelect(){
   if(SEL>=LEVELS.length)SEL=0;FLOOR=Math.floor(SEL/PER);
   [...document.querySelectorAll('.ftab')].forEach((t,k)=>{t.setAttribute('aria-selected',String(k===FLOOR));t.classList.toggle('shut',k*PER>=PROG.open);
     t.setAttribute('aria-label','Floor '+(k+1)+', '+FLOORS[k][1]+', vaults '+(k*PER+1)+' to '+Math.min(LEVELS.length,k*PER+PER))});
-  [...document.querySelectorAll('.door')].forEach((b,n)=>{const L=LEVELS[n],open=n<PROG.open;b.classList.toggle('off',Math.floor(n/PER)!==FLOOR);b.classList.toggle('locked',!open);b.classList.toggle('sel',n===SEL);
+  [...document.querySelectorAll('.door')].forEach((b,n)=>{const L=LEVELS[n],open=n<PROG.open;b.parentNode.classList.toggle('off',Math.floor(n/PER)!==FLOOR);b.classList.toggle('locked',!open);b.classList.toggle('sel',n===SEL);
     b.querySelector('.ms').outerHTML=miniStars(PROG.best[n]);
     b.setAttribute('aria-label',L.name+(L.room?', '+L.room:'')+(open?', '+PROG.best[n]+' of 3 stars':', locked'));b.setAttribute('aria-pressed',String(n===SEL))});
   const L=LEVELS[SEL],open=SEL<PROG.open;
   $('sName').textContent=L.room||L.name;$('sKick').textContent='Vault Nº '+(SEL+1);
-  $('sIdea').textContent=open?L.idea:'Open vault '+SEL+' to unlock';
+  $('sIdea').textContent=open?(L.blurb||''):'Open vault '+SEL+' to unlock this one';
   $('sStars').innerHTML=open?miniStars(PROG.best[SEL]):'';
   $('btnEnter').textContent=open?'Open vault '+(SEL+1):'Locked';$('btnEnter').classList.toggle('dim',!open);
   $('sTotal').textContent=totalStars()+' / '+LEVELS.length*3;
@@ -1644,7 +1647,7 @@ window.__game={
   play:startPlay,fps:()=>FPS.fps,frameMs:()=>({avg:+FPS.ms.toFixed(2),peak:+FPS.max.toFixed(2)}),particles:()=>PT.length,audio:()=>AU.ctx?AU.ctx.state:'none'
 };
 
-computeLayout();buildTitleSVG();loadLevel(0);buildSelect();refreshSelect();Object.assign(CAM,LAY.title);
+computeLayout();buildTitleSVG();computeLayout();loadLevel(0);buildSelect();refreshSelect();Object.assign(CAM,LAY.title);
 requestAnimationFrame(t=>{last=t;frame(t)});
 })();
 </script>

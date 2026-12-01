@@ -24,7 +24,9 @@ import {
   shotTransition,
   type FrameKind,
 } from '@/components/built/media';
+import { shareMeta } from '@/lib/shareCard';
 import '../built.css';
+import { metaDescription } from '@/lib/metaDescription';
 
 /**
  * One page per thing built. Two shapes behind one address:
@@ -70,13 +72,27 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  // Its own address as the canonical and the share link. Without one a
+  // shared /built/<slug> card named the home page (the root's og:url), and the
+  // ?from=arcade copies of each page read to Google as duplicates.
+  const path = `/built/${slug}`;
   const project = getProjectBySlug(slug);
   if (project) {
-    return { title: project.name, description: project.summary };
+    return {
+      title: `${project.name} — SmartDisruptions`,
+      description: metaDescription(project.summary),
+      alternates: { canonical: path },
+      ...shareMeta({ title: project.name, description: project.summary, path }),
+    };
   }
   const app = getAppBySlug(slug);
   if (app) {
-    return { title: app.name, description: app.description };
+    return {
+      title: `${app.name} — SmartDisruptions`,
+      description: metaDescription(app.description),
+      alternates: { canonical: path },
+      ...shareMeta({ title: app.name, description: app.description, path }),
+    };
   }
   return { title: 'What I built' };
 }
@@ -260,7 +276,7 @@ function Part({
           </ul>
         </RevealOnScroll>
         <div>
-          <h3 className="bt-sr">Receipts for {part.heading.toLowerCase()}</h3>
+          <h3 className="bt-sr">Numbers for {part.heading.toLowerCase()}</h3>
           <dl className="bt-receipts">
             {part.receipts.map((r) => (
               <div key={r.label} className="bt-receipt sd-reveal">
@@ -376,13 +392,23 @@ function AppPage({ app }: { app: App }) {
           </Badge>
         </div>
         {/* The button comes before the long description, so on a phone it
-            is on the first screen rather than a long scroll down. */}
-        {app.liveUrl && (
-          <div className="mt-6">
-            <Button href={app.liveUrl} size="lg">
-              {game ? 'Play' : 'Try it'}
-              <IconExternal size={17} />
-            </Button>
+            is on the first screen rather than a long scroll down. Beside it,
+            more quietly, the thing's own website when it has one. */}
+        {(app.liveUrl || app.siteUrl) && (
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {app.liveUrl && (
+              <Button href={app.liveUrl} size="lg">
+                {game ? 'Play' : 'Try it'}
+                <IconExternal size={17} />
+              </Button>
+            )}
+            {app.siteUrl && (
+              <a href={app.siteUrl} target="_blank" rel="noopener" className="bt-jump">
+                Visit the website
+                <span className="sr-only"> for {app.name} (opens in a new tab)</span>
+                <IconExternal />
+              </a>
+            )}
           </div>
         )}
         {app.setupNote && (
@@ -404,7 +430,14 @@ function AppPage({ app }: { app: App }) {
             <h2 id="bt-screens" className="sd-kicker">
               Screenshots
             </h2>
-            <ul className="bt-gallery mt-6" role="list">
+            {/* It scrolls sideways on a phone, so it takes focus: arrow keys
+                then scroll it for someone without a touch screen. */}
+            <ul
+              className="bt-gallery mt-6"
+              role="list"
+              tabIndex={0}
+              aria-label={`${app.name} screenshots`}
+            >
               {app.screenshotUrls.map((url, i) => (
                 <li key={url} className="sd-reveal">
                   <Device

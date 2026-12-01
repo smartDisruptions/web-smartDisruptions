@@ -392,6 +392,9 @@ h1 .l2::after { content: ''; position: absolute; left: -2%; right: -4%; bottom: 
 .how li { display: flex; gap: 9px; align-items: baseline; font-size: 13.5px; line-height: 1.32; color: #d0d3e6; text-shadow: 0 1px 2px rgba(9, 11, 22, .95), 0 0 10px rgba(9, 11, 22, .9); }
 .how li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg) translateY(-1px); background: var(--gold); box-shadow: 0 0 10px rgba(255, 207, 112, .8); }
 .how b { color: var(--moon); font-weight: 700; }
+.how li.hh { margin-top: 4px; font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; color: var(--mist); }
+.how li.hh::before { display: none; }
+.how li.hh:first-child { margin-top: 0; }
 .how .bf { color: #9fd0ff; font-weight: 800; letter-spacing: .03em; }
 .best { margin: 0; font-size: 13px; color: var(--mist); font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(9, 11, 22, .9); }
 .best b { color: var(--gold); font-weight: 750; }
@@ -632,7 +635,7 @@ h1 .l2::after { content: ''; position: absolute; left: -2%; right: -4%; bottom: 
   <div id="boss" hidden role="group" aria-label="Boss">
     <svg class="seal" id="bossSeal" viewBox="0 0 100 100" aria-hidden="true"></svg>
     <div class="bb" id="bossBB">
-      <span class="bname"><span id="bossName">The Parade Lord</span><b class="gt g1" aria-hidden="true">Guard up</b><b class="gt g2" aria-hidden="true">Open · strike!</b><span id="bossHp">8</span></span>
+      <span class="bname"><span id="bossName">The Parade Lord</span><b class="gt g1" aria-hidden="true">He's blocking.</b><b class="gt g2" aria-hidden="true">Strike now!</b><span id="bossHp">8</span></span>
       <span class="bw"><i class="rim" aria-hidden="true"></i><i class="grim" aria-hidden="true"></i><span class="bbar" aria-hidden="true"><i class="lag" id="bossLag"></i><i class="hp" id="bossFill"></i><i class="stl"></i><i class="gfl"></i><span class="tk" id="bossTicks"></span><i class="stud"></i></span></span>
     </div>
     <svg class="kb" id="bossKb" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="kbS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab3cf"/><stop offset=".45" stop-color="#454c66"/><stop offset="1" stop-color="#1c2033"/></linearGradient></defs><g transform="rotate(-45 24 24)"><circle cx="4" cy="24" r="2.6" fill="#d6a446"/><rect x="5" y="21.6" width="11" height="4.8" rx="1.6" fill="#2b1f1a"/><path d="M7 21.6h1.4v4.8H7zM10.2 21.6h1.4v4.8h-1.4zM13.4 21.6h1.4v4.8h-1.4z" fill="#e2412a"/><rect x="15.4" y="20.3" width="2.6" height="7.4" rx=".8" fill="#d6a446"/><path d="M18 19.6 42 17.3c3-.3 4.6 2.6 4.6 6.7s-1.6 7-4.6 6.7L18 28.4z" fill="url(#kbS)" stroke="#0d0f1c" stroke-width=".8"/><path d="M19 21.1 42 19" stroke="#e8edfb" stroke-opacity=".75" stroke-width=".9" fill="none"/><g fill="#0d0f1c"><circle cx="22.4" cy="21.8" r="1.25"/><circle cx="27.9" cy="21.3" r="1.25"/><circle cx="33.4" cy="20.8" r="1.25"/><circle cx="38.9" cy="20.3" r="1.25"/><circle cx="25.2" cy="24.5" r="1.25"/><circle cx="30.7" cy="24.5" r="1.25"/><circle cx="36.2" cy="24.5" r="1.25"/><circle cx="41.7" cy="24.5" r="1.25"/><circle cx="22.4" cy="27.2" r="1.25"/><circle cx="27.9" cy="27.7" r="1.25"/><circle cx="33.4" cy="28.2" r="1.25"/><circle cx="38.9" cy="28.7" r="1.25"/></g><g fill="#f2f5ff"><circle cx="22" cy="21.3" r="1.15"/><circle cx="27.5" cy="20.8" r="1.15"/><circle cx="33" cy="20.3" r="1.15"/><circle cx="38.5" cy="19.8" r="1.15"/><circle cx="24.8" cy="24" r="1.15"/><circle cx="30.3" cy="24" r="1.15"/><circle cx="35.8" cy="24" r="1.15"/><circle cx="41.3" cy="24" r="1.15"/><circle cx="22" cy="26.7" r="1.15"/><circle cx="27.5" cy="27.2" r="1.15"/><circle cx="33" cy="27.7" r="1.15"/><circle cx="38.5" cy="28.2" r="1.15"/></g></g></svg>
@@ -659,9 +662,12 @@ h1 .l2::after { content: ''; position: absolute; left: -2%; right: -4%; bottom: 
       <h1 id="tH"><span class="pre">Kiru's</span><span class="l1">Night<svg class="seal t-seal" id="tSeal" viewBox="0 0 100 100" aria-hidden="true"></svg></span><span class="l2">Parade</span></h1>
       <p class="lede">A hundred yokai are marching through the temple tonight. Tap a well and Kiru is already there.</p>
       <ul class="how">
-        <li><span><b>Tap the wells</b> to send Kiru.</span></li>
-        <li><span>Don't cut <b>the Moon Rabbit</b>, or <b>the tanuki in a mask</b>.</span></li>
-        <li><span>Fill the meter, then unleash <span class="bf">BLUE FIRE</span>.</span></li>
+        <li class="hh">How to play</li>
+        <li><span><b>Tap a well</b> to send Kiru there.</span></li>
+        <li><span>Don't cut <b>the Moon Rabbit</b> or <b>the tanuki in a mask</b>.</span></li>
+        <li><span>Cuts fill the meter. Tap it to unleash <span class="bf">BLUE FIRE</span>.</span></li>
+        <li class="hh">How to win</li>
+        <li><span>Cut as many yokai as you can in 75 seconds.</span></li>
       </ul>
     </div>
     <div class="t-card">
@@ -11100,7 +11106,7 @@ const Rules = (() => {
       const h = HOLES[i], o = h.occ;
       if (!o || o.kind !== 'lord' || o.guard <= 0 || !(o.ph === 'rise' || o.ph === 'up')) continue;
       openGuard(h, o);
-      if (!fireTaught && live()) { fireTaught = true; callout('BLUE FIRE CUTS THROUGH!', 'His guard breaks · strike now!', '#5fb4ff', 2, '炎', 2); }
+      if (!fireTaught && live()) { fireTaught = true; callout('BLUE FIRE CUTS THROUGH!', 'His guard breaks. Strike now!', '#5fb4ff', 2, '炎', 2); }
     }
   }
 
@@ -11125,7 +11131,7 @@ const Rules = (() => {
   function raiseKyubi() {
     kyubiPending = false; kyubiDone = true;
     put(HOLES[4], 'kyubi');
-    callout('NINE-TAILED FOX!', 'Kyūbi rises · three cuts before it sinks!', '#ffcf70', 4, '狐', 2);
+    callout('NINE-TAILED FOX!', 'Cut Kyūbi three times before it sinks!', '#ffcf70', 4, '狐', 2);
     catsSay('Mrrow?!', 1.1, 1);
   }
 
@@ -11238,7 +11244,7 @@ const Rules = (() => {
       if (G.fever || G.feverM < FEVER_FULL) feverHintPending = false;
       else if (CLOCK.real - cAt >= Math.min(cDur, 1.1)) {
         feverHintPending = false; feverHinted = true;
-        showCallout({ text: 'BLUE FIRE READY!', sub: TOUCH ? 'Tap the flame' : 'Tap the flame · or press Space', color: '#5fb4ff', tier: 3, kanji: '炎' }, CLOCK.real);
+        showCallout({ text: 'BLUE FIRE READY!', sub: TOUCH ? 'Tap the flame.' : 'Tap the flame or press Space.', color: '#5fb4ff', tier: 3, kanji: '炎' }, CLOCK.real);
       }
     }
     if (pendSay) pumpSay();
@@ -11283,7 +11289,7 @@ const Rules = (() => {
       reset('play');
       plan = makePlan();
       BUS.emit('round:start', {});
-      callout(ROUND + ' SECONDS', 'Cut the yokai · spare the moon rabbit', '#ffcf70', 1, '斬', 2);
+      callout(ROUND + ' SECONDS', 'Cut the yokai. Spare the Moon Rabbit.', '#ffcf70', 1, '斬', 2);
     },
     toTitle() {
       reset('title');

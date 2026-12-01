@@ -7,6 +7,7 @@ import { videos, kinds, kindOf, makerOf, videoFile } from '@/data/videos';
 import PlayRooms from '@/components/nav/PlayRooms';
 import Library from './Library';
 import './videos.css';
+import { metaDescription } from '@/lib/metaDescription';
 
 const TITLE = 'Videos — SmartDisruptions';
 const DESCRIPTION =
@@ -14,7 +15,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: DESCRIPTION,
+  description: metaDescription(DESCRIPTION),
   alternates: { canonical: '/videos' },
   ...shareMeta({ title: TITLE, description: DESCRIPTION, path: '/videos' }),
 };

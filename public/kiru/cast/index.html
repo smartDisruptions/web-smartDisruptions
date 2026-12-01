@@ -31,6 +31,7 @@
   --muted: #9aa3cf;
   --moon: #a9bcff;
   --vermilion: #e8432a;
+  --vermilion-text: #ea4e36;   /* the vermilion, a touch lighter, for small text on the panels (4.5:1 on --panel) */
   --display: "Dela Gothic One", "Arial Black", Impact, sans-serif;
   --body: "Zen Kaku Gothic New", "Hiragino Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -116,13 +117,14 @@ h2 { font: 400 clamp(26px, 3.4vw, 38px)/1.1 var(--display); margin: 0 0 6px; tex
 /* lineup */
 .lineup-sec { margin-top: 56px; }
 .lineup-scroll { overflow-x: auto; border: 1px solid #252c56; border-radius: 16px; background: linear-gradient(#141936, #0f1330); }
+.lineup-scroll:focus-visible { outline: 2px solid var(--moon); outline-offset: 3px; }
 .lineup { position: relative; display: flex; align-items: flex-end; gap: 0; padding: 28px 20px 0; min-width: 1600px; }
 .lineup::before { content: ""; position: absolute; left: 0; right: 0; bottom: 34px; border-top: 2px solid var(--line); }
 .lineup::after { content: ""; position: absolute; left: 0; right: 0; top: 28px; bottom: 34px; background: repeating-linear-gradient(to top, transparent 0 39px, #ffffff0c 39px 40px); pointer-events: none; }
 .lu { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; min-width: 0; position: relative; z-index: 1; }
 .lu svg { width: 100%; height: auto; display: block; margin-bottom: -2px; }
 .lu small { font: 500 10px/34px var(--mono); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
-.lu.kiru small { color: var(--vermilion); }
+.lu.kiru small, .card.kiru .name span { color: var(--vermilion-text); }
 
 footer { margin-top: 36px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 footer code { font: 500 12px var(--mono); color: var(--moon); }
@@ -152,6 +154,7 @@ footer a { color: var(--moon); }
 <svg class="defs" aria-hidden="true" id="defs"></svg>
 <div class="wrap">
   <nav class="topnav" aria-label="Smart Disruptions"><a href="https://smartdisruptions.com/kiru">&larr; Kiru</a><a href="https://smartdisruptions.com/">Smart Disruptions</a></nav>
+  <main>
   <header class="hero">
     <div>
       <div class="eyebrow">Smart Disruptions · Character model sheet · Vol. 01</div>
@@ -182,8 +185,9 @@ footer a { color: var(--moon); }
   <section class="lineup-sec">
     <h2>Height lineup</h2>
     <p class="sub">Everyone on one ground line, at the same scale: the three squads in order, then the rogues, boss last. Scroll sideways.</p>
-    <div class="lineup-scroll"><div class="lineup" id="lineup"></div></div>
+    <div class="lineup-scroll" tabindex="0" role="region" aria-label="Height lineup, scrolls sideways"><div class="lineup" id="lineup"></div></div>
   </section>
+  </main>
 
   <footer>
     <span>Drawn on Kiru's own path data (hood, face, torso, shoe) from <code>Kiru.tsx</code>. Vector, so every character scales to a billboard.</span>
@@ -692,7 +696,7 @@ document.getElementById('hero-kiru').innerHTML = svg(KIRU_SVG, 'Kiru, the Smart 
 CAST.concat(ROGUES, [KIRU_CARD]).forEach(c => { c.svg = c.draw(); });
 const who = (name) => name === 'Kiru' ? KIRU_CARD : CAST.find(c => c.name === name);
 const card = (c, i, rogue) => `
-  <article class="card${rogue ? ' rogue' : ''}" style="--sig:${c.sig}">
+  <article class="card${rogue ? ' rogue' : ''}${c === KIRU_CARD ? ' kiru' : ''}" style="--sig:${c.sig}">
     <div class="stage"><span class="code">${c.code}</span><span class="cls">${c.cls}</span>${svg(c.svg, c.name).replace('class="char"', `class="char" style="animation-delay:-${(i * 0.37).toFixed(2)}s"`)}</div>
     <div class="info">
       <div class="name"><h3>${c.name}</h3><span lang="ja">${c.kana}</span></div>

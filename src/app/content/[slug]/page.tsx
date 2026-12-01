@@ -15,6 +15,7 @@ import { formatDate } from '@/lib/format';
 import { getFieldNotes, isArchivedPost } from '@/lib/fieldNotes';
 import { imageSize, readingMinutes } from '../post-extras';
 import '../writing.css';
+import { metaDescription } from '@/lib/metaDescription';
 
 // In-body interactive slots. A post drops the marker on its own line where the
 // component belongs; the body is rendered as markdown either side of it. Posts
@@ -47,7 +48,7 @@ export async function generateMetadata({
 
   return {
     title: `${entry.title} — SmartDisruptions`,
-    description: entry.excerpt,
+    description: metaDescription(entry.excerpt),
     alternates: { canonical: `/content/${entry.slug}` },
     openGraph: {
       title: entry.title,
@@ -56,7 +57,7 @@ export async function generateMetadata({
       url: `/content/${entry.slug}`,
       // article:published_time + article:author (fixes the "no author / no
       // publish date" warning in social validators) + article:tag.
-      publishedTime: new Date(entry.publishDate).toISOString(),
+      publishedTime: entry.publishDate,
       authors: ['Josh'],
       tags: entry.tags,
       // Prefer the title-baked social card; fall back to the on-page hero.
@@ -186,7 +187,7 @@ export default async function ContentDetail({
     '@type': 'Article',
     headline: entry.title,
     description: entry.excerpt,
-    datePublished: new Date(entry.publishDate).toISOString(),
+    datePublished: entry.publishDate,
     author: {
       '@type': 'Person',
       name: 'Josh',

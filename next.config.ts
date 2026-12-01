@@ -26,7 +26,23 @@ const nextConfig: NextConfig = {
    * to reach people. See public/sw.js.
    */
   async headers() {
+    // Pictures, video files and 3D models in public/ keep their names when
+    // they change rarely, if ever, so a browser may reuse its copy for a day,
+    // then use it once more while it fetches a fresh one in the background.
+    // Vercel's default for these was max-age=0, must-revalidate: a round trip
+    // per image on every visit (audit, 2026-11-30). `:path+` needs at least one
+    // segment, so the /videos and /models pages themselves are not matched.
+    const media = 'public, max-age=86400, stale-while-revalidate=604800';
     return [
+      ...[
+        '/images/:path+',
+        '/videos/:path+',
+        '/films/:path+',
+        '/models/:path+',
+      ].map((source) => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: media }],
+      })),
       {
         source: '/sw.js',
         headers: [
@@ -133,6 +149,17 @@ const nextConfig: NextConfig = {
           source: '/games/tumbler',
           destination: '/games/tumbler/index.html',
         },
+        // King of the Pole: tetherball against the kids from the story, one
+        // file in public/games (the vault's Tools/tether-ball, built with
+        // `--site public/games/king-of-the-pole`: the --prod game under its
+        // site name, with its canonical and share card), and its fourteen
+        // music tracks are scripts beside it in
+        // music/, each fetched when it is about to play. Real files are served
+        // before this rewrite runs, so they need no rule of their own.
+        {
+          source: '/games/king-of-the-pole',
+          destination: '/games/king-of-the-pole/index.html',
+        },
         // Portfolio Ledger: the public demo of my net-worth tracker, one file in
         // public/demo on made-up data (built from my private ledger's source
         // with --public, which leaves its real settings out). Its Home Screen
@@ -195,7 +222,13 @@ const nextConfig: NextConfig = {
           destination: '/games/the-moon-pearl/index.html',
         },
         // The Broom & Blade Arcade's five machines: the same, one file each.
-        ...['hoop-quest', 'kid-volt-knockout', 'whack-a-dust-bunny', 'ring-toss', 'milk-bottle-knockdown'].map((name) => ({
+        ...[
+          'hoop-quest',
+          'kid-volt-knockout',
+          'whack-a-dust-bunny',
+          'ring-toss',
+          'milk-bottle-knockdown',
+        ].map((name) => ({
           source: `/games/${name}`,
           destination: `/games/${name}/index.html`,
         })),
@@ -218,47 +251,85 @@ const nextConfig: NextConfig = {
     return [
       // Paper Crane Insights became Moonbowl Insights on 2026-11-13, so the
       // report and the ramen ordering site are one made-up truck. Old links land on it.
-      { source: '/demo/paper-crane-insights', destination: '/demo/moonbowl-insights', permanent: true },
-      { source: '/demo/paper-crane-insights/:path*', destination: '/demo/moonbowl-insights', permanent: true },
-      { source: '/built/paper-crane-insights', destination: '/built/moonbowl-insights', permanent: true },
-      { source: '/apps/paper-crane-insights', destination: '/apps/moonbowl-insights', permanent: true },
-      // What I Built's index, folded into About.
-      { source: '/built', destination: '/about', permanent: true },
+      {
+        source: '/demo/paper-crane-insights',
+        destination: '/demo/moonbowl-insights',
+        permanent: true,
+      },
+      {
+        source: '/demo/paper-crane-insights/:path*',
+        destination: '/demo/moonbowl-insights',
+        permanent: true,
+      },
+      {
+        source: '/built/paper-crane-insights',
+        destination: '/built/moonbowl-insights',
+        permanent: true,
+      },
+      {
+        source: '/apps/paper-crane-insights',
+        destination: '/apps/moonbowl-insights',
+        permanent: true,
+      },
+      // What I Built's index, folded into the work, which is the Apps page
+      // (/apps) since November 2026. /apps itself redirected to /about until
+      // then, so /about must never redirect back (app/about/page.tsx).
+      { source: '/built', destination: '/apps', permanent: true },
       // Pages taken off the site (Josh's call): five on 2026-10-07 and AUREUM
       // Snake on 2026-10-12. Their old addresses land on the work, on About,
       // instead of a 404.
-      ...['pembroke-file', 'field-office', 'grove', 'pebble-kart', 'going-traveling', 'aureum-snake'].flatMap((slug) => [
-        { source: `/built/${slug}`, destination: '/about', permanent: true },
-        { source: `/apps/${slug}`, destination: '/about', permanent: true },
+      ...[
+        'pembroke-file',
+        'field-office',
+        'grove',
+        'pebble-kart',
+        'going-traveling',
+        'aureum-snake',
+      ].flatMap((slug) => [
+        { source: `/built/${slug}`, destination: '/apps', permanent: true },
+        { source: `/apps/${slug}`, destination: '/apps', permanent: true },
       ]),
       // The Notebook design (this site's old look, kept as a static copy under
       // /archive/notebook) came off the site on 2026-11-17, Josh's call. Its
       // page and the copy itself land on the work, on About.
-      { source: '/built/notebook', destination: '/about', permanent: true },
-      { source: '/archive/notebook', destination: '/about', permanent: true },
+      { source: '/built/notebook', destination: '/apps', permanent: true },
+      { source: '/archive/notebook', destination: '/apps', permanent: true },
       {
         source: '/archive/notebook/:path*',
-        destination: '/about',
+        destination: '/apps',
         permanent: true,
       },
       // The two Pembroke File articles went with the game (Josh, 2026-10-07).
-      ...['escape-room-ate-my-resume', 'escape-room-build-playbook'].map((slug) => ({
-        source: `/content/${slug}`,
-        destination: '/content',
-        permanent: true,
-      })),
+      ...['escape-room-ate-my-resume', 'escape-room-build-playbook'].map(
+        (slug) => ({
+          source: `/content/${slug}`,
+          destination: '/content',
+          permanent: true,
+        })
+      ),
       // Rhythm and Blade was Path Not Taken until 2026-11-06 (Josh's call). That
       // name now belongs to a different game, Kiru's story, which will want
       // these addresses back, so the redirects are temporary: a browser does
       // not keep them, and dropping them later frees the old slug.
-      { source: '/games/path-not-taken', destination: '/games/rhythm-and-blade', permanent: false },
-      { source: '/built/path-not-taken', destination: '/built/rhythm-and-blade', permanent: false },
+      {
+        source: '/games/path-not-taken',
+        destination: '/games/rhythm-and-blade',
+        permanent: false,
+      },
+      {
+        source: '/built/path-not-taken',
+        destination: '/built/rhythm-and-blade',
+        permanent: false,
+      },
       // The short films' first address. They live in the one video library
       // now (Josh's call, 2026-11-16), so /films opens it with the films picked.
-      { source: '/films', destination: '/videos?kind=code-film', permanent: false },
-      { source: '/apps', destination: '/about', permanent: true },
+      {
+        source: '/films',
+        destination: '/videos?kind=code-film',
+        permanent: false,
+      },
       { source: '/apps/:slug', destination: '/built/:slug', permanent: true },
-      { source: '/websites', destination: '/about', permanent: true },
+      { source: '/websites', destination: '/apps', permanent: true },
       // The Writing page was paged (/content/page/2, …) until 2026-10-26. Its
       // front holds the current notes now, and every note that was on a
       // numbered page is in the archive.

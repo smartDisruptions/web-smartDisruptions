@@ -12,6 +12,7 @@ import Footer from '@/components/Footer';
 import KiruDefs from '@/components/kiru/KiruDefs';
 import SiteFX from '@/components/SiteFX';
 import PaletteTrigger from '@/components/palette/PaletteTrigger';
+import { metaDescription } from '@/lib/metaDescription';
 
 // Display: Dela Gothic One — a Japanese poster gothic, headlines only.
 // Self-hosted as a Latin-only subset (fonts/dela-gothic-one-latin.woff2, cut
@@ -41,8 +42,9 @@ const read = Literata({
 export const metadata: Metadata = {
   metadataBase: new URL('https://smartdisruptions.com'),
   title: 'SmartDisruptions — building real things with AI, in public',
-  description:
-    'Honest breakdowns of things I build with AI — the timeline, the method, and the parts worth copying. The goal: make advanced AI usable for people who feel behind, stuck, or underpowered.',
+  description: metaDescription(
+    'Honest breakdowns of things I build with AI — the timeline, the method, and the parts worth copying. The goal: make advanced AI usable for people who feel behind, stuck, or underpowered.'
+  ),
   applicationName: 'Smart Disruptions',
   appleWebApp: {
     capable: true,
@@ -89,8 +91,11 @@ export const viewport: Viewport = {
 };
 
 // Runs before first paint: the saved theme, else the OS preference, and the
-// browser chrome colour to match — no flash of the wrong theme.
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#090b16':'#f4efe4');}catch(e){}})();`;
+// browser chrome colour to match — no flash of the wrong theme. Reading the
+// saved theme has its own try: where storage is blocked (Safari's "Block all
+// cookies") it throws, and that used to skip the OS fallback too, so a dark
+// phone got a light page until the app hydrated.
+const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}try{if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#090b16':'#f4efe4');}catch(e){}})();`;
 
 export default function RootLayout({
   children,

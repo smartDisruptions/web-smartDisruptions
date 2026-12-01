@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.4,
     },
     { url: `${BASE}/market-storm`, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/about`, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${BASE}/apps`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE}/about-me`, changeFrequency: 'monthly', priority: 0.7 },
     {
       url: `${BASE}/build-websites`,
@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { url: `${BASE}/learn`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/videos`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE}/models`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/games`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${BASE}/kiru/cast`, changeFrequency: 'monthly', priority: 0.4 },
     {
@@ -70,6 +71,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.4,
     },
+    // The Moon Pearl, the first escape room (a single-file game like these).
+    {
+      url: `${BASE}/games/the-moon-pearl`,
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
     {
       url: `${BASE}/games/moondrift`,
       changeFrequency: 'monthly',
@@ -87,6 +94,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/games/tumbler`,
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
+    {
+      url: `${BASE}/games/king-of-the-pole`,
       changeFrequency: 'monthly',
       priority: 0.4,
     },

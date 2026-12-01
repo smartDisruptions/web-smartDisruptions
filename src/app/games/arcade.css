@@ -1003,11 +1003,21 @@
 .ft .rr-start {
   text-decoration: none;
 }
-/* The Start sits low, under the vault door, so the door is all there. */
+/* The Start sits low, on the court in front of the pole, so both players and
+   every ball are all there. It sat at 7% under Tumbler's vault door; King of
+   the Pole's picture has less room under it, and at 7% the button stood on
+   the near kid's shoes from a tablet's width up. */
 .ft-start-wrap.rr-start-wrap {
   top: auto;
-  bottom: 7%;
+  bottom: 3%;
   translate: -50% 0;
+}
+/* Below 64rem the screen is too short for the button and "Free play" to both
+   fit under those shoes, so the line steps aside. */
+@media (max-width: 63.99rem) {
+  .ft-start-wrap .rr-hint {
+    display: none;
+  }
 }
 .ft-foot {
   display: flex;
@@ -1018,6 +1028,22 @@
 }
 .ft-foot .arc-tags {
   margin: 0;
+}
+/* Details, and the game's own website when it has one: they stay together. */
+.ft-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+/* Narrow phones: a little less padding, so the two share a line from 375px
+   up. Narrower than that, the website's link takes the next line. */
+@media (max-width: 26rem) {
+  .ft-links {
+    gap: 0.35rem;
+  }
+  .ft-links .arc-more {
+    padding-inline: 0.7rem;
+  }
 }
 
 /* Rooftop Run's own page (./rooftop-run): room above the cabinet for the way
@@ -1092,6 +1118,23 @@
 }
 .rr-keys .rr-touch {
   display: none;
+}
+/* The labeled directions: one full sentence a line, no dot separators. */
+.rr-how-box {
+  display: grid;
+  gap: 0.45rem;
+}
+.rr-keys.rr-how {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.rr-keys.rr-how > span {
+  white-space: normal; /* each line wraps as a sentence; the grid makes it a row of its own */
+}
+.rr-keys.rr-how > span:not(:first-child)::before {
+  content: none;
 }
 @media (hover: none) and (pointer: coarse) {
   .rr-keys .rr-touch {

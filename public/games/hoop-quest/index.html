@@ -62,6 +62,9 @@ h1{font-family:var(--display);font-weight:900;color:var(--gold);font-size:38px;l
 .sub{font-family:var(--display);font-style:italic;color:var(--parch);opacity:.85;margin:8px 0 18px;font-size:17px}
 .rules{color:var(--parch);font-size:15px;line-height:1.5;margin-bottom:18px;text-align:left}
 .rules b{color:var(--gold)}
+.rules-h{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.rules-p{margin:2px 0 8px}
+.rules-p:last-child{margin-bottom:0}
 .big{font-family:var(--display);font-size:64px;font-weight:900;color:var(--gold);line-height:1;margin:6px 0}
 .tag{display:inline-block;background:var(--wood);border:2px solid var(--oak);border-radius:999px;padding:4px 12px;
   font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--parch);margin:4px 2px}
@@ -133,9 +136,10 @@ button.ghost{background:none;color:var(--parch);box-shadow:none;border:2px solid
     <h1>Hoop Quest</h1>
     <div class="sub">A Broom &amp; Blade arcade cabinet</div>
     <div class="rules">
-      <b>Drag</b> a ball up with your finger and <b>flick</b> it at the hoop.<br>
-      You get <b>30 balls</b>. The basket holds still for the first <b>10</b>, then starts to move.<br>
-      A basket is <b>2 points</b>. Flick <b>hard</b> from down low so it flies over the backboard: a <b>★ Sky Shot</b> is <b>3 points</b>.
+      <div class="rules-h">How to play</div>
+      <p class="rules-p"><b>Drag</b> a ball up with your finger and <b>flick</b> it at the hoop. You get <b>30 balls</b>. The basket holds still for the first <b>10</b>, then it starts to move.</p>
+      <div class="rules-h">How to score</div>
+      <p class="rules-p">A basket is worth <b>2 points</b>. Flick <b>hard</b> from down low so the ball flies over the backboard and drops in, and you get a <b>★ Sky Shot</b> for <b>3</b>. Flick even harder and it might reach space for <b>5</b>!</p>
     </div>
     <div id="best" class="tag">Best: 0 pts</div>
     <button id="play">Take the shot</button>

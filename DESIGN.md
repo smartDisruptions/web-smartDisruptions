@@ -224,16 +224,35 @@ animation of layout properties, nothing that animates while off screen.
 - A **tab bar** (Home, Writing, Learn, Play, About) where a thumb reaches.
   About's tab is Josh's photo, the way an app's last tab is its profile. The
   top bar tucks away while you scroll down and returns when you scroll up.
-- **The tab bar holds five, and Play holds two rooms** (since November 2026):
-  the Arcade and Videos. You play a game and you press play on a video, so
-  one word covers both, and Videos did not need a sixth tab. A strip under the
-  top bar on both pages switches rooms (`PlayRooms`): a segmented control in
-  the tab bar's own language, the current room on the same soft vermilion
-  pill, its stamp inked. It is two links, not two tabs, so each room keeps
-  its own address and Back works. The pill has a view-transition-name and
-  slides across when the page changes. A wide window has room for both words,
-  so the header names Arcade and Videos and the strip steps aside. If Videos
-  outgrows the room, promoting it is one line in `nav.ts`.
+- **The tab bar holds five, and Play holds three rooms** (since November
+  2026): the Arcade, Videos and Models. You play a game, you press play on a
+  video and you play with a model, so one word covers all three, and none of
+  them needed a sixth tab. A strip under the top bar on each page switches
+  rooms (`PlayRooms`): a segmented control in the tab bar's own language, the
+  current room on the same soft vermilion pill, its stamp inked. They are
+  links, not tabs, so each room keeps its own address and Back works. The
+  pill has a view-transition-name and slides across when the page changes. A
+  wide window has room for the words, so the header names each room and the
+  strip steps aside. If a room outgrows it, promoting it is one line in
+  `nav.ts`.
+- **Every 3D model lives on one stage** (since November 2026): `/models`
+  holds the characters, weapons and props from the games, on a turntable.
+  - **One stage, one shelf.** The stage holds its place beside its controls
+    on a wide window, and on a phone it pins under the top bar so a slider
+    and what it moves are on screen together.
+  - **It is written for someone who has never opened a 3D program.** The
+    numbered tabs take the model apart (shape, paint, bones, moves) and say
+    what each part is in plain words; the page's own words for them are
+    shape, paint, bones and moves, with the trade's words given once.
+  - **The stage is the room, the canvas is glass.** The canvas is
+    transparent and the room behind it is CSS, so it follows the theme for
+    nothing. Clay and its inked triangles are an object, like Kiru: the same
+    in both themes.
+  - **Speed.** three.js and the engine (`stage.ts`) load after first paint
+    and only on this page; a model is one meshopt-compressed `.glb` (0.1 to
+    2 MB) fetched when it is picked; the stage draws only when something has
+    changed and stops off screen. A new model is one entry in
+    `src/data/models.ts`.
 - **What I Built lives on About** (since October 2026): its index was folded
   into `/about`, the work, and `/built` redirects there. Each thing keeps its
   own page at `/built/<slug>`, which lights the About tab.

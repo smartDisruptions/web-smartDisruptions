@@ -1559,7 +1559,7 @@ export default function Article() {
         {/* ── Receipts ───────────────────────────────────────────────── */}
         <section className="ak-receipts" aria-labelledby="ak-made-t">
           <div className="ak-made">
-            <p className="sd-kicker">Receipts</p>
+            <p className="sd-kicker">Method</p>
             <h2 id="ak-made-t" className="font-display ak-ch-title">
               How this article was made
             </h2>

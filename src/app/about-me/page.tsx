@@ -6,7 +6,9 @@ import { IconArrowRight } from '@/components/icons';
 import AboutSwitch from '@/components/about/AboutSwitch';
 import AboutNext from '@/components/about/AboutNext';
 import { shareMeta } from '@/lib/shareCard';
+import { GAME_SLUGS } from '@/data/apps';
 import './about.css';
+import PriorityImg from '@/components/PriorityImg';
 
 const TITLE = 'About me — SmartDisruptions';
 const DESCRIPTION =
@@ -27,18 +29,30 @@ export const metadata: Metadata = {
  * Until October 2026 this page was "The Path", a career timeline and a
  * skills list. Josh didn't want it to read as a résumé any more, so it became
  * a meishi: who I am in two sentences, a plain note that I build with Claude,
- * and three ways in (the Arcade, the Writing, Learn). Chosen from four
+ * and three ways in (the Arcade, Apps and Learn; Apps took the
+ * Writing's place in November 2026, since the fusuma above already opens it). Chosen from four
  * designs previewed side by side (the letter, the card, three doors, made
  * with Claude); the timeline and the other three are in git history.
  *
- * Every claim on the card is one the site already made before the redesign:
- * self-taught since 2008, an engineer at a university, games with my son.
+ * The story itself (BIO) grew from two sentences to five short paragraphs
+ * in November 2026.
  *
  * Styles: ./about.css (ab-).
  */
+/*
+ * The story (Josh's pick, November 2026, from candidates previewed on the
+ * card): the path in two short paragraphs, then the AI skills he wants it to
+ * carry, then what they built. Every claim is one the site already makes
+ * (most are on /resume) or is in his own record. "Almost anything" and
+ * "take software apart" are worded to what that record backs.
+ */
 const BIO = [
-  'I’ve been teaching myself to build things since 2008, and by day I’m a software engineer at a university.',
-  'After hours I build websites, apps and games, and I put them here. A few of the games I made with my son.',
+  'In 2008 I taught myself to build websites with WordPress and started selling them to clients. By 2010 the work had shifted toward marketing and SEO (getting sites found on Google). That lasted a few years.',
+  'These days my job is enterprise software development at a university.',
+  'AI became part of every workday around 2023. Today I can build almost anything digital with Claude and other agentic models.',
+  'It comes down to setting the AI up well. Data gets organized so the AI can read it. Tools get plugged in through MCP so it can act. Teams of AI agents work from one written plan. And the full system is designed up front, from the page you see to the database behind it.',
+  'Two more skills help: pulling data out of messy sources, and taking software apart to learn how it works before building my own.',
+  `That’s how a food truck got online ordering with real card payments, how my university got its Net Price Calculator, and how this site got ${GAME_SLUGS.length} games. A few of them were made with my son.`,
 ];
 
 const DOORS = [
@@ -49,10 +63,10 @@ const DOORS = [
     line: 'Games I built. Free, and they run in your browser.',
   },
   {
-    href: '/content',
-    kanji: '書',
-    name: 'The Writing',
-    line: 'What I learn building with AI, with the receipts.',
+    href: '/apps',
+    kanji: '器',
+    name: 'Apps',
+    line: 'Everything I’ve built: websites, apps and games. Free to try.',
   },
   {
     href: '/learn',
@@ -65,7 +79,7 @@ const DOORS = [
 export default function AboutPage() {
   return (
     <div className="ab-page">
-      {/* The fusuma to /about, the work; the same switch heads both pages. */}
+      {/* The fusuma to /content, the writing; the same switch heads both pages. */}
       <AboutSwitch current="person" />
 
       <div className="ab-stage">
@@ -74,8 +88,9 @@ export default function AboutPage() {
         <section className="ab-card" aria-labelledby="ab-name">
           <span className="ab-band" aria-hidden />
           <div className="ab-top">
-            {/* eslint-disable-next-line @next/next/no-img-element -- a 12 KB pre-sized webp; it is the LCP image, so it loads eagerly at high priority */}
-            <img
+            {/* A 12 KB pre-sized webp; it is the LCP image, so it loads eagerly
+                at high priority, on this page only (see PriorityImg). */}
+            <PriorityImg
               src="/images/josh.webp"
               alt=""
               width={320}

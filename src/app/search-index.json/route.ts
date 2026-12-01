@@ -70,12 +70,12 @@ export function GET() {
       x: 'learn game games play canvas newsletter email',
     },
     {
-      // What I Built was folded into About (the work) in October 2026; the
-      // name still finds it, and opens the wall that holds all of it.
+      // What I Built is the Apps page now; the name still finds it, and
+      // opens the wall that holds all of it.
       t: 'What I Built',
-      u: '/about#wall',
+      u: '/apps#wall',
       k: 'Page',
-      d: 'Websites, apps and games, live, on About',
+      d: 'Websites, apps and games, live, on Apps',
       x: 'built projects websites apps work portfolio',
     },
     { t: 'Arcade', u: '/games', k: 'Page', d: 'Games you can play right now' },
@@ -89,11 +89,11 @@ export function GET() {
       x: 'storm reports earnings research thesis archive',
     },
     {
-      t: 'About',
-      u: '/about',
+      t: 'Apps',
+      u: '/apps',
       k: 'Page',
-      d: 'The work: everything I built, with receipts',
-      x: 'about builds built projects receipts work',
+      d: 'The work: everything I built',
+      x: 'apps builds built projects work about',
     },
     {
       t: 'Videos',
@@ -101,6 +101,13 @@ export function GET() {
       k: 'Page',
       d: 'Music videos, films drawn in code and game trailers, by Claude model',
       x: 'video videos music song lofi film films short movie animation shader code generative trailer trailers game showcase model benchmark compare claude opus 5.5 fable 5.2 keep the light on learn again lyrics 186,282 speed of light three against four fox moon rose window one drop escapement kiru tether ball slap champion',
+    },
+    {
+      t: '3D Models',
+      u: '/models',
+      k: 'Page',
+      d: 'Game characters, weapons and props on a turntable, taken apart and explained',
+      x: '3d model models animation animations character rig skeleton bones mesh triangles texture paint viewer turntable rotate lantern district oni kappa tengu yokai keeper bow katana shotgun godot blender tripo mixamo how it was made',
     },
     {
       t: 'About Josh',

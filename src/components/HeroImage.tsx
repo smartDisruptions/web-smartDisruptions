@@ -1,4 +1,5 @@
 import type { PostSummary } from '@/lib/posts';
+import PriorityImg from './PriorityImg';
 
 /**
  * A post's hero, in whichever theme the site is currently wearing.
@@ -40,10 +41,13 @@ export default function HeroImage({
   const alt = post.heroImageAlt ?? post.title;
   const loading = priority ? undefined : ('lazy' as const);
   const fetchPriority = priority ? ('high' as const) : undefined;
+  // A priority hero renders client-side so its preload stays on its own page
+  // instead of riding every prefetch of it (see PriorityImg).
+  const Img = priority ? PriorityImg : 'img';
 
   if (!post.heroImageLight) {
     return (
-      <img
+      <Img
         src={post.heroImage}
         alt={alt}
         width={width}
@@ -58,7 +62,7 @@ export default function HeroImage({
 
   return (
     <>
-      <img
+      <Img
         src={post.heroImage}
         alt={alt}
         width={width}
@@ -68,7 +72,7 @@ export default function HeroImage({
         decoding="async"
         className={`hero-themed-dark ${className}`.trim()}
       />
-      <img
+      <Img
         src={post.heroImageLight}
         alt={alt}
         width={width}

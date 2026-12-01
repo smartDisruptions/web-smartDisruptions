@@ -33,32 +33,37 @@ export default function RooftopCabinet() {
         </div>
         <div className="rr-deck">
           <p className="rr-blurb">
-            Kiru runs the rooftops of the town below. I built six levels for him, each one timed to its own song,
-            and six ways to move through them: run, kite, roll, parasol, dragon and shadow step. Practice mode
-            lets you drop checkpoints, every level hides three secret scrolls, and Classic, the endless run this
-            cabinet started with, is still on the menu. Nothing about the game loads until you press Start.
+            Run Kiru across the rooftops of the town below. Each of the six levels has its own song and its own way
+            to move: run, kite, roll, parasol, dragon and shadow step. Every level hides three secret scrolls.
+            Classic is an endless run, and Practice mode lets you drop checkpoints.
           </p>
-          <p id="rr-help" className="rr-keys">
-            <span className="rr-kbd">
-              <kbd>Space</kbd> or{' '}
-              <kbd>
-                <span aria-hidden="true">↑</span>
-                <span className="sr-only">Up arrow</span>
-              </kbd>{' '}
-              to jump
-            </span>
-            <span className="rr-touch">Tap to jump</span>
-            <span>hold to keep jumping, or to climb</span>
-            <span className="rr-kbd">
-              <kbd>P</kbd> pause
-            </span>
-            <span className="rr-kbd">
-              <kbd>M</kbd> sound
-            </span>
-            <span className="rr-kbd">
-              practice: <kbd>C</kbd> / <kbd>X</kbd> checkpoints
-            </span>
-          </p>
+          <div className="rr-how-box">
+            <h2 className="rr-kick">How to play</h2>
+            <p id="rr-help" className="rr-keys rr-how">
+              <span className="rr-kbd">
+                <span>
+                  Press <kbd>Space</kbd> or{' '}
+                  <kbd>
+                    <span aria-hidden="true">↑</span>
+                    <span className="sr-only">Up arrow</span>
+                  </kbd>{' '}
+                  to jump.
+                </span>
+              </span>
+              <span className="rr-touch">Tap the screen to jump.</span>
+              <span>Hold it down to keep jumping, or to climb.</span>
+              <span className="rr-kbd">
+                <span>
+                  Press <kbd>P</kbd> to pause, and <kbd>M</kbd> to turn the sound on or off.
+                </span>
+              </span>
+              <span className="rr-kbd">
+                <span>
+                  In Practice mode, press <kbd>C</kbd> to drop a checkpoint, and <kbd>X</kbd> to remove the last one.
+                </span>
+              </span>
+            </p>
+          </div>
         </div>
       </div>
     </section>

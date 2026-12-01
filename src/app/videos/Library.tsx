@@ -501,13 +501,15 @@ export default function Library({ perch }: { perch?: ReactNode }) {
                       type="button"
                       className="vd-kind"
                       aria-pressed={f.kind === k.id}
-                      aria-label={`${k.label}, ${n}`}
                       disabled={!n && f.kind !== k.id}
                       onClick={() => refine({ kind: k.id })}
                     >
                       <Stamp id={k.id} />
-                      <span className="vd-kind-name" aria-hidden="true">
+                      {/* Named by its own words ("All videos, 11"), so voice
+                          control can say what it sees. */}
+                      <span className="vd-kind-name">
                         {k.label}
+                        <span className="sr-only">, </span>
                         <span className="vd-kind-n">{n}</span>
                       </span>
                     </button>
@@ -644,9 +646,11 @@ export default function Library({ perch }: { perch?: ReactNode }) {
                     href={videoFile(x, 'film.mp4')}
                     className="vd-card sd-card"
                     aria-current={x.slug === cur ? 'true' : undefined}
-                    aria-label={`Play ${x.title}, ${kindOf(x).one.toLowerCase()}, ${runTime(x.seconds)}, made with ${makerOf(x).short}`}
                     onClick={(e) => tap(e, x)}
                   >
+                    {/* Named by what it shows, title first: "Play Keep the
+                        Light On, Music video · Fable 5.2, 2:54". */}
+                    <span className="sr-only">Play </span>
                     <span className="vd-thumb">
                       {/* eslint-disable-next-line @next/next/no-img-element -- see above */}
                       <img
@@ -658,7 +662,7 @@ export default function Library({ perch }: { perch?: ReactNode }) {
                         decoding="async"
                       />
                       <Stamp id={x.kind} />
-                      <span className="vd-len">
+                      <span className="vd-len" aria-hidden="true">
                         {x.slug === cur ? 'On screen' : runTime(x.seconds)}
                       </span>
                     </span>
@@ -667,6 +671,7 @@ export default function Library({ perch }: { perch?: ReactNode }) {
                       <span className="vd-sub">
                         {kindOf(x).one} &middot; {makerOf(x).short}
                       </span>
+                      <span className="sr-only">, {runTime(x.seconds)}</span>
                       <span className="vd-card-line">{x.line}</span>
                     </span>
                   </a>
