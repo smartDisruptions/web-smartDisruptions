@@ -79,7 +79,7 @@ export default function DojoMap() {
     {
       href: '/content',
       title: 'Writing',
-      line: 'What I learn building, with receipts.',
+      line: 'What I learn building with AI.',
       count: `${notes} notes`,
       kanji: '書',
       pose: 'read',

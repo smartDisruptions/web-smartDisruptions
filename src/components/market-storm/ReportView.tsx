@@ -753,8 +753,8 @@ function stopsFor(report: MarketStormReport) {
           },
         ]
       : []),
-    { part: 'Receipts', id: 'method', label: 'How this was researched' },
-    { part: 'Receipts', id: 'sources', label: 'Sources' },
+    { part: 'Method', id: 'method', label: 'How this was researched' },
+    { part: 'Method', id: 'sources', label: 'Sources' },
   ];
 }
 

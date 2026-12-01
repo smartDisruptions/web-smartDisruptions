@@ -276,7 +276,7 @@ function Part({
           </ul>
         </RevealOnScroll>
         <div>
-          <h3 className="bt-sr">Receipts for {part.heading.toLowerCase()}</h3>
+          <h3 className="bt-sr">Numbers for {part.heading.toLowerCase()}</h3>
           <dl className="bt-receipts">
             {part.receipts.map((r) => (
               <div key={r.label} className="bt-receipt sd-reveal">
