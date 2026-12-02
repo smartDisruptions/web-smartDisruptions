@@ -27,6 +27,7 @@ const SOURCES = new Set([
   'websites',
   'apps',
   'games',
+  'about',
 ]);
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;

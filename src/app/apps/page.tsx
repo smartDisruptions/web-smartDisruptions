@@ -21,14 +21,13 @@ export const metadata: Metadata = {
 /**
  * Apps (/apps) — the work. It was About's first page (/about) until
  * November 2026, when it took Writing's place in the nav as Apps and
- * Writing took its place beside About Me (Josh's call). /about still
- * shows this page (app/about/page.tsx says why).
+ * Writing took its place beside About Me (Josh's call). /about showed this
+ * page for a month after that; since December 2026 it is the About page.
  *
  * What I Built (/built) was folded into this page in October 2026 (Josh's
  * call), and its nav tab went with it; /built redirects here, and each thing
- * keeps its own page at /built/<slug>. Its sibling, /about-me, is the
- * person; the fusuma at the top of both slides between them
- * (components/about/AboutSwitch).
+ * keeps its own page at /built/<slug>. The card at its foot opens
+ * /about-me, the person.
  *
  * The page is a short stack (Josh, 2026-10-26: the four projects, More
  * builds and the games came off, leaving the wall to hold all of it):

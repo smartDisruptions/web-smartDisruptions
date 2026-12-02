@@ -1,0 +1,877 @@
+/*
+  /about — the site (夢, "dream"). Why it exists, in very few words.
+
+  One narrow column and a lot of air: a claim, two lines you can cut, a small
+  stage with four scenes, three doors, and the list. Type does the work; the
+  only things that move on their own are Kiru and, while it is on screen, the
+  stage. Everything else moves once, when you reach it or touch it.
+
+  Prefix: as-
+*/
+
+.as-page {
+  overflow-x: clip; /* the watermark bleeds, never the page */
+  padding-bottom: 1rem;
+}
+
+/* ── Shared type ────────────────────────────────────────────────────────── */
+
+.as-h2 {
+  margin-top: 0.9rem;
+  font-size: clamp(1.9rem, 7.6vw, 3.4rem);
+  line-height: 1.06;
+  color: var(--sd-text-primary);
+}
+.as-sub {
+  margin-top: 0.85rem;
+  font-size: clamp(1.1rem, 3.6vw, 1.32rem);
+  line-height: 1.5;
+  color: var(--sd-text-secondary);
+}
+
+.as-cut,
+.as-how,
+.as-made,
+.as-join {
+  position: relative;
+  max-width: 44rem;
+  margin: 6.5rem auto 0;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 40rem) {
+  .as-cut,
+  .as-how,
+  .as-made,
+  .as-join {
+    margin-top: 9.5rem;
+    padding-inline: 1.5rem;
+  }
+}
+
+/* ── 1. The claim ───────────────────────────────────────────────────────── */
+
+.as-hero {
+  position: relative;
+  isolation: isolate;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 3.25rem 1.25rem 0;
+}
+@media (min-width: 40rem) {
+  .as-hero {
+    padding: 5.5rem 1.5rem 0;
+  }
+}
+@media (min-width: 64rem) {
+  .as-hero {
+    max-width: 66rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem;
+    padding-top: 6.5rem;
+  }
+}
+.as-mark {
+  z-index: -1;
+  top: -1.5rem;
+  right: -6rem;
+  width: clamp(17rem, 80vw, 33rem);
+  height: auto;
+  aspect-ratio: 1;
+}
+@media (min-width: 64rem) {
+  .as-mark {
+    right: -2rem;
+    top: 2rem;
+    width: 27rem;
+  }
+}
+.as-h1 {
+  margin-top: 1.1rem;
+  /* "amazing things." is 8.3em wide and must hold one line (the slash
+     needs it to): 10.2vw keeps it inside the column down to 320px. */
+  font-size: clamp(2rem, 10.2vw, 4.9rem);
+  line-height: 1.03;
+  color: var(--sd-text-primary);
+}
+.as-h1-line {
+  display: block;
+  white-space: nowrap;
+}
+.as-lead {
+  margin-top: 1.5rem;
+  font-size: clamp(1.2rem, 4.6vw, 1.65rem);
+  line-height: 1.4;
+  color: var(--sd-text-secondary);
+}
+.as-hero-kiru {
+  display: block;
+  width: clamp(8.5rem, 36vw, 12rem);
+  height: auto;
+  margin: 0.5rem -0.5rem 0 auto;
+}
+@media (min-width: 64rem) {
+  .as-hero-kiru {
+    width: 17rem;
+    margin: 0;
+  }
+}
+
+/* ── 2. The cut ─────────────────────────────────────────────────────────── */
+
+/* Kiru stands at its head, so it needs less air above it than the rest. */
+.as-cut {
+  margin-top: 4.5rem;
+}
+@media (min-width: 40rem) {
+  .as-cut {
+    margin-top: 7rem;
+  }
+}
+
+.as-cut-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.as-cut-head .sd-kicker {
+  padding-bottom: 0.5rem;
+}
+.as-thrower {
+  flex: none;
+  width: clamp(5.6rem, 24vw, 8rem);
+  height: auto;
+  margin: 0 -0.35rem -0.2rem 0;
+}
+/* While the star is in the air his hand is empty. */
+.as-thrower .k-spin {
+  transition: opacity 0.35s ease;
+}
+.as-cut[data-thrown] .as-thrower .k-spin {
+  opacity: 0;
+  transition-duration: 0s;
+}
+
+.as-olds,
+.as-news {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+  font-size: clamp(1.95rem, 9.2vw, 4.1rem);
+  line-height: 1.14;
+}
+/* A sideways swipe is the blade's; up and down still scrolls the page. */
+.as-olds {
+  touch-action: pan-y;
+}
+
+/* A line you can cut. The words are the real text (the upper half once it
+   is cut); the lower half is a ::before copy with empty alt text, so the
+   words exist once for a crawler and a screen reader. Both halves share one
+   box, so one pair of numbers (--yl, --yr: where the blade met the left and
+   right edges) clips them to the same line. */
+.as-old {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+  text-align: left;
+  color: var(--sd-text-primary);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.as-old:focus-visible {
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+.as-old-t {
+  display: block;
+}
+.as-old::before {
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.as-old-t,
+.as-old::before {
+  transition:
+    translate 0.6s var(--ease-out-expo),
+    rotate 0.6s var(--ease-out-expo),
+    opacity 0.5s ease 0.12s;
+}
+@media (hover: hover) {
+  .as-old[aria-pressed='false']:hover {
+    color: var(--sd-pen-ink);
+  }
+}
+.as-old[aria-pressed='true'] {
+  cursor: default;
+}
+.as-old[aria-pressed='true'] .as-old-t {
+  clip-path: polygon(
+    -8% -50%,
+    108% -50%,
+    108% var(--yr, 36%),
+    100% var(--yr, 36%),
+    0% var(--yl, 66%),
+    -8% var(--yl, 66%)
+  );
+  translate: -0.16em -0.06em;
+  rotate: -1.5deg;
+  opacity: 0.36;
+}
+.as-old[aria-pressed='true']::before {
+  visibility: visible;
+  clip-path: polygon(
+    -8% var(--yl, 66%),
+    0% var(--yl, 66%),
+    100% var(--yr, 36%),
+    108% var(--yr, 36%),
+    108% 150%,
+    -8% 150%
+  );
+  translate: 0.16em 0.1em;
+  rotate: 1.3deg;
+  opacity: 0.36;
+}
+/* The stroke the blade leaves: the site's brush shape, in vermilion, laid
+   along the cut and inked from the side the blade came from. */
+.as-old-s {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: var(--mid, 51%);
+  height: 0.2em;
+  margin-top: -0.1em;
+  background: var(--sd-pen);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9.5C14 5 30 3.2 52 3.6 76 4 98 5.4 118 3c-6 4.8-24 7.8-48 8.4C44 12 20 12.5 2 9.5z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9.5C14 5 30 3.2 52 3.6 76 4 98 5.4 118 3c-6 4.8-24 7.8-48 8.4C44 12 20 12.5 2 9.5z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  rotate: var(--ang, -7deg);
+  scale: 0 1;
+  transform-origin: var(--from, left) center;
+  opacity: 0;
+  pointer-events: none;
+}
+.as-old[aria-pressed='true'] .as-old-s {
+  scale: 1 1;
+  opacity: 1;
+  transition: scale 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Kiru's star. AboutFX flies it; until then it is not there. */
+.as-star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: -0.95rem 0 0 -0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.as-star-b {
+  fill: #cfd5e2;
+  stroke: var(--kiru-line);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.as-star-c {
+  fill: #13152a;
+}
+
+/* The hint keeps its room whether or not it is showing, so nothing below it
+   moves. It hands the second line over; the seal lands when both are cut. */
+.as-hint {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--sd-pen-ink);
+}
+.as-hint-t {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  translate: 0 0.4rem;
+  transition:
+    opacity 0.35s ease,
+    translate 0.5s var(--ease-out-expo);
+}
+.as-hint-t::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-top: 2.5px solid currentColor;
+  border-left: 2.5px solid currentColor;
+  rotate: 45deg;
+  translate: 0 0.18rem;
+}
+.as-cut[data-turn] .as-hint-t {
+  opacity: 1;
+  translate: 0 0;
+}
+.as-hint-seal {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2.6rem;
+  margin-top: -1.3rem;
+  opacity: 0;
+  scale: 1.9;
+  rotate: -8deg;
+}
+.as-cut[data-done] .as-hint-seal {
+  opacity: 1;
+  scale: 1;
+  transition:
+    scale 0.34s cubic-bezier(0.3, 1.5, 0.5, 1) 0.25s,
+    opacity 0.12s ease 0.25s;
+}
+
+.as-now-k {
+  margin-top: 2.4rem;
+}
+.as-news {
+  color: var(--sd-text-primary);
+  transform-origin: left center;
+}
+/* Both lines cut: what it takes now steps forward, once. */
+.as-cut[data-done] .as-news {
+  animation: as-forward 0.7s var(--ease-out-expo) 0.3s both;
+}
+@keyframes as-forward {
+  35% {
+    scale: 1.045;
+  }
+}
+/* The gold highlighter is swiped under each line as it comes up the screen. */
+.as-new {
+  background: linear-gradient(
+      100deg,
+      transparent 0.2em,
+      var(--sd-hl) 0.3em,
+      var(--sd-hl) calc(100% - 0.3em),
+      transparent calc(100% - 0.15em)
+    )
+    0 78% / 100% 0.5em no-repeat;
+  padding: 0 0.12em;
+  margin-inline: -0.12em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .as-new {
+      animation: as-swipe linear both;
+      animation-timeline: view();
+      animation-range: entry 80% cover 20%;
+    }
+  }
+}
+@keyframes as-swipe {
+  from {
+    background-size: 0% 0.5em;
+  }
+}
+
+/* ── 3. The stage ───────────────────────────────────────────────────────── */
+
+.as-stage {
+  position: relative;
+  aspect-ratio: 8 / 5;
+  margin-top: 1.9rem;
+  overflow: clip;
+  border: 1px solid var(--sd-border);
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(110% 80% at 50% 0%, var(--sd-glow), transparent 62%),
+    var(--sd-noise), var(--sd-surface);
+  box-shadow:
+    0 30px 60px -38px var(--sd-card-shadow),
+    0 2px 6px -2px color-mix(in srgb, var(--sd-card-shadow) 40%, transparent);
+}
+.as-scene {
+  position: absolute;
+  inset: 0;
+}
+.as-sc {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Without :has() the stage shows its first scene and the four techniques
+   read as a list. With it, the picked radio shows its scene and its words. */
+.as-scene:not(:first-child) {
+  display: none;
+}
+.as-say + .as-say {
+  margin-top: 1.25rem;
+}
+@supports selector(:has(*)) {
+  .as-scene:first-child {
+    display: none;
+  }
+  .as-how:has(#as-t-mcp:checked) [data-scene='mcp'],
+  .as-how:has(#as-t-agents:checked) [data-scene='agents'],
+  .as-how:has(#as-t-skills:checked) [data-scene='skills'],
+  .as-how:has(#as-t-review:checked) [data-scene='review'] {
+    display: block;
+  }
+  .as-says {
+    display: grid;
+  }
+  .as-say {
+    grid-area: 1 / 1;
+    opacity: 0;
+    translate: 0 0.5rem;
+    pointer-events: none;
+    transition:
+      opacity 0.2s ease,
+      translate 0.45s var(--ease-out-expo);
+  }
+  .as-say + .as-say {
+    margin-top: 0;
+  }
+  .as-how:has(#as-t-mcp:checked) [data-say='mcp'],
+  .as-how:has(#as-t-agents:checked) [data-say='agents'],
+  .as-how:has(#as-t-skills:checked) [data-say='skills'],
+  .as-how:has(#as-t-review:checked) [data-say='review'] {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+    transition-delay: 0.1s;
+  }
+}
+
+.as-picks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.as-pick-cell {
+  position: relative;
+  display: block;
+}
+/* The radio is the whole tile: invisible, on top, so the tile is a native
+   control for a thumb, a mouse and the arrow keys alike. */
+.as-radio {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.as-pick {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.3rem;
+  min-height: 4.4rem;
+  padding: 0.6rem 0.2rem 0.65rem;
+  overflow: clip;
+  border: 1px solid var(--sd-border);
+  border-radius: var(--radius-xl);
+  background: var(--sd-surface);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--sd-text-secondary);
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    scale 0.2s ease;
+}
+.as-pick-k {
+  width: 1.55rem;
+  height: 1.55rem;
+  opacity: 0.55;
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+@media (hover: hover) {
+  .as-radio:not(:checked):hover + .as-pick {
+    border-color: var(--sd-border-strong);
+    color: var(--sd-text-primary);
+  }
+}
+.as-radio:active + .as-pick {
+  scale: 0.95;
+}
+.as-radio:focus-visible + .as-pick {
+  outline: 2.5px solid var(--sd-pen);
+  outline-offset: 2px;
+}
+.as-radio:checked + .as-pick {
+  border-color: color-mix(in srgb, var(--sd-pen) 50%, transparent);
+  background: color-mix(in srgb, var(--sd-pen) 11%, var(--sd-surface));
+  color: var(--sd-pen-ink);
+}
+.as-radio:checked + .as-pick .as-pick-k {
+  color: var(--sd-pen);
+  opacity: 1;
+}
+/* While the stage walks through its scenes by itself, the lit tile fills
+   along its foot, so the change that is coming is no surprise. */
+.as-pick::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: var(--sd-pen);
+  transform-origin: left center;
+  scale: 0 1;
+}
+.as-how[data-auto] .as-radio:checked + .as-pick::after {
+  animation: as-dwell 4.2s linear both;
+}
+@keyframes as-dwell {
+  to {
+    scale: 1 1;
+  }
+}
+
+.as-says {
+  margin-top: 1.5rem;
+}
+.as-say-name {
+  font-size: clamp(1.3rem, 5.2vw, 1.9rem);
+  line-height: 1.12;
+  color: var(--sd-text-primary);
+}
+.as-say-line {
+  margin-top: 0.5rem;
+  font-size: clamp(1.1rem, 3.6vw, 1.32rem);
+  line-height: 1.5;
+  color: var(--sd-text-secondary);
+}
+
+/* The scenes (./scenes.tsx). Paper, scrolls and seals are objects, like
+   Kiru: the same in both lights. Tiles, wires and the ground follow the
+   theme. Each keyframe set plays once when its scene is shown; --d is its
+   turn. Only the pulses loop, and only while the stage is on screen. */
+.as-sc-ground {
+  fill: var(--sd-fill);
+}
+.as-sc-tile {
+  fill: var(--sd-surface);
+  stroke: var(--sd-border-strong);
+  stroke-width: 1.5;
+}
+.as-sc-icon {
+  fill: none;
+  stroke: var(--sd-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.as-sc-wire,
+.as-sc-thread {
+  fill: none;
+  stroke: var(--sd-pen);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: as-draw 0.6s var(--ease-out-expo) var(--d, 0s) forwards;
+}
+.as-sc-thread {
+  stroke-width: 1.6;
+  opacity: 0.75;
+}
+.as-sc-pulse {
+  fill: none;
+  stroke: var(--sd-gold);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.001 1;
+  stroke-dashoffset: -1;
+  opacity: 0;
+}
+.as-stage[data-live] .as-sc-pulse {
+  animation: as-pulse 2.4s cubic-bezier(0.5, 0, 0.5, 1) var(--d, 0s) infinite;
+}
+.as-sc-pop,
+.as-sc-stamp,
+.as-sc-ring,
+.as-sc-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.as-sc-pop {
+  animation: as-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) var(--d, 0s) both;
+}
+.as-sc-fade {
+  animation: as-fade 0.4s ease var(--d, 0s) both;
+}
+.as-sc-rise {
+  animation: as-rise 0.6s var(--ease-out-expo) var(--d, 0s) both;
+}
+.as-sc-drop {
+  animation: as-drop 0.5s var(--ease-out-expo) var(--d, 0s) both;
+}
+.as-sc-clone {
+  animation: as-clone 0.75s cubic-bezier(0.2, 1.15, 0.3, 1) var(--d, 0s) both;
+}
+.as-sc-puff {
+  fill: var(--sd-text-secondary);
+  opacity: 0;
+  animation: as-puff 0.75s ease-out var(--d, 0s) both;
+}
+.as-sc-unroll {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: as-unroll 0.55s var(--ease-out-expo) var(--d, 0s) both;
+}
+.as-sc-roll-r {
+  animation: as-roll 0.55s var(--ease-out-expo) var(--d, 0s) both;
+}
+.as-sc-stamp {
+  animation: as-stamp 0.3s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s) both;
+}
+.as-sc-ring {
+  fill: none;
+  stroke: var(--sd-pen);
+  stroke-width: 3;
+  opacity: 0;
+  animation: as-ring 0.6s ease-out var(--d, 0s) both;
+}
+
+.as-sc-slip,
+.as-sc-paper,
+.as-sc-sheet {
+  fill: #f6ecd2;
+  stroke: rgba(31, 26, 20, 0.28);
+  stroke-width: 1.2;
+}
+.as-sc-band {
+  fill: #e2412a;
+}
+.as-sc-slip-t,
+.as-sc-tag {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  text-anchor: middle;
+}
+.as-sc-slip-t {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  fill: #1f1a14;
+}
+.as-sc-tag {
+  font-size: 10.5px;
+  letter-spacing: 1.6px;
+  fill: var(--sd-text-secondary);
+}
+.as-sc-ink {
+  fill: none;
+  stroke: #b9ad92;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+.as-sc-roll {
+  fill: #bd3019;
+  stroke: var(--kiru-line);
+  stroke-width: 2.6;
+  paint-order: stroke;
+}
+.as-sc-dot,
+.as-sc-seal {
+  fill: #d63a22;
+}
+.as-sc-tick,
+.as-sc-check {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.as-sc-check {
+  stroke: #c8321c;
+  stroke-width: 3;
+}
+
+@keyframes as-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes as-pulse {
+  0% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+  10%,
+  70% {
+    opacity: 1;
+  }
+  85%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes as-pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes as-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes as-rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+@keyframes as-drop {
+  from {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+}
+@keyframes as-clone {
+  from {
+    transform: translateX(var(--from, 0px));
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes as-puff {
+  from {
+    transform: scale(0.3);
+    opacity: 0.32;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+@keyframes as-unroll {
+  from {
+    transform: scaleX(0.02);
+  }
+}
+@keyframes as-roll {
+  from {
+    transform: translateX(-146px);
+  }
+}
+@keyframes as-stamp {
+  from {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+}
+@keyframes as-ring {
+  from {
+    transform: scale(0.7);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+/* ── 4. What they made ──────────────────────────────────────────────────── */
+
+.as-doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+@media (min-width: 40rem) {
+  .as-doors {
+    gap: 1rem;
+  }
+}
+.as-door {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: 1.4rem;
+  height: 100%;
+  min-height: 8.25rem;
+  padding: 0.95rem 0.9rem 1rem;
+  color: var(--sd-text-primary);
+}
+@media (min-width: 40rem) {
+  .as-door {
+    min-height: 10.5rem;
+    padding: 1.4rem 1.35rem 1.35rem;
+  }
+}
+.as-door-k {
+  width: clamp(2rem, 9vw, 3rem);
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--sd-pen);
+}
+.as-door-big {
+  font-size: clamp(1.05rem, 4.6vw, 1.7rem);
+  line-height: 1.1;
+}
+
+/* ── 5. The list ────────────────────────────────────────────────────────── */
+
+.as-join-card {
+  padding: 2rem 1.35rem 1.6rem;
+}
+@media (min-width: 40rem) {
+  .as-join-card {
+    padding: 2.75rem 2.75rem 2.25rem;
+  }
+}
+.as-join-card .as-h2 {
+  margin-top: 0;
+}
+/* Kiru looks over the top edge of the card, his hands on it. */
+.as-join-kiru {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 100%;
+  width: clamp(5.75rem, 24vw, 7.5rem);
+  height: auto;
+  margin-bottom: -0.85rem;
+}
+.as-join-form {
+  margin-top: 1.5rem;
+}

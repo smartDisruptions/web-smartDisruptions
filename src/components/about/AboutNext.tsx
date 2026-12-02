@@ -6,13 +6,13 @@ import Noren from './Noren';
 import './next.css';
 
 /**
- * The card at the foot of each About page that opens the other one, drawn as
- * a small copy of the other page's header, so you can see where it goes:
+ * The card at the foot of a page that opens the next one, drawn as a small
+ * copy of that page's header, so you can see where it goes:
  *
- *  - on /about (the work), "The person behind it": Josh's photo on a
- *    shikishi board, with About Me's 私 brushed beside it and its 作 stamp as
- *    the seal, and Kiru bowing you out;
- *  - on /about-me (the person), "See the work": the noren from /about, Kiru
+ *  - on /about (the site) and /apps (the work), "The person behind it":
+ *    Josh's photo on a shikishi board, with About Me's 私 brushed beside it
+ *    and its 作 stamp as the seal, and Kiru bowing you out;
+ *  - on /about-me (the person), "See the work": the noren from /apps, Kiru
  *    peeking through it. Hover it and the cloth parts.
  *
  * Each slides the way the fusuma at the top does (the person is forward).

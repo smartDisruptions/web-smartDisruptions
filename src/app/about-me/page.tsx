@@ -22,8 +22,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * About me (/about-me) — the card (私). The person behind the work; its
- * sibling, /about, is the work itself, and the fusuma at the top of both
+ * About me (/about-me) — the card (私). The person behind the work. It is
+ * the second of About's three pages: /about (the site) before it and
+ * /content (the writing) after it, and the fusuma at the top of all three
  * slides between them.
  *
  * Until October 2026 this page was "The Path", a career timeline and a
@@ -79,7 +80,7 @@ const DOORS = [
 export default function AboutPage() {
   return (
     <div className="ab-page">
-      {/* The fusuma to /content, the writing; the same switch heads both pages. */}
+      {/* The fusuma: the site, the person, the writing. The same switch heads all three. */}
       <AboutSwitch current="person" />
 
       <div className="ab-stage">

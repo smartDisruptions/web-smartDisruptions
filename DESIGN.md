@@ -253,6 +253,21 @@ animation of layout properties, nothing that animates while off screen.
     2 MB) fetched when it is picked; the stage draws only when something has
     changed and stops off screen. A new model is one entry in
     `src/data/models.ts`.
+- **About is three pages** (since December 2026): the About tab opens
+  `/about`, the site: why it exists, in very few words. The fusuma at its
+  top slides on to the person (`/about-me`) and the writing (`/content`),
+  and all three light the About tab.
+  - **Less is more.** One narrow column, one short sentence at a time, and
+    air between them. Nothing on it is a paragraph.
+  - **Two things you can touch.** The lines under "It used to take" can be
+    cut with a swipe or a tap (Kiru throws a star through the first one to
+    show how), and a small stage plays one scene for each technique the AI
+    agents work with. The stage's picker is four radio inputs and CSS
+    (`:has`), so it works before any script arrives.
+  - **Speed.** The page is static and server-rendered. One small island
+    adds the swipe, the throw and the stage's first walk through its
+    scenes; a scene that isn't showing is `display: none`, and the only
+    loop on the page (the stage's pulses) runs while the stage is on screen.
 - **What I Built lives on About** (since October 2026): its index was folded
   into `/about`, the work, and `/built` redirects there. Each thing keeps its
   own page at `/built/<slug>`, which lights the About tab.

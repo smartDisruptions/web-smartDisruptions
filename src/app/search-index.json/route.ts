@@ -110,6 +110,13 @@ export function GET() {
       x: '3d model models animation animations character rig skeleton bones mesh triangles texture paint viewer turntable rotate lantern district oni kappa tengu yokai keeper bow katana shotgun godot blender tripo mixamo how it was made',
     },
     {
+      t: 'About this site',
+      u: '/about',
+      k: 'Page',
+      d: 'Why this site exists, and how AI agents helped build it',
+      x: 'about why mission purpose mcp multi-agent orchestration agents skills review claude email list',
+    },
+    {
       t: 'About Josh',
       u: '/about-me',
       k: 'Page',
