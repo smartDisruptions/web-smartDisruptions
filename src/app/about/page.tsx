@@ -30,7 +30,11 @@ export const metadata: Metadata = {
  *
  * Five short breaths:
  *
- *  1. the claim — you can build amazing things (the h1, the LCP);
+ *  1. the claim — you can build amazing things (the h1, the LCP). It fills
+ *     the first screen on its own, the 夢 brushed large behind it, and a
+ *     stroke inks downward into the next section. Kiru sat beside it until
+ *     Josh's first look (2026-12-01): two ninjas on one phone screen, and the
+ *     words lost the room. He now makes his entrance in the cut, below;
  *  2. the cut — what it used to take, which you can cut, and what it takes
  *     now. Kiru throws the first star so the reader sees how; the second line
  *     is theirs. Uncut, the section still reads whole;
@@ -111,7 +115,8 @@ export default function AboutSitePage() {
           </h1>
           <p className="as-lead font-read">I made this site to show you.</p>
         </div>
-        <Kiru pose="meditate" className="as-hero-kiru" />
+        {/* A brush stroke that inks itself downward: the way on. */}
+        <span className="as-down" aria-hidden />
       </section>
 
       {/* 2 ─ The cut */}
