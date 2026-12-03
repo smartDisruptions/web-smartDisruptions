@@ -117,6 +117,13 @@ export function GET() {
       x: 'about me josh founder why mission purpose vision studio lab mcp multi-agent orchestration agents skills review claude stack email list',
     },
     {
+      t: 'Every kanji on the site',
+      u: '/kanji',
+      k: 'Page',
+      d: 'Each brush character, what it means and where it lives',
+      x: 'kanji japanese characters meaning glossary brush seal hanko katakana hiragana symbols',
+    },
+    {
       t: 'Privacy',
       u: '/privacy',
       k: 'Page',
