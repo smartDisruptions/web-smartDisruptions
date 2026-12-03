@@ -1172,17 +1172,25 @@ p {
    Page changes fade with a short rise, like an app pushing a screen. The
    header and the tab bar carry their own names so they hold still.
 
-   Out, then in: the old page is gone (ease-out, 0.14s) before the new one
-   starts (0.12s delay). They used to overlap, the old easing out slowly
-   while the new arrived almost at once, which put both pages on screen
-   together; on /about (headline over headline) and /games (night over day)
-   that read as a flicker (Josh, 2026-12-03). Keep the two from overlapping. */
+   A true dissolve: the old page and the new one run the SAME duration and
+   the SAME easing, with no delay, so their opacities always add up to one.
+   The browser blends the pair with plus-lighter (it adds them), so that sum
+   is what reaches the screen:
+   - over one (old slow out, new fast in): overexposed, a bright flash;
+   - under one (old gone, new not yet in): bare background, a blank blink.
+   Both happened, and on /games ↔ /about (night page ↔ the brightest paper
+   page) each read as a flicker (Josh, 2026-12-03, twice). Measured: the
+   screen went brighter than either page. Matched timing keeps it between
+   them. If you change one of these, change all of them together. */
 @media (prefers-reduced-motion: no-preference) {
+  :root {
+    --sd-vt: 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+  }
   ::view-transition-old(.sd-page) {
-    animation: sd-vt-out 0.14s ease-out both;
+    animation: sd-vt-out var(--sd-vt) both;
   }
   ::view-transition-new(.sd-page) {
-    animation: sd-vt-in 0.45s var(--ease-out-expo) 0.12s both;
+    animation: sd-vt-in var(--sd-vt) both;
   }
   ::view-transition-group(sd-tab-pill),
   ::view-transition-group(sd-room-pill),
@@ -1303,18 +1311,18 @@ html.sd-theme-vt::view-transition-new(root) {
 
 /* Tab-direction slides: forward pushes in from the right, back from the left. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Out, then in, as above: no overlap. */
+  /* The same dissolve as above (matched timing, opacities sum to one). */
   ::view-transition-old(.sd-fwd) {
-    animation: sd-vt-out-l 0.14s ease-out both;
+    animation: sd-vt-out-l var(--sd-vt) both;
   }
   ::view-transition-new(.sd-fwd) {
-    animation: sd-vt-in-r 0.45s var(--ease-out-expo) 0.12s both;
+    animation: sd-vt-in-r var(--sd-vt) both;
   }
   ::view-transition-old(.sd-back) {
-    animation: sd-vt-out-r 0.14s ease-out both;
+    animation: sd-vt-out-r var(--sd-vt) both;
   }
   ::view-transition-new(.sd-back) {
-    animation: sd-vt-in-l 0.45s var(--ease-out-expo) 0.12s both;
+    animation: sd-vt-in-l var(--sd-vt) both;
   }
 }
 @keyframes sd-vt-out-l {
