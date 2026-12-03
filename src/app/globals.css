@@ -1176,12 +1176,31 @@ p {
    starts (0.12s delay). They used to overlap, the old easing out slowly
    while the new arrived almost at once, which put both pages on screen
    together; on /about (headline over headline) and /games (night over day)
-   that read as a flicker (Josh, 2026-12-03). Keep the two from overlapping. */
+   that read as a flicker (Josh, 2026-12-03). Keep the two from overlapping.
+
+   The fade runs on the screen (root), never on <main>. React's
+   <ViewTransition> in the layout names <main> for the change, and a named
+   <main> is the whole page, thousands of pixels tall: its box slid from
+   where it sat on the old page (scrolled down, far above the screen) to the
+   top of the new one in a quarter second, so the new page whipped past
+   mid-fade, and from the bottom of a page the hidden end of the Arcade
+   painted over the footer. Still a flicker after the fix above (Josh,
+   2026-12-03). The <ViewTransition> stays, because it is what starts the
+   transition; this takes its name away so <main> stays part of the screen.
+   Directions come from the navigation's types (nav-forward / nav-back). */
+#main {
+  view-transition-name: none !important;
+}
+/* Between the old page leaving and the new one arriving, the page's own
+   ground, not the browser's blank canvas. */
+::view-transition {
+  background-color: var(--sd-bg);
+}
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(.sd-page) {
+  ::view-transition-old(root) {
     animation: sd-vt-out 0.14s ease-out both;
   }
-  ::view-transition-new(.sd-page) {
+  ::view-transition-new(root) {
     animation: sd-vt-in 0.45s var(--ease-out-expo) 0.12s both;
   }
   ::view-transition-group(sd-tab-pill),
@@ -1304,16 +1323,16 @@ html.sd-theme-vt::view-transition-new(root) {
 /* Tab-direction slides: forward pushes in from the right, back from the left. */
 @media (prefers-reduced-motion: no-preference) {
   /* Out, then in, as above: no overlap. */
-  ::view-transition-old(.sd-fwd) {
+  html:active-view-transition-type(nav-forward)::view-transition-old(root) {
     animation: sd-vt-out-l 0.14s ease-out both;
   }
-  ::view-transition-new(.sd-fwd) {
+  html:active-view-transition-type(nav-forward)::view-transition-new(root) {
     animation: sd-vt-in-r 0.45s var(--ease-out-expo) 0.12s both;
   }
-  ::view-transition-old(.sd-back) {
+  html:active-view-transition-type(nav-back)::view-transition-old(root) {
     animation: sd-vt-out-r 0.14s ease-out both;
   }
-  ::view-transition-new(.sd-back) {
+  html:active-view-transition-type(nav-back)::view-transition-new(root) {
     animation: sd-vt-in-l 0.45s var(--ease-out-expo) 0.12s both;
   }
 }
