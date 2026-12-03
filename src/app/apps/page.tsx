@@ -21,14 +21,13 @@ export const metadata: Metadata = {
 /**
  * Apps (/apps) — the work. It was About's first page (/about) until
  * November 2026, when it took Writing's place in the nav as Apps and
- * Writing took its place beside About Me (Josh's call). /about still
- * shows this page (app/about/page.tsx says why).
+ * Writing took its place beside About Me (Josh's call). /about showed this
+ * page for a month after that; since December 2026 it is the About page.
  *
  * What I Built (/built) was folded into this page in October 2026 (Josh's
  * call), and its nav tab went with it; /built redirects here, and each thing
- * keeps its own page at /built/<slug>. Its sibling, /about-me, is the
- * person; the fusuma at the top of both slides between them
- * (components/about/AboutSwitch).
+ * keeps its own page at /built/<slug>. The card at its foot opens
+ * /about, which covers the person since About Me came off (2026-12-03).
  *
  * The page is a short stack (Josh, 2026-10-26: the four projects, More
  * builds and the games came off, leaving the wall to hold all of it):
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
  *     2026-11-17, once it passed seventeen plaques), reading the same
  *     lists as the receipt (components/about/work/data.ts), so a count
  *     can't disagree with the plaques;
- *  3. the card to About Me.
+ *  3. the card to About (the person behind it).
  *
  * Every kanji and seal in those sections is drawn from one copy of its
  * glyph, the sprite rendered first here (components/about/work/glyphs.tsx).
@@ -53,7 +52,7 @@ export default function AppsPage() {
       <GlyphSprite />
       <WorkThreshold />
       <WorkWall />
-      <AboutNext to="person" />
+      <AboutNext to="about" />
     </div>
   );
 }

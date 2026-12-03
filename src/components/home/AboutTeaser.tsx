@@ -37,7 +37,7 @@ export default function AboutTeaser() {
             usable for people who feel behind, stuck, or underpowered.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button variant="secondary" href="/about-me">
+            <Button variant="secondary" href="/about">
               More about me
             </Button>
             <Link

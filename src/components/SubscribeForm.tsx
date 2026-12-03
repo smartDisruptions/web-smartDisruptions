@@ -26,7 +26,8 @@ export default function SubscribeForm({
     | 'market-storm'
     | 'websites'
     | 'apps'
-    | 'games';
+    | 'games'
+    | 'about';
   className?: string;
   /** The button's words. Defaults to the site-wide ask. */
   cta?: string;

@@ -482,8 +482,8 @@ export default function FieldNotesView({
     const [lead, ...rest] = notes;
     return (
       <div className="wr-index">
-        {/* Writing is the first of About's two pages since November 2026:
-            the fusuma slides to About Me. */}
+        {/* Writing is the second of About's two pages: the fusuma slides
+            back to the About page. */}
         <AboutSwitch current="writing" />
         <IndexHead count={notes.length} newest={newest} />
 

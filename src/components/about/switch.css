@@ -22,8 +22,8 @@
   --au-fsm-pad: 5px;
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: min(100%, 22rem);
+  grid-template-columns: repeat(2, 1fr);
+  width: min(100%, 20rem);
   height: 3.25rem;
   padding: var(--au-fsm-pad);
   border-radius: 15px;
@@ -44,7 +44,7 @@
   top: var(--au-fsm-pad);
   bottom: var(--au-fsm-pad);
   left: var(--au-fsm-pad);
-  width: calc(50% - var(--au-fsm-pad));
+  width: calc((100% - 2 * var(--au-fsm-pad)) / 2);
   border-radius: 10px;
   background:
     radial-gradient(
@@ -83,7 +83,7 @@
     inset 0 0 0 3px rgba(255, 255, 255, 0.35),
     0 6px 12px -6px rgba(0, 0, 0, 0.7);
 }
-.au-fsm[data-on='person'] .au-fsm-door {
+.au-fsm[data-on='writing'] .au-fsm-door {
   translate: 100% 0;
 }
 
@@ -109,8 +109,9 @@
 .au-fsm-pull-r {
   right: 7px;
 }
-.au-fsm[data-on='writing'] .au-fsm-pull-r,
-.au-fsm[data-on='person'] .au-fsm-pull-l {
+/* A pull on the edge the door can slide from. */
+.au-fsm[data-on='site'] .au-fsm-pull-r,
+.au-fsm[data-on='writing'] .au-fsm-pull-l {
   opacity: 1;
 }
 
@@ -120,10 +121,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   min-height: 44px;
   border-radius: 10px;
-  font-size: 0.92rem;
+  font-size: clamp(0.78rem, 3.5vw, 0.92rem);
   font-weight: 700;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -148,13 +149,17 @@
   transition: color 0.35s ease;
 }
 /* The side the door stands over: sumi on washi (15:1). */
-.au-fsm[data-on='writing'] .au-fsm-tab[data-id='writing'],
-.au-fsm[data-on='person'] .au-fsm-tab[data-id='person'] {
+.au-fsm-tab[aria-current] {
   color: #1f1a14;
 }
-.au-fsm[data-on='writing'] .au-fsm-tab[data-id='writing'] .au-fsm-k,
-.au-fsm[data-on='person'] .au-fsm-tab[data-id='person'] .au-fsm-k {
+.au-fsm-tab[aria-current] .au-fsm-k {
   color: #c8321c;
+}
+/* Under 350px the brush kanji step aside so the words keep their size. */
+@media (max-width: 349px) {
+  .au-fsm-k {
+    display: none;
+  }
 }
 @media (hover: hover) {
   .au-fsm-tab:not([aria-current]):hover {
@@ -173,18 +178,18 @@ html[data-au-door] .au-fsm {
 html[data-au-door] .au-fsm-door {
   view-transition-name: au-fsm-door;
 }
+html[data-au-door] .au-fsm-tab[data-id='site'] {
+  view-transition-name: au-fsm-site;
+}
 html[data-au-door] .au-fsm-tab[data-id='writing'] {
   view-transition-name: au-fsm-writing;
 }
-html[data-au-door] .au-fsm-tab[data-id='person'] {
-  view-transition-name: au-fsm-person;
-}
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(au-fsm-door),
+  ::view-transition-old(au-fsm-site),
+  ::view-transition-new(au-fsm-site),
   ::view-transition-old(au-fsm-writing),
-  ::view-transition-new(au-fsm-writing),
-  ::view-transition-old(au-fsm-person),
-  ::view-transition-new(au-fsm-person) {
+  ::view-transition-new(au-fsm-writing) {
     animation-duration: 0.5s;
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }

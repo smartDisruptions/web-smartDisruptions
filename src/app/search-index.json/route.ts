@@ -110,11 +110,11 @@ export function GET() {
       x: '3d model models animation animations character rig skeleton bones mesh triangles texture paint viewer turntable rotate lantern district oni kappa tengu yokai keeper bow katana shotgun godot blender tripo mixamo how it was made',
     },
     {
-      t: 'About Josh',
-      u: '/about-me',
+      t: 'About Smart Disruptions',
+      u: '/about',
       k: 'Page',
-      d: 'Who builds this, and how Claude helps',
-      x: 'about me josh claude card',
+      d: 'What it is, how one person runs a team of AI agents, and who builds it',
+      x: 'about me josh founder why mission purpose vision studio lab mcp multi-agent orchestration agents skills review claude stack email list',
     },
     {
       t: 'Privacy',

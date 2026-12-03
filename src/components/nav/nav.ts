@@ -19,6 +19,13 @@
  * work is the second tab, named Apps (/apps). Writing sits where the work
  * was, as the first of About's two pages, so the About tab opens it and the
  * fusuma at its top slides to About Me.
+ *
+ * December 2026 (Josh's call): About got a page of its own (/about, why the
+ * site exists). The About tab opens it, and the fusuma at its top slides on
+ * to the person and then the writing.
+ *
+ * 2026-12-03 (Josh's call): About Me came off. The About page covers the
+ * person, so the fusuma has two doors, the site and the writing.
  */
 export type NavItem = {
   href: string;
@@ -34,7 +41,7 @@ export const NAV: NavItem[] = [
   { href: '/games', label: 'Arcade', short: 'Play', tab: true },
   { href: '/videos', label: 'Videos', short: 'Videos', tab: false },
   { href: '/models', label: 'Models', short: 'Models', tab: false },
-  { href: '/content', label: 'About', short: 'About', tab: true },
+  { href: '/about', label: 'About', short: 'About', tab: true },
 ];
 
 /**
@@ -44,17 +51,16 @@ export const NAV: NavItem[] = [
  * About since November 2026. The guides are listed among Writing's field
  * notes, so they light it too.
  *
- * About is two pages: /content (the writing) and /about-me (the person), so
- * About Me lights About. The work is Apps (/apps): its old address (/about)
- * and each thing's own page (/built/<slug>) light Apps. The
+ * About is two pages: /about (the site and the person behind it) and
+ * /content (the writing), so the Writing lights About. The work
+ * is Apps (/apps): each thing's own page (/built/<slug>) lights Apps. The
  * three Build pages are the three tracks /learn promises ("websites, apps and
  * games"), so they light Learn.
  */
 const PARENT: Record<string, string> = {
-  'market-storm': '/content',
-  guides: '/content',
-  'about-me': '/content',
-  about: '/apps',
+  content: '/about',
+  'market-storm': '/about',
+  guides: '/about',
   built: '/apps',
   'build-websites': '/learn',
   'build-apps': '/learn',
