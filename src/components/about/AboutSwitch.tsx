@@ -3,21 +3,20 @@ import Kanji from '@/components/brand/Kanji';
 import SwitchFX from './SwitchFX';
 import './switch.css';
 
-export type AboutSide = 'site' | 'person' | 'writing';
+export type AboutSide = 'site' | 'writing';
 
 const SIDES = [
   { id: 'site', href: '/about', label: 'The site', kanji: '夢' },
-  { id: 'person', href: '/about-me', label: 'The person', kanji: '私' },
   { id: 'writing', href: '/content', label: 'The writing', kanji: '書' },
 ] as const;
 
 /**
- * The fusuma: About's three pages as sliding paper doors in a lacquer
+ * The fusuma: About's two pages as sliding paper doors in a lacquer
  * frame. The door (washi, with its pull) stands over the page you are on;
  * tap another side and it slides across while the page follows. The site
- * (why it exists, /about) comes first and is where the About tab lands,
- * then the person, then the writing (Josh's call, December 2026; it was
- * two doors, the writing and the person, before that).
+ * (what it is and who builds it, /about) comes first and is where the
+ * About tab lands, then the writing. The person had a door of its own
+ * (/about-me) until 2026-12-03, when the About page took it in (Josh's call).
  *
  * Two real links in a nav, so a keyboard, a screen reader and a browser
  * without JavaScript all get the same switch. SwitchFX only adds the slide:
@@ -26,7 +25,7 @@ const SIDES = [
  * the page under it slides in the door's direction (the root layout maps
  * the nav-forward / nav-back types to sd-fwd / sd-back).
  *
- * Used at the top of /about, /about-me and /content. Styles: ./switch.css
+ * Used at the top of /about and /content. Styles: ./switch.css
  * (au-fsm-).
  */
 export default function AboutSwitch({ current }: { current: AboutSide }) {

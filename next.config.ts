@@ -276,6 +276,9 @@ const nextConfig: NextConfig = {
       // then, so /about must never redirect back. It is the About page now
       // (app/about/page.tsx), a page of its own since December 2026.
       { source: '/built', destination: '/apps', permanent: true },
+      // About Me came off the site on 2026-12-03 (Josh's call): the About
+      // page (/about) now covers the person, so old links land there.
+      { source: '/about-me', destination: '/about', permanent: true },
       // Pages taken off the site (Josh's call): five on 2026-10-07 and AUREUM
       // Snake on 2026-10-12. Their old addresses land on the work, on About,
       // instead of a 404.

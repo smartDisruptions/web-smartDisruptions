@@ -253,21 +253,27 @@ animation of layout properties, nothing that animates while off screen.
     2 MB) fetched when it is picked; the stage draws only when something has
     changed and stops off screen. A new model is one entry in
     `src/data/models.ts`.
-- **About is three pages** (since December 2026): the About tab opens
-  `/about`, the site: why it exists, in very few words. The fusuma at its
-  top slides on to the person (`/about-me`) and the writing (`/content`),
-  and all three light the About tab.
-  - **Less is more.** One narrow column, one short sentence at a time, and
-    air between them. Nothing on it is a paragraph.
-  - **Two things you can touch.** The lines under "It used to take" can be
-    cut with a swipe or a tap (Kiru throws a star through the first one to
-    show how), and a small stage plays one scene for each technique the AI
-    agents work with. The stage's picker is four radio inputs and CSS
-    (`:has`), so it works before any script arrives.
+- **About is two pages** (since December 2026): the About tab opens
+  `/about`, the site and the person behind it. The fusuma at its top slides
+  on to the writing (`/content`), and both light the About tab. About Me
+  (`/about-me`) came off on 2026-12-03, when `/about` took it in; its
+  address redirects to `/about`.
+  - **Eight parts** (Josh's outline, 2026-12-03): mission, how it works,
+    the human role, what I build, six rules, the bigger vision, the founder,
+    and technology and transparency. Reading sections sit in one narrow
+    column; the grids widen to 64rem; the vision is the one full-width ink
+    band.
+  - **Today apart from toward.** Each agent job carries "Every day" or
+    "Growing", the vision splits "Working today" from "Working toward", and
+    the transparency cards say Published or Coming. Never let the page claim
+    as running what is still coming.
+  - **One thing you can touch.** A small stage plays one scene for each
+    technique the AI agents work with. Its picker is four radio inputs and
+    CSS (`:has`), so it works before any script arrives.
   - **Speed.** The page is static and server-rendered. One small island
-    adds the swipe, the throw and the stage's first walk through its
-    scenes; a scene that isn't showing is `display: none`, and the only
-    loop on the page (the stage's pulses) runs while the stage is on screen.
+    walks the stage through its scenes once; a scene that isn't showing is
+    `display: none`, and the only loop on the page (the stage's pulses) runs
+    while the stage is on screen.
 - **What I Built lives on About** (since October 2026): its index was folded
   into `/about`, the work, and `/built` redirects there. Each thing keeps its
   own page at `/built/<slug>`, which lights the About tab.

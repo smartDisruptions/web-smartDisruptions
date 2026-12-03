@@ -23,6 +23,9 @@
  * December 2026 (Josh's call): About got a page of its own (/about, why the
  * site exists). The About tab opens it, and the fusuma at its top slides on
  * to the person and then the writing.
+ *
+ * 2026-12-03 (Josh's call): About Me came off. The About page covers the
+ * person, so the fusuma has two doors, the site and the writing.
  */
 export type NavItem = {
   href: string;
@@ -48,8 +51,8 @@ export const NAV: NavItem[] = [
  * About since November 2026. The guides are listed among Writing's field
  * notes, so they light it too.
  *
- * About is three pages: /about (the site), /about-me (the person) and
- * /content (the writing), so About Me and the Writing light About. The work
+ * About is two pages: /about (the site and the person behind it) and
+ * /content (the writing), so the Writing lights About. The work
  * is Apps (/apps): each thing's own page (/built/<slug>) lights Apps. The
  * three Build pages are the three tracks /learn promises ("websites, apps and
  * games"), so they light Learn.
@@ -58,7 +61,6 @@ const PARENT: Record<string, string> = {
   content: '/about',
   'market-storm': '/about',
   guides: '/about',
-  'about-me': '/about',
   built: '/apps',
   'build-websites': '/learn',
   'build-apps': '/learn',

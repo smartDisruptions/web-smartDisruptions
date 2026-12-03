@@ -25,7 +25,6 @@ const ROUTES = [
   '/apps',
   '/games',
   '/about',
-  '/about-me',
   '/privacy',
   '/resume',
   '/content/what-ai-handed-back',

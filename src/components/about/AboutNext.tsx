@@ -9,26 +9,25 @@ import './next.css';
  * The card at the foot of a page that opens the next one, drawn as a small
  * copy of that page's header, so you can see where it goes:
  *
- *  - on /about (the site) and /apps (the work), "The person behind it":
- *    Josh's photo on a shikishi board, with About Me's 私 brushed beside it
- *    and its 作 stamp as the seal, and Kiru bowing you out;
- *  - on /about-me (the person), "See the work": the noren from /apps, Kiru
- *    peeking through it. Hover it and the cloth parts.
- *
- * Each slides the way the fusuma at the top does (the person is forward).
+ *  - on /apps (the work), "The person behind it": Josh's photo on a
+ *    shikishi board, with 私 brushed beside it and the 作 stamp as the
+ *    seal, and Kiru bowing you out. It opens /about, which covers the
+ *    person since About Me came off the site (2026-12-03);
+ *  - on /about, "See the work": the noren from /apps, Kiru peeking through
+ *    it. Hover it and the cloth parts.
  */
-export default function AboutNext({ to }: { to: 'person' | 'work' }) {
-  if (to === 'person') {
+export default function AboutNext({ to }: { to: 'about' | 'work' }) {
+  if (to === 'about') {
     return (
       <section className="au-next" aria-labelledby="au-next-person">
         <Link
-          href="/about-me"
+          href="/about"
           transitionTypes={['nav-forward']}
           className="au-next-card sd-card"
         >
           <span className="au-next-art au-next-board" aria-hidden>
             <span className="au-next-shikishi">
-              {/* eslint-disable-next-line @next/next/no-img-element -- the same 12 KB pre-sized webp About Me opens with */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- the same 12 KB pre-sized webp the About page shows */}
               <img
                 src="/images/josh.webp"
                 alt=""

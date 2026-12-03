@@ -35,9 +35,11 @@ export const metadata: Metadata = {
  * status, the vision section has a "today / toward" split, and the
  * transparency section marks what is published and what is still coming.
  *
- * Every claim is one the site already makes (/about-me, /apps, /videos) or is
- * in his own record. The list does not send anything yet, so the join card
- * promises nothing more than "when there's something worth showing".
+ * Every claim is one the site already made (the old /about-me, /apps,
+ * /videos) or is in his own record. About Me came off the site on
+ * 2026-12-03 (Josh: this page covers it); /about-me redirects here.
+ * The list does not send anything yet, so the join card promises nothing
+ * more than "when there's something worth showing".
  *
  * Server-rendered. One island (AboutFX) walks the stage through its scenes.
  * Styles: ./about-site.css (as-).
@@ -507,9 +509,6 @@ export default function AboutSitePage() {
                 building.
               </p>
             </div>
-            <Link href="/about-me" className="as-more">
-              More about me →
-            </Link>
           </div>
         </div>
       </section>
@@ -582,7 +581,7 @@ export default function AboutSitePage() {
         </div>
       </section>
 
-      <AboutNext to="person" />
+      <AboutNext to="work" />
       <AboutFX />
     </div>
   );
