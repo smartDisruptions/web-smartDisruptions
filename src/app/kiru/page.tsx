@@ -290,6 +290,9 @@ export default function KiruPage() {
               <p className="kp-brand-note">
                 <b>Shinobi</b> The seal is the ninja’s own character, and the
                 brushwork {NAME_BAKED ? 'is his name, kiru.' : 'is a cut.'}
+                <Link href="/kanji" className="kp-brand-link">
+                  Every kanji on the site <Arrow />
+                </Link>
               </p>
             </div>
           </div>

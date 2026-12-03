@@ -123,6 +123,22 @@
   line-height: 1.5;
   color: var(--sd-text-secondary);
 }
+/* The way to /kanji: what every brush character on the site means. */
+.kp-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+  font-weight: 600;
+  color: var(--sd-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--sd-accent) 30%, transparent);
+  text-underline-offset: 3px;
+}
+.kp-brand-link:hover {
+  color: var(--sd-accent-hover);
+  text-decoration-color: currentColor;
+}
 .kp-brand-note b {
   display: block;
   font-size: 0.68rem;

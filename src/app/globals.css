@@ -1169,14 +1169,20 @@ p {
 }
 
 /* ── View transitions ───────────────────────────────────────────────────────
-   Page changes cross-fade with a short rise, like an app pushing a screen.
-   The header and the tab bar carry their own names so they hold still.     */
+   Page changes fade with a short rise, like an app pushing a screen. The
+   header and the tab bar carry their own names so they hold still.
+
+   Out, then in: the old page is gone (ease-out, 0.14s) before the new one
+   starts (0.12s delay). They used to overlap, the old easing out slowly
+   while the new arrived almost at once, which put both pages on screen
+   together; on /about (headline over headline) and /games (night over day)
+   that read as a flicker (Josh, 2026-12-03). Keep the two from overlapping. */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(.sd-page) {
-    animation: sd-vt-out 0.2s ease-in both;
+    animation: sd-vt-out 0.14s ease-out both;
   }
   ::view-transition-new(.sd-page) {
-    animation: sd-vt-in 0.5s var(--ease-out-expo) both;
+    animation: sd-vt-in 0.45s var(--ease-out-expo) 0.12s both;
   }
   ::view-transition-group(sd-tab-pill),
   ::view-transition-group(sd-room-pill),
@@ -1297,17 +1303,18 @@ html.sd-theme-vt::view-transition-new(root) {
 
 /* Tab-direction slides: forward pushes in from the right, back from the left. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Out, then in, as above: no overlap. */
   ::view-transition-old(.sd-fwd) {
-    animation: sd-vt-out-l 0.22s ease-in both;
+    animation: sd-vt-out-l 0.14s ease-out both;
   }
   ::view-transition-new(.sd-fwd) {
-    animation: sd-vt-in-r 0.5s var(--ease-out-expo) both;
+    animation: sd-vt-in-r 0.45s var(--ease-out-expo) 0.12s both;
   }
   ::view-transition-old(.sd-back) {
-    animation: sd-vt-out-r 0.22s ease-in both;
+    animation: sd-vt-out-r 0.14s ease-out both;
   }
   ::view-transition-new(.sd-back) {
-    animation: sd-vt-in-l 0.5s var(--ease-out-expo) both;
+    animation: sd-vt-in-l 0.45s var(--ease-out-expo) 0.12s both;
   }
 }
 @keyframes sd-vt-out-l {
