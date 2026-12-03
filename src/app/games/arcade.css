@@ -219,17 +219,12 @@
   --core: #ffe6e0;
 }
 
-/* Rare, subtle flicker: a few blips in a long cycle, on opacity only. The
-   title also flickers on once as the page opens, like a sign being switched
-   on; it never drops below a quarter, so it is painted from the first frame.
-   The switch-on runs on the h1 and the flicker on its tube: two opacity
-   animations on ONE element can't run on the compositor, and Chrome then ran
-   both on the main thread, a full frame every vsync while the flicker loops.
-   Opacities multiply and arc-on ends at 1, so it looks exactly the same. */
+/* Rare, subtle flicker: a few blips in a long cycle, on opacity only.
+   The title used to flicker on as the page opened, like a sign being
+   switched on (arc-on, a second of blinking). Arriving from another page
+   that read as the screen flickering, so it's gone (Josh, 2026-12-03): the
+   sign is simply lit when you get here. Don't bring a switch-on back. */
 @media (prefers-reduced-motion: no-preference) {
-  .arc-title {
-    animation: arc-on 1s steps(1, end) 0.15s both;
-  }
   .arc-title .arc-neon {
     animation: arc-flicker 13s steps(1, end) 4s infinite;
   }
@@ -238,27 +233,6 @@
   }
   .arc-flicker-b {
     animation: arc-flicker-b var(--flicker, 17s) steps(1, end) var(--flicker-delay, 5s) infinite;
-  }
-}
-@keyframes arc-on {
-  0% {
-    opacity: 0.25;
-  }
-  12% {
-    opacity: 0.9;
-  }
-  18% {
-    opacity: 0.3;
-  }
-  30% {
-    opacity: 1;
-  }
-  38% {
-    opacity: 0.5;
-  }
-  46%,
-  100% {
-    opacity: 1;
   }
 }
 @keyframes arc-flicker {
