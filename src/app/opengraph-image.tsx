@@ -301,7 +301,7 @@ export default function OpengraphImage() {
           lineHeight: 1.3,
         }}
       >
-        Honest breakdowns for people who feel behind on AI.
+        I run a team of AI agents. Try what we built.
       </div>
 
     </div>,

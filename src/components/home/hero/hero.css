@@ -658,10 +658,16 @@
 }
 .hx-title {
   margin-top: 1.1rem;
-  max-width: 12.5em;
+  /* Wide enough for the first sentence on one line (13.6em). */
+  max-width: 14em;
   font-size: clamp(2.3rem, 5.6vw, 4.6rem);
   line-height: 1.05;
   color: var(--sd-text-primary);
+}
+/* A sentence of the headline. It moves to the next line whole, and only
+   breaks inside when the column is narrower than the sentence itself. */
+.hx-title-line {
+  display: inline-block;
 }
 .hx-title-mark {
   position: relative;
@@ -823,8 +829,10 @@
   .hx-content::before {
     display: none;
   }
+  /* 8vw holds "Here’s what we built." (10.9em) on one line from a 320px
+     phone up, so the headline is three lines, not four. */
   .hx-title {
-    font-size: clamp(2.05rem, 9.6vw, 3.2rem);
+    font-size: clamp(1.6rem, 8vw, 3.2rem);
     margin-top: 0.85rem;
   }
   .hx-sub {
