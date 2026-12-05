@@ -11,8 +11,8 @@
  * decides what gets built, judges it by using it, and says when it ships.
  * Each entry admits one thing that went wrong. No people are named.
  *
- * Games are left out on purpose: a game's page talks to someone who wants to
- * play it, not build it (Josh, 2026-10-24).
+ * Games got theirs too (Josh, 2026-12-05). On a game's page it sits below How
+ * to play and is written for a curious player: no other commercial game is named.
  */
 
 export type HowBuilt = {
@@ -462,6 +462,536 @@ export const HOW_BUILT: Record<string, HowBuilt> = {
     numbers: [
       { value: '24', label: 'AI agents in the first build, both models' },
       { value: '3', label: 'Rounds of review and fixes before I tried it' },
+    ],
+  },
+
+  /* ---------- Games ---------- */
+
+  'king-of-the-pole': {
+    when: 'October to November 2026',
+    lede: 'It began as a grey test of how hitting a ball on a rope feels, and grew from my notes each time I played it.',
+    steps: [
+      {
+        title: 'A grey feel test',
+        body: 'On October 13, AI agents built six parts in parallel, from the physics to the sound, to one written plan. A cross-check of how they fit fixed seven defects.',
+      },
+      {
+        title: 'Opponents, then notes',
+        body: 'Kage-X from my Neo Dojo cast became the opponent, and Kiru my avatar. Then I played it and asked for changes: specials, fire, a playground, music.',
+      },
+      {
+        title: 'A story, then a cut',
+        body: 'I wrote a story set on this playground, and its kids became the opponents. Its Story mode stays in my working version.',
+      },
+      {
+        title: 'A website and a check',
+        body: 'In November: its own website, a check for bugs, older browsers and accessibility, then the Arcade’s featured spot on November 25.',
+      },
+    ],
+    snag: 'One kid’s stomp froze the game. Each camera push-in redrew the players onto new drawing surfaces, 114 in one round, until Safari refused more. Now the drawings are reused.',
+    numbers: [
+      { value: '45', label: 'Changes I asked for, October 14 to 24' },
+      { value: '48', label: 'Sections in the plan the agents build from' },
+    ],
+  },
+  'lantern-night': {
+    when: 'October 2026',
+    lede: 'It grew out of the flick in Hoop Quest, my basketball game: the same throw, starring Kiru.',
+    steps: [
+      {
+        title: 'Tuned by a simulator',
+        body: 'Before anyone played, a simulator ran the first version’s throws over every rope. It found a lantern no throw could reach, so the throw power changed.',
+      },
+      {
+        title: 'Made for both screens',
+        body: 'The same evening it got a wide scene across the water, made for a computer as much as a phone.',
+      },
+      {
+        title: 'Into the Arcade',
+        body: 'I checked it in a preview of the site and said yes. It went live on October 3.',
+      },
+      {
+        title: 'Tuned by hand',
+        body: 'On October 5 I called it too hard. It got a wider opening, a light pull toward the lantern and gentler wind, and the settings I picked became the defaults.',
+      },
+    ],
+    snag: 'It went live too hard: a casual player lit about one throw in six on a phone. The first try at a lantern pull could drag a good throw into the wrong lantern, so it was redone.',
+    numbers: [
+      {
+        value: '16% → 32%',
+        label: 'Casual hit rate on a phone, before and after',
+      },
+      {
+        value: '32 hours',
+        label: 'From the first version to live in the Arcade',
+      },
+    ],
+  },
+  'night-parade': {
+    when: 'October 2026',
+    lede: 'I asked for a whack-a-mole like Whack-a-Dust-Bunny, with Kiru leaping between the holes. It kept that game’s rules and went live two days after the first commit.',
+    steps: [
+      {
+        title: 'One plan, stand-ins first',
+        body: 'Claude wrote one plan every part had to follow, and a rough stand-in for each part, so the whole game ran from the first minute.',
+      },
+      {
+        title: 'A checker, then a re-check',
+        body: 'One agent played it hunting for problems and logged 20. The builders fixed their own parts, and a last agent re-checked all 20.',
+      },
+      {
+        title: 'Sideways and desktop',
+        body: 'After I played it, I asked for proper sideways and desktop layouts. On a phone turned sideways, the wells grew from about 48 to 75 pixels.',
+      },
+      {
+        title: 'Into the Arcade',
+        body: 'It became cabinet #02 on October 3, the same file the agents tested.',
+      },
+    ],
+    snag: 'In the first version the Parade Lord fell in about a second and a half. Now he blocks every third strike, and the fight lasts four to six seconds.',
+    numbers: [
+      { value: '2 days', label: 'From the first commit to live in the Arcade' },
+      { value: '20', label: 'Problems a checker agent found before launch' },
+    ],
+  },
+  'tokaido-run': {
+    when: 'October 2026',
+    lede: 'I asked for a three-lane runner starring Kiru and set the bar at “blow me away.” AI agents wrote the code. I played it and said when it shipped.',
+    steps: [
+      {
+        title: 'A skeleton first',
+        body: 'Before the agents began, Claude wrote a working skeleton: a slot for every part, and a contract saying who owns which files.',
+      },
+      {
+        title: 'Ten parts, one game',
+        body: 'Each agent built its part in its own copy of the code. Joining them found bugs none could see alone, like every kanji drawn 28% too low.',
+      },
+      {
+        title: 'I played it',
+        body: 'The tunnel of red gates over the road hid what was coming, so that day the gates moved beside an open road.',
+      },
+      {
+        title: 'Into the Arcade',
+        body: 'I read the preview and put it third in the Arcade.',
+      },
+    ],
+    snag: 'An audit found its power-ups and chase too close to another runner’s. On my call the constable’s dog went, the chase became three lanterns, and a kitsune mask replaced the super jump.',
+    numbers: [
+      { value: '2 h 32 min', label: 'First commit to first built game' },
+      { value: '72', label: 'Commits (saved changes) in the first build' },
+      {
+        value: '12',
+        label: 'Pull requests (reviewed batches) changing the game',
+      },
+    ],
+  },
+  'rooftop-run': {
+    when: 'October and November 2026',
+    lede: 'It began as a small endless run on the Arcade page. The same day I asked for a game with much more in it.',
+    steps: [
+      {
+        title: 'The plan first',
+        body: 'One session wrote the plan before any level existed: the level format, how the parts fit together, and each level’s song sections.',
+      },
+      {
+        title: 'Ten agents, one plan',
+        body: 'Ten AI agents split the work: physics, the game loop, scenery, Kiru’s six moves, music, menus, testing, and three level designers.',
+      },
+      {
+        title: 'Played, then live',
+        body: 'Two rounds of testing found problems, fixed before I saw it. I played a private preview, said yes, and it went live on October 3.',
+      },
+      {
+        title: 'A cabinet of its own',
+        body: 'On November 17 it got its own Arcade cabinet and page.',
+      },
+    ],
+    snag: 'Its first difficulty names and colour signals leaned too hard on another game. An audit of the site’s games caught it, and they were redone as its own ladder, from Calm to Oni.',
+    numbers: [
+      { value: '10', label: 'AI agents building to one written plan' },
+      {
+        value: 'Under 7 hours',
+        label: 'From the written plan to the last testing fix',
+      },
+      {
+        value: '±33 ms',
+        label: 'Tightest timing a tap gets, on the hardest levels',
+      },
+    ],
+  },
+  'neo-dojo-survivors': {
+    when: 'October to November 2026',
+    lede: 'Ten AI agents built the first version in a day. The next day went to my notes from playing it.',
+    steps: [
+      {
+        title: 'Skeleton first',
+        body: 'First, Claude built a working engine and a contract: the rules each agent’s part had to follow.',
+      },
+      {
+        title: 'Ten agents, one fix pass',
+        body: 'All ten merged with no code conflicts. A last pass fixed what none could see alone, like a boss that killed a level-13 player in 12 seconds.',
+      },
+      {
+        title: 'Played, then tuned by me',
+        body: 'My first verdict: “You get too powerful and level up too quickly.” After the rebalance, my own glow and XP settings from a developer panel became the defaults.',
+      },
+      {
+        title: 'A November audit',
+        body: 'Two code reviews found seven bugs. One could turn a win over the final boss into a loss.',
+      },
+    ],
+    snag: 'The Back button in Settings never worked: nothing was wired to it, and the tests only pressed Esc. I found it on my phone. The tests now tap it.',
+    numbers: [
+      { value: '13', label: 'Pull requests merged for this game' },
+      {
+        value: '14',
+        label: 'Rounds of three autopilot runs to set the balance',
+      },
+      {
+        value: '21 → 0',
+        label: 'Accessibility failures, before and after the audit',
+      },
+    ],
+  },
+  'rhythm-and-blade': {
+    when: 'October to November 2026',
+    lede: 'A test for a bigger game: a sword fight played to music. AI agents wrote the code. I played each version and sent notes.',
+    steps: [
+      {
+        title: 'A hard first day',
+        body: 'On October 2 the first version was too hard to start. That day the hit window widened, and a traced sword stroke was built, then cut.',
+      },
+      {
+        title: 'Coded songs, then recordings',
+        body: 'Ten agents each wrote a level with a coded song. I turned two down. On October 5, three AI-made film-score tracks replaced every coded song.',
+      },
+      {
+        title: 'I picked the sounds',
+        body: 'A hidden settings drawer let me try 144 sounds. My picks became the defaults.',
+      },
+      {
+        title: 'Three hearts, still unfinished',
+        body: 'Six levels went live October 6. In November, three hearts replaced one-miss death. The opponent is still a grey stand-in.',
+      },
+    ],
+    snag: 'In round ten I said the fast dodges didn’t match the song. Only two blows per burst hit anything in the music, so they were moved onto the beat.',
+    numbers: [
+      { value: '21', label: 'Rounds of my requests in the first five days' },
+      { value: '11', label: 'Levels with coded songs, built and then cut' },
+      { value: '4', label: 'Site releases, the last a wording pass' },
+    ],
+  },
+  moondrift: {
+    when: 'October to November 2026',
+    lede: 'I asked for an endless boarding game starring Cosmo, with one-touch jumps and a first-person camera. The first version took a day. The next five were me playing it and asking for more.',
+    steps: [
+      {
+        title: 'Built in a day',
+        body: 'Claude wrote a working skeleton, then six agents filled in their parts. That evening most chasms could be ridden across without a jump, so they were resized.',
+      },
+      {
+        title: 'Tricks, then orbs',
+        body: 'I asked for flick tricks, then glowing orbs to swing from. I wasn’t sure if an orb should be held, tapped or automatic, so all three are a setting.',
+      },
+      {
+        title: 'Into the Arcade',
+        body: 'It became cabinet #06 on 24 October, and the skin store followed that evening.',
+      },
+    ],
+    snag: 'On my phone the ground vanished, and the tests, which draw the game in software, never caught it. After one fix my phone still had no ground, so the game now checks its ground at startup and falls back to a simpler look.',
+    numbers: [
+      { value: '19', label: 'Pull requests merged, game and website together' },
+      {
+        value: '6 days',
+        label: 'From the first commit to the last gameplay change',
+      },
+    ],
+  },
+  'cosmo-outbound': {
+    when: 'October to November 2026',
+    lede: 'I asked for a small flight prototype starring Cosmo: fast near the ground, a climb to space with no cut, and a warp. It grew from my notes after each play.',
+    steps: [
+      {
+        title: 'Keep the planet small',
+        body: 'Claude’s research called a no-cut climb to orbit the riskiest part. On a small planet, it worked on day one.',
+      },
+      {
+        title: 'Agents in three rounds',
+        body: 'Claude built the engine, then agents worked to written contracts: four on the first version, three on combat, three on water and worlds.',
+      },
+      {
+        title: 'Drawn before built',
+        body: 'I called the buttons terrible, so Claude drew four layouts and I picked one. The star map was my pick of six drawn designs.',
+      },
+      {
+        title: 'Arcade, then an audit',
+        body: 'It joined the site’s Arcade on 24 October. A November audit fixed ten bugs.',
+      },
+    ],
+    snag: 'In the first battles the raiders kept getting on my tail, and slower turns weren’t enough. Two fixes later they still chase me but are too clumsy to stay there, and a test fails if any enemy out-turns Cosmo.',
+    numbers: [
+      { value: '29', label: 'Pull requests merged, game and website together' },
+      { value: '6', label: 'Star map designs drawn before I picked one' },
+    ],
+  },
+  'rubble-rouser': {
+    when: 'October 2026',
+    lede: 'My own idea: bring buildings down with a rocket launcher. Six rounds in four days, each started by a note from me.',
+    steps: [
+      {
+        title: 'Ten buildings first',
+        body: 'A lead AI agent built the engine while three more made the screens, sound and levels to one written plan. A test bot played every level at a player’s pace.',
+      },
+      {
+        title: 'Thirty more buildings',
+        body: 'Two more rounds added fifteen buildings each, and a fifth warhead, the demolition charge.',
+      },
+      {
+        title: 'Re-ordered by measurement',
+        body: 'I said some late buildings toppled too easily, so the agents measured all forty and re-ordered them. The Treehouse went from level 11 to 5.',
+      },
+      {
+        title: 'Steel and concrete give',
+        body: 'Later I found steel and concrete too tough. Now a rocket does almost three times the damage to steel.',
+      },
+    ],
+    snag: 'In my first play I shot out three of the water tower’s four legs and it stayed up. The physics checked that weight could reach the ground, not that it balanced. Now it checks both.',
+    numbers: [
+      {
+        value: '4 days',
+        label: 'October 21 to 24, first commit to the Arcade',
+      },
+      { value: '6', label: 'Rounds, each from a note I wrote' },
+      { value: '9', label: 'Pull requests merged, game and site together' },
+    ],
+  },
+  tumbler: {
+    when: 'November 2026',
+    lede: 'Tumbler was one level until I picked it for the Arcade. Then, in one night, it grew to fifteen vaults and was cut back to ten.',
+    steps: [
+      {
+        title: 'Research, then one level',
+        body: 'Claude studied the most popular phone puzzle games. Then AI agents, six at a time, each built one first level to a shared written plan. Tumbler was in the second six.',
+      },
+      {
+        title: 'Picked for the Arcade',
+        body: 'Of the eighteen, I picked Tumbler and Blueline, a drawing puzzle. Blueline is still waiting.',
+      },
+      {
+        title: 'Latches, not more gears',
+        body: 'I asked for five vaults, then ten more. Each gear ties two rings into one move, so the harder vaults got latches instead.',
+      },
+      {
+        title: 'Live and featured',
+        body: 'It went live on November 17 and was the Arcade’s featured game until King of the Pole took the spot on November 25.',
+      },
+    ],
+    snag: 'Scoring by turns alone made trying things out cost stars, and a finger slipping on release did too. A timer was turned down for the same reason. Now each star is its own goal.',
+    numbers: [
+      { value: '9 days', label: 'From the first level to live in the Arcade' },
+      {
+        value: '7 hours',
+        label: 'From five vaults, to fifteen, to the final ten',
+      },
+    ],
+  },
+  'the-moon-pearl': {
+    when: 'October to November 2026',
+    lede: 'It replaced an earlier escape room whose story I found hard to follow. AI agents wrote the code; I played each version and gave notes.',
+    steps: [
+      {
+        title: 'The story first',
+        body: 'Claude wrote every line, answer and hint into one file, so no agent could invent a clue. Simple stand-in parts played the whole game before any art existed.',
+      },
+      {
+        title: 'Checked, then live',
+        body: 'A last review caught four mistakes. One was a dial that already showed half its answer. Two days after I asked, it opened the Arcade’s Escape Rooms.',
+      },
+      {
+        title: 'A new star',
+        body: 'Next I swapped the hero, Patch, for Mei from King of the Pole, grown up. Her first look had sideburns. I picked curtain bangs from six fixes.',
+      },
+      {
+        title: 'Her own choice',
+        body: 'In November I asked that nobody lock Mei in. Now she shuts the door herself.',
+      },
+    ],
+    snag: 'I saw an arm bend the wrong way at the elbow. Ten poses had the same fault, so a new check now tests 1,500 arms.',
+    numbers: [
+      {
+        value: '4',
+        label: 'Releases to the site, each merged after I read a preview',
+      },
+      { value: '66', label: 'Wrong-way elbows the new check found, all fixed' },
+    ],
+  },
+  'hoop-quest': {
+    when: 'September to October 2026',
+    lede: 'I asked for a basketball game you flick with a finger, in Broom & Blade’s colors. Claude Code wrote it; I played it and gave notes.',
+    steps: [
+      {
+        title: 'Same-day first version',
+        body: 'Built September 17. My first play sent the ball rocketing, so most of that day’s changes were to how a shot feels.',
+      },
+      {
+        title: 'A booth on the chore board',
+        body: 'Next it joined the chore game’s board: a ticket buys a round that pays gold.',
+      },
+      {
+        title: 'A simulator, then my thumb',
+        body: 'A simulator running the game’s flight code found the shots floaty. I tuned it on my phone with hidden sliders; my numbers became the default.',
+      },
+      {
+        title: 'More exciting',
+        body: 'I asked for bigger callouts, life in the background and a cheering mouse. That brought the streak ladder, the bats and Pip.',
+      },
+    ],
+    snag: 'At first a round on the board cost a real ticket and paid nothing, and a tuning gear on screen let anyone change the physics. Claude caught both; both were fixed September 20.',
+    numbers: [
+      { value: '5', label: 'Pull requests (batches of changes) on day one' },
+      { value: '3', label: 'Scoring rules tried in one day' },
+    ],
+  },
+  'kid-volt-knockout': {
+    when: 'September to November 2026',
+    lede: 'It started as one fight against Disco Danny. Two months later it was a ladder of five fighters, tuned by bots.',
+    steps: [
+      {
+        title: 'Research, then one fight',
+        body: 'Claude wrote up how a classic 1990s boxing game shows each punch coming. In the same session it built round one: punches on the beat, and a sparkle where Danny’s open.',
+      },
+      {
+        title: 'Into the Arcade',
+        body: 'Bots played it to a win and a loss on an emulated iPhone. In October a free-play copy joined the Broom & Blade Arcade, after I read the preview.',
+      },
+      {
+        title: 'Sharper, then five',
+        body: 'In November both fighters were redrawn at twice the detail. Danny became a coaching first round, and his old settings went to the third fighter, El Cometa.',
+      },
+    ],
+    snag: 'The first build’s arms stretched to reach a punch. That same day they became two fixed-length bones, and a punch now moves the whole body.',
+    numbers: [
+      {
+        value: '3,000',
+        label: 'Bot fights run to check each fighter is harder',
+      },
+      {
+        value: '0 of 150',
+        label: 'Fights a beginner bot won against El Cometa',
+      },
+      {
+        value: '8',
+        label: 'Pull requests: 4 where it was built, 4 on this site',
+      },
+    ],
+  },
+  'whack-a-dust-bunny': {
+    when: 'September to October 2026',
+    lede: 'It began as a carnival booth in Broom & Blade, the chore game I built for my family. Claude built it in one afternoon, and my notes reshaped it four times.',
+    steps: [
+      {
+        title: 'A brief first',
+        body: 'The brief: a 45-second round, nine holes big enough for small thumbs, golden bunnies, and Pip, the mouse you must not bonk.',
+      },
+      {
+        title: 'Longer and louder',
+        body: 'I asked for longer and more exciting. Version 2 ran 75 seconds, with surprise events, powers, and a sneezy bunny that pops every hole.',
+      },
+      {
+        title: 'Add them all',
+        body: 'From a list of next ideas I said add them all, from bunnies that fight back to carnival music.',
+      },
+      {
+        title: 'Free play on this site',
+        body: 'In October it came here with four other Broom & Blade games, rewritten for free play with no tickets or gold.',
+      },
+    ],
+    snag: 'My first round paid too much gold, and in my second I didn’t miss a bunny. Points were halved, and bunnies now duck after 0.85 seconds, not 1.3.',
+    numbers: [
+      { value: '5', label: 'Builds in one afternoon, the first to version 3' },
+      { value: '9', label: 'Full rounds a test bot played before it shipped' },
+    ],
+  },
+  'ring-toss': {
+    when: 'September to October 2026',
+    lede: 'When I said Hoop Quest felt like a carnival game, the chore board grew a fair. Ring Toss, its second booth, took Hoop Quest’s flick, scoreboard and Pip, and was merged the same day.',
+    steps: [
+      {
+        title: 'Twenty rings, then thirty',
+        body: 'The first cut had 20 rings for 20 bottles. That afternoon it went to 30, with bonuses for a full row, a full column and all four corners.',
+      },
+      {
+        title: 'Checked by script',
+        body: 'A test dropped rings onto chosen bottles through the game’s real landing code, to prove each bonus pays once, at the right moment.',
+      },
+      {
+        title: 'Lighter for phones',
+        body: 'For this site the gold and its coin rain came out, and the glows are drawn from images made once, not blurred again every frame.',
+      },
+    ],
+    snag: 'The first bonuses were too quiet. I asked for more excitement: fill every row and everything should go buck wild. So each filled row now gets louder, and the plain clean-sweep bonus became the BLACKOUT.',
+    numbers: [
+      { value: '30', label: 'Rings a round, up from 20' },
+      {
+        value: '41 → 4',
+        label: 'Blur passes in a typical frame, before and after',
+      },
+    ],
+  },
+  'milk-bottle-knockdown': {
+    when: 'September to October 2026',
+    lede: 'It began as a written brief, so one Claude session could build it while another built a different booth.',
+    steps: [
+      {
+        title: 'A brief first',
+        body: 'It set the flick, physics faked for drama, and the scoring: 15 balls, big bonuses, a third of the score as gold on the chore board.',
+      },
+      {
+        title: '“Not enough spectacle”',
+        body: 'My note on an early version. Now bottles shatter into glass and milk, hits freeze for a beat, and big knocks get a replay.',
+      },
+      {
+        title: 'Longer round, smaller pay',
+        body: 'After a cut to 10 balls, rounds felt too short. It went to 20, and only this booth pays a sixth of the score.',
+      },
+      {
+        title: 'Into the arcade',
+        body: 'In October five agents in parallel, on one plan, brought the booths here: Pip, the room, the machines, and two on the games.',
+      },
+    ],
+    snag: 'My first round on the brief’s numbers paid 78 gold, so the pay was cut that day. The fair’s rules now say a bot tests the pay before a booth ships.',
+    numbers: [
+      { value: '15 → 10 → 20', label: 'Balls a round, across three versions' },
+      { value: '12–21', label: 'Gold a bot’s round paid after the cuts' },
+    ],
+  },
+  'cloth-simulator': {
+    when: 'March 2026, rebuilt in October 2026',
+    lede: 'The March version was 2D cloth you could drag, tear and burn. In October I asked for a rebuild from scratch that holds 60 frames a second on an old phone.',
+    steps: [
+      {
+        title: 'A contract, eight agents',
+        body: 'A written contract set who owns each part and a time budget per frame. Each agent worked in its own copy of the code; a lead agent merged them.',
+      },
+      {
+        title: 'Timed on a slow processor',
+        body: 'Tests slowed the processor four times and lit fires mid-run. That caught three every-other-frame jobs all landing on the same frames. Now they take turns.',
+      },
+      {
+        title: 'My notes, same day',
+        body: 'I played it and sent notes. Now tilt follows real gravity, a flicked cloth doesn’t stick to itself, and it opens on a still shop curtain.',
+      },
+    ],
+    snag: 'Every test proved the cloth could swing, tear and pool; none proved it could stop. On my first play denim moved with no wind, so the physics was fixed and a test now checks it comes to rest.',
+    numbers: [
+      {
+        value: '16 hours',
+        label: 'From the written contract to the rebuild going live',
+      },
+      {
+        value: '11 of 24',
+        label: 'Test flicks that stuck to themselves before the fix',
+      },
     ],
   },
 };

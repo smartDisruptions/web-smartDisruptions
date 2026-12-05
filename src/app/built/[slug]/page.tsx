@@ -450,13 +450,14 @@ function ProjectPage({ project }: { project: Project }) {
  *
  * A game's page talks to someone who wants to play it, not build it (Josh,
  * 2026-10-24): a short teaser instead of a tour of the mechanics, a Play
- * button, How to play, and none of the build notes (what it does, what it is
- * built with, the write-ups).
+ * button, How to play, and none of the feature tour (what it does, what it is
+ * built with, the write-ups). Below How to play it does get the short "How it
+ * was built" story, for the player who wonders (Josh, 2026-12-05).
  */
 function AppPage({ app }: { app: App }) {
   const frame = frameFor(app.thumbnailUrl, 'web-app');
   const game = GAME_SLUGS.includes(app.slug);
-  const how = game ? undefined : getHowBuilt(app.slug);
+  const how = getHowBuilt(app.slug);
   return (
     <div className="bt pb-16">
       <DetailHero
@@ -546,7 +547,14 @@ function AppPage({ app }: { app: App }) {
         )}
 
         {game ? (
-          app.howToPlay && <HowToPlay how={app.howToPlay} />
+          <>
+            {app.howToPlay && <HowToPlay how={app.howToPlay} />}
+            {how && (
+              <div className="mt-20 sm:mt-28">
+                <HowItWasBuilt how={how} />
+              </div>
+            )}
+          </>
         ) : (
           <>
             <div className="bt-details mt-14 sm:mt-20">
