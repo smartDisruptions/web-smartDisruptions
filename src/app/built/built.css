@@ -503,3 +503,85 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* How it was built: the steps on a sheet down a vermilion rail, the numbers
+   stamped beside them, and what went wrong on a paper slip. One column on a
+   phone; on a wide window the steps take the wider side, like What it does. */
+.bt-how {
+  scroll-margin-top: 80px;
+}
+.bt-how-grid {
+  display: grid;
+  gap: 22px;
+  margin-top: 32px;
+}
+@media (min-width: 64rem) {
+  .bt-how-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+}
+.bt-how-side {
+  display: grid;
+  gap: 22px;
+}
+.bt-steps {
+  display: grid;
+  gap: 22px;
+}
+.bt-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 4px;
+}
+/* The rail: from under one step's numeral down to the next one. */
+.bt-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(1.2rem - 1px);
+  top: 2.6rem;
+  bottom: -18px;
+  width: 2px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--sd-pen) 35%, transparent);
+}
+.bt-step-n {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #d63a22;
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.bt-step-title {
+  align-self: center;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--sd-text-primary);
+}
+.bt-step-body {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--sd-text-secondary);
+}
+/* The slip is an object: the same cream paper and ink in both themes. */
+.bt-snag {
+  padding: 22px 24px 24px;
+}
+.bt-snag-h {
+  font-size: 1.15rem;
+  color: var(--sd-sticky-ink);
+}
+.bt-snag-p {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--sd-sticky-ink);
+}
