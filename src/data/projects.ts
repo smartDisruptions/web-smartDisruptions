@@ -217,7 +217,7 @@ export const projects: Project[] = [
           'The label and the nutrition panel on the back are real typed text, not part of a picture. Images made by AI usually get small print wrong. Typed text does not have that problem.',
           'The turn slows down as the back of the can comes round, so there is time to read the panel before the can fades out and the nutrition card takes its place.',
           'The water droplets on the can are not photographed either. The page builds those too.',
-          'Getting the can to turn took two attempts. The first stitched video between two real photographs, which only looked right from the angles the photographs were taken at. Building the can in 3D fixed that.',
+          'Getting the can to turn took two attempts. The first stitched AI video between two generated photos, which only looked right from the angles those photos showed. Building the can in 3D fixed that.',
           'A check for accessibility problems runs automatically at six points down the page, and it stops the site going out if anything fails.',
         ],
         receipts: [
