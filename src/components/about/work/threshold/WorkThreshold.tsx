@@ -75,8 +75,8 @@ export default function WorkThreshold() {
 
       <div className="au-body">
         <p className="au-lede font-read">
-          I build things with AI. Then I show my work. Everything below is
-          online, and all of it is free to try.
+          I run a team of AI agents, and this is what we built. Everything below
+          is online, and all of it is free to try.
         </p>
       </div>
 
