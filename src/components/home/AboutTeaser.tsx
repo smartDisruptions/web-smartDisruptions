@@ -3,7 +3,8 @@ import Kiru from '@/components/kiru/Kiru';
 import { Seal } from '@/components/brand/Kanji';
 import { Button } from '@/components/ui';
 
-/** Josh, briefly — and the promise the site has kept since the first post. */
+/** Josh, briefly, in the About page's own words: the agents build, he
+    decides. Its button opens /about, the page that says how. */
 export default function AboutTeaser() {
   return (
     <section
@@ -33,12 +34,13 @@ export default function AboutTeaser() {
             Hi, I&apos;m Josh.
           </h2>
           <p className="font-read mt-4 max-w-xl text-[1.08rem] leading-relaxed text-text-secondary">
-            I build things with AI and write up exactly how — so it&apos;s
-            usable for people who feel behind, stuck, or underpowered.
+            I direct a team of AI agents to build real websites, apps and games.
+            They do the building. I decide what gets made, and when it&apos;s
+            good enough to show.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button variant="secondary" href="/about">
-              More about me
+              How it works
             </Button>
             <Link
               href="/kiru"

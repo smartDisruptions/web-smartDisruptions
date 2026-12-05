@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Smart Disruptions',
     short_name: 'Smart Disruptions',
     description:
-      'Honest breakdowns of things I build with AI — the timeline, the method, and the parts worth copying.',
+      'I run a team of AI agents that builds real websites, apps and games. Try what we built.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

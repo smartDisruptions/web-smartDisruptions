@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://smartdisruptions.com'),
   title: 'SmartDisruptions — building real things with AI, in public',
   description: metaDescription(
-    'Honest breakdowns of things I build with AI — the timeline, the method, and the parts worth copying. The goal: make advanced AI usable for people who feel behind, stuck, or underpowered.'
+    'I run a team of AI agents that builds real websites, apps and games. Try what we built, and read honest breakdowns of how it was made.'
   ),
   applicationName: 'Smart Disruptions',
   appleWebApp: {
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'SmartDisruptions — building real things with AI, in public',
     description:
-      'Honest breakdowns of things I build with AI — the timeline, the method, and the parts worth copying. Real apps, shipped and live.',
+      'I run a team of AI agents that builds real websites, apps and games. Try what we built, and read honest breakdowns of how it was made.',
     url: 'https://smartdisruptions.com',
     siteName: 'SmartDisruptions',
     type: 'website',
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'SmartDisruptions — building real things with AI, in public',
     description:
-      'Honest breakdowns of things I build with AI — the timeline, the method, and the parts worth copying. Real apps, shipped and live.',
+      'I run a team of AI agents that builds real websites, apps and games. Try what we built, and read honest breakdowns of how it was made.',
   },
 };
 

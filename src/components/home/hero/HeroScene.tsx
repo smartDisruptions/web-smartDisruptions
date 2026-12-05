@@ -113,31 +113,37 @@ export default function HeroScene() {
           Building with AI, in public
         </p>
         <h1 id="hx-title" className="font-display hx-title">
-          <Slash text="I build things" delay={0.1} />{' '}
-          <Slash text="with AI." delay={0.22} />{' '}
-          <Slash text="Then I" delay={0.34} />{' '}
-          <span className="hx-title-mark">
-            <Slash text="show my work." delay={0.46} />
-            <StaticSvg
-              className="hx-title-brush"
-              viewBox="0 0 300 20"
-              preserveAspectRatio="none"
-              aria-hidden
-            >
-              <path d="M3 13 C 50 3, 90 18, 140 9 S 230 4, 297 11" />
-            </StaticSvg>
+          {/* Two sentences, each kept whole where it fits: a line each on a
+              wide window, and on a phone the second still on one line. */}
+          <span className="hx-title-line">
+            <Slash text="I run a team" delay={0.1} />{' '}
+            <Slash text="of AI agents." delay={0.22} />
+          </span>{' '}
+          <span className="hx-title-line">
+            <Slash text="Here’s" delay={0.34} />{' '}
+            <span className="hx-title-mark">
+              <Slash text="what we built." delay={0.46} />
+              <StaticSvg
+                className="hx-title-brush"
+                viewBox="0 0 300 20"
+                preserveAspectRatio="none"
+                aria-hidden
+              >
+                <path d="M3 13 C 50 3, 90 18, 140 9 S 230 4, 297 11" />
+              </StaticSvg>
+            </span>
           </span>
         </h1>
         <p className="hx-sub hx-rise" style={{ animationDelay: '0.55s' }}>
-          Honest breakdowns of what I build with AI — the timeline, the method,
-          and the parts worth copying.
+          Real websites, apps and games you can try right now, with honest
+          breakdowns of how they were made.
         </p>
         <div className="hx-actions hx-rise" style={{ animationDelay: '0.7s' }}>
-          <Button variant="primary" size="lg" href="/learn">
-            Start learning
-          </Button>
-          <Button variant="secondary" size="lg" href="/apps">
+          <Button variant="primary" size="lg" href="/apps">
             See what I&apos;ve built
+          </Button>
+          <Button variant="secondary" size="lg" href="/about">
+            How it works
           </Button>
         </div>
         <p

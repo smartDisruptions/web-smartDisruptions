@@ -28,6 +28,109 @@
   opacity: 0.85;
 }
 
+/* Three things in real use: a screenshot, who uses it, its name, one line.
+   Three across on a wide window. On a phone, one row you swipe: each card
+   snaps into place and the next one's edge shows, so the row says there is
+   more without an arrow. */
+.hm-uses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 2.5rem;
+}
+.hm-uses > li {
+  display: flex;
+}
+.hm-use {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--sd-text-primary);
+}
+.hm-use-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--sd-border);
+  /* The screenshot's own ground while it loads, so the card never jumps. */
+  background: var(--sd-fill);
+}
+.hm-use-text {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+  padding: 1.1rem 1.25rem 1.3rem;
+}
+.hm-use-who {
+  border-radius: 999px;
+  background: var(--sd-fill);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--sd-text-secondary);
+}
+.hm-use-name {
+  margin-top: 0.35rem;
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+.hm-use-line {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--sd-text-secondary);
+  text-wrap: pretty;
+  /* Clear of the corner arrow on its last line. */
+  padding-right: 1.75rem;
+}
+.hm-use-arrow {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1.2rem;
+  color: var(--sd-pen-ink);
+  transition: translate 0.4s var(--ease-out-expo);
+}
+.hm-use:hover .hm-use-arrow {
+  translate: 4px 0;
+}
+@media (max-width: 47.99rem) {
+  .hm-uses {
+    display: flex;
+    gap: 0.85rem;
+    /* Bleed to the screen's edges, with the page's own gutter as the row's
+       padding, so the first card lines up with the heading and the last one
+       can scroll clear. The bottom padding keeps the cards' shadow inside
+       the scroller, which would otherwise clip it. */
+    --hm-gutter: 1.25rem;
+    margin: 1.75rem calc(-1 * var(--hm-gutter)) -1.5rem;
+    padding: 0.25rem var(--hm-gutter) 1.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--hm-gutter);
+    scrollbar-width: none;
+  }
+  .hm-uses::-webkit-scrollbar {
+    display: none;
+  }
+  .hm-uses > li {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+}
+/* A small tablet: the page's gutter is wider there, and two cards fit. */
+@media (min-width: 40rem) and (max-width: 47.99rem) {
+  .hm-uses {
+    --hm-gutter: 1.5rem;
+  }
+  .hm-uses > li {
+    flex-basis: 46%;
+  }
+}
+
 /* Four rooms */
 .hm-rooms {
   display: grid;

@@ -19,6 +19,9 @@ export default function CTASection() {
           >
             Want the next build?
           </h2>
+          <p className="font-read mt-3 text-[1.02rem] leading-relaxed text-text-secondary">
+            I&apos;ll write when there&apos;s something worth showing.
+          </p>
           <div className="mt-5">
             <SubscribeForm source="home" />
           </div>
