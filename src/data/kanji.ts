@@ -472,6 +472,20 @@ export const KANJI: KanjiEntry[] = [
     places: [p('Variable Speed', '/built/variable-speed')],
   },
   {
+    char: '地',
+    reading: 'chi · ji',
+    meaning: 'earth, land',
+    note: 'As in 地図, chizu, a map.',
+    places: [p('Atlas Blitz', '/built/atlas-blitz')],
+  },
+  {
+    char: '鼓',
+    reading: 'tsuzumi · ko',
+    meaning: 'a drum',
+    note: 'As in 太鼓, taiko, a drum.',
+    places: [p('Patch’s Beats', '/built/patchs-beats')],
+  },
+  {
     char: '鍛',
     reading: 'kitaeru · tan',
     meaning: 'to forge, to train',

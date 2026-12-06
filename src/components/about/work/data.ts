@@ -132,6 +132,8 @@ const MORE_ORDER = [
   'gilt-and-lather',
   'inside-the-heart',
   'variable-speed',
+  'atlas-blitz',
+  'patchs-beats',
   'ironwheel',
   'net-price-calculator',
   'siphon-and-seal',

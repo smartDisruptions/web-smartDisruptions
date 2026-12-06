@@ -350,6 +350,62 @@ export const apps: App[] = [
     liveUrl: '/demo/variable-speed',
   },
   {
+    slug: 'atlas-blitz',
+    name: 'Atlas Blitz',
+    description:
+      'A geography quiz trainer for your phone. Tap the country, fill in the blank, beat the clock: every country and fact about Africa and the Middle East from a stack of worksheets, drilled until it sticks.',
+    longDescription:
+      'Every country and fact from a stack of geography worksheets, turned into quick rounds on a real map. Short rounds, misses that come back until they stick, and a voice that reads every question aloud.',
+    thumbnailUrl: '/images/apps/atlas-blitz-thumbnail.webp',
+    screenshotUrls: [
+      '/images/apps/atlas-blitz-1.webp',
+      '/images/apps/atlas-blitz-2.webp',
+      '/images/apps/atlas-blitz-3.webp',
+    ],
+    techStack: ['Vanilla JavaScript', 'SVG maps', 'ElevenLabs', 'Playwright'],
+    category: 'Education',
+    status: 'live',
+    outcomes: [
+      '70 countries and 241 facts across Africa’s five regions and the Middle East, on a real map.',
+      'Train mixes four kinds of question: tap the country, name the one that glows, fill in the blank, or say which country a fact is about.',
+      'Anything new is taught before it is asked, and a miss comes back two questions later, until it sticks.',
+      'Blitz 60 is one minute against the clock with three shields, so mashing answers ends the run. Explore lets you tap any country and read its facts.',
+      'A voice reads each question and its four choices aloud. Spell mode makes you type the answers, and forgives a near miss.',
+    ],
+    buildDate: '2026-12',
+    hasFullBreakdown: false,
+    buildPlanAvailable: false,
+    liveUrl: 'https://app-atlas-blitz.vercel.app',
+  },
+  {
+    slug: 'patchs-beats',
+    name: "Patch's Beats",
+    description:
+      'Make a beat on your phone with drums, bells and gongs from Haiti, Nigeria and the Philippines, while Patch dances to it on a stage above the grid.',
+    longDescription:
+      'Patch, the hacker from the Neo Dojo Cast, runs this one. Tap squares on a grid, or play one instrument on big pads, and she dances on the stage above to whatever you make. Keep it, share it as a link, or save it as a music file.',
+    thumbnailUrl: '/images/apps/patchs-beats-thumbnail.webp',
+    screenshotUrls: [
+      '/images/apps/patchs-beats-1.webp',
+      '/images/apps/patchs-beats-2.webp',
+      '/images/apps/patchs-beats-3.webp',
+    ],
+    techStack: ['Vanilla JavaScript', 'Web Audio API', 'Canvas 2D', 'Playwright'],
+    category: 'Music',
+    status: 'live',
+    outcomes: [
+      'Three bands that play together: Homelands (Haiti, Nigeria and the Philippines), an Igbo ensemble and a modern drum kit.',
+      '“Start me off” fills the grid with one of thirteen songs, from kompa and highlife to hip hop, soca and reggae, and each has its own dance.',
+      'Tap a square to turn it on, and tap it again to make it louder. Big pads give one instrument the whole screen.',
+      'Make a song longer with parts A, B, C and more. Save songs by name, share one as a link, or save it as a music file.',
+      'Dress Patch in outfits from all three countries in her wardrobe. Every sound is made in your browser as it plays.',
+    ],
+    buildDate: '2026-12',
+    hasFullBreakdown: false,
+    buildPlanAvailable: false,
+    liveUrl: 'https://app-patchs-beats.vercel.app',
+  },
+  {
     slug: 'ironwheel',
     name: 'Ironwheel',
     description:

@@ -3,6 +3,10 @@
     "thumb": "/images/wall/apps-ai-diary-thumbnail.webp",
     "hash": "503e3096a827"
   },
+  "/images/apps/atlas-blitz-thumbnail.webp": {
+    "thumb": "/images/wall/apps-atlas-blitz-thumbnail.webp",
+    "hash": "57046b3ccf2a"
+  },
   "/images/apps/cloth-simulator-thumbnail.webp": {
     "thumb": "/images/wall/apps-cloth-simulator-thumbnail.webp",
     "hash": "758ad75e32ac"
@@ -58,6 +62,10 @@
   "/images/apps/night-parade-thumbnail.webp": {
     "thumb": "/images/wall/apps-night-parade-thumbnail.webp",
     "hash": "1b38bb3506c0"
+  },
+  "/images/apps/patchs-beats-thumbnail.webp": {
+    "thumb": "/images/wall/apps-patchs-beats-thumbnail.webp",
+    "hash": "f81097d1cf42"
   },
   "/images/apps/pomodoro-thumbnail.webp": {
     "thumb": "/images/wall/apps-pomodoro-thumbnail.webp",
