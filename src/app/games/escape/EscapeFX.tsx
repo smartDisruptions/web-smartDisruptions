@@ -114,8 +114,15 @@ export default function EscapeFX() {
       CHROME[
         document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
       ];
-    const apply = () =>
-      meta?.setAttribute('content', inside ? THEATER : site());
+    // On the way out, give the colour back only if it is still ours: the
+    // hall below (HallFX) writes the same tag, and when one jump leaves the
+    // theater and lands in the hall, the two observers' callbacks can arrive
+    // in either order.
+    const apply = () => {
+      if (inside) meta?.setAttribute('content', THEATER);
+      else if (meta?.getAttribute('content') === THEATER)
+        meta.setAttribute('content', site());
+    };
     const chrome = new IntersectionObserver(
       ([e]) => {
         if (inside === e.isIntersecting) return;

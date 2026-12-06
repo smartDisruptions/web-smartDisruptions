@@ -104,7 +104,13 @@ export default function HallFX() {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     const inside = new Set<Element>();
     const site = () => CHROME[document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'];
-    const apply = () => meta?.setAttribute('content', inside.size ? CELLAR : site());
+    // On the way out, give the colour back only if it is still ours: the
+    // theater above (EscapeFX) writes the same tag, and one jump out of the
+    // hall into the theater can deliver the two observers in either order.
+    const apply = () => {
+      if (inside.size) meta?.setAttribute('content', CELLAR);
+      else if (meta?.getAttribute('content') === CELLAR) meta.setAttribute('content', site());
+    };
     const chrome = new IntersectionObserver(
       (entries) => {
         const was = inside.size > 0;
