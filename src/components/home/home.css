@@ -28,7 +28,8 @@
   opacity: 0.85;
 }
 
-/* Three things in real use: a screenshot, who uses it, its name, one line.
+/* The three newest builds (the hm-use names are from "In real use", the
+   section they replaced): a screenshot, the month, its name, one line.
    Three across on a wide window. On a phone, one row you swipe: each card
    snaps into place and the next one's edge shows, so the row says there is
    more without an arrow. */

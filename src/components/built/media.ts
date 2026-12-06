@@ -93,6 +93,14 @@ export const SIZES: Record<string, readonly [number, number]> = {
   '/images/apps/variable-speed-2.webp': [780, 1688],
   '/images/apps/variable-speed-3.webp': [780, 1688],
   '/images/apps/variable-speed-thumbnail.webp': [1200, 630],
+  '/images/apps/atlas-blitz-1.webp': [1600, 900],
+  '/images/apps/atlas-blitz-2.webp': [780, 1688],
+  '/images/apps/atlas-blitz-3.webp': [780, 1688],
+  '/images/apps/atlas-blitz-thumbnail.webp': [1200, 630],
+  '/images/apps/patchs-beats-1.webp': [1600, 900],
+  '/images/apps/patchs-beats-2.webp': [780, 1688],
+  '/images/apps/patchs-beats-3.webp': [780, 1688],
+  '/images/apps/patchs-beats-thumbnail.webp': [1200, 630],
   '/images/apps/ironwheel-1.webp': [1600, 900],
   '/images/apps/ironwheel-2.webp': [780, 1688],
   '/images/apps/ironwheel-3.webp': [780, 1688],
@@ -205,6 +213,8 @@ const MARKS: Record<string, string> = {
   'portfolio-ledger': '帳', // a ledger, as in 帳簿: an account book
   'inside-the-heart': '拍', // a beat, as in 心拍: a heartbeat
   'variable-speed': '解', // to solve, as in 問題を解く: to solve a problem
+  'atlas-blitz': '地', // the earth, land, as in 地図, chizu: a map
+  'patchs-beats': '鼓', // a drum, as in 太鼓, taiko
   ironwheel: '鍛', // to forge, as in 体を鍛える: to build up the body
   'moonbowl-insights': '月', // the moon: the sample truck is Moonbowl Ramen
   'siphon-and-seal': '流', // to flow, as in 水に流す: to wash it away with water

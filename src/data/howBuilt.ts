@@ -465,6 +465,62 @@ export const HOW_BUILT: Record<string, HowBuilt> = {
     ],
   },
 
+  'atlas-blitz': {
+    when: 'December 2026',
+    lede: 'My son had a quiz coming on Africa and the Middle East. I sent Claude photos of his nine worksheet pages and asked for a fun game that drills the repetitions and teaches him fast. He played it that night.',
+    steps: [
+      {
+        title: 'From the worksheets',
+        body: 'Every country and fact is from his sheets. A few of his blanks were wrong, so the game uses the right answers.',
+      },
+      {
+        title: 'Taught first, then drilled',
+        body: 'A new country glows before it is asked, a new fact is shown whole, and a miss comes back two questions later.',
+      },
+      {
+        title: 'A voice for every line',
+        body: 'The next day an AI voice recorded every question, choice and answer. Each clip is named after its exact words, so a line that changes goes quiet instead of reading the old words.',
+      },
+      {
+        title: 'Public on my word',
+        body: 'It went online the same day, first behind a login, then open to anyone once I said so.',
+      },
+    ],
+    snag: 'On his first play a miss could leave him stuck: the Next button fell below the screen, and a tiny country had to be tapped to go on. That night, Next stayed on screen, the map learned to pinch and zoom, and a tap between small countries zooms in instead of guessing.',
+    numbers: [
+      { value: '964', label: 'Lines recorded, one clip each' },
+      { value: '2', label: 'Days from his worksheets to a public link' },
+    ],
+  },
+
+  'patchs-beats': {
+    when: 'December 2026',
+    lede: 'I asked for a beat maker built for the phone: simple, easy, and very good at the basics, with good-sounding instruments from Haiti, Nigeria and the Philippines. It was built, checked and put online in one day.',
+    steps: [
+      {
+        title: 'Six previews',
+        body: 'Claude showed me six ways to play it. I kept the grid and the big pads, and asked for Patch bigger so we can see her dance.',
+      },
+      {
+        title: 'Its own app',
+        body: 'It began as one room of a bigger art-and-music studio. Then it got its own app, with Patch’s wardrobe and optional parts for longer songs.',
+      },
+      {
+        title: 'Bands and songs',
+        body: 'An Igbo ensemble and a modern drum kit joined the first nine instruments. Thirteen starter songs followed, each with a dance of its own, then saving, share links and music files.',
+      },
+      {
+        title: 'Bugs and access',
+        body: 'Claude hunted bugs with real taps on six screen sizes, then checked it against the web’s accessibility rules. Every square is now a button with a spoken name, usable by keyboard and screen reader.',
+      },
+    ],
+    snag: 'One bug was left on purpose. With every row lit on every step, a phone can’t play every note, so some get skipped. The shaker and bells give way first; the drums and gong never do.',
+    numbers: [
+      { value: '13', label: 'Starter songs, each with its own dance' },
+      { value: '18', label: 'Bugs found, all but one fixed' },
+    ],
+  },
+
   /* ---------- Games ---------- */
 
   'king-of-the-pole': {
