@@ -38,8 +38,8 @@ const GETS = [
     body: 'What I built, what it cost and what went wrong, measured rather than guessed.',
   },
   {
-    title: 'One email per new guide',
-    body: 'You hear from me when I publish something new. Nothing else, and you can leave any time.',
+    title: 'Mostly new guides',
+    body: 'You hear from me when I publish something new, and once in a while about something I think is worth a look. You can leave any time.',
   },
 ];
 
