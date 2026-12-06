@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Kiru from '@/components/kiru/Kiru';
 import Kanji from '@/components/brand/Kanji';
 import { shareMeta } from '@/lib/shareCard';
@@ -9,7 +10,7 @@ import './models.css';
 import { metaDescription } from '@/lib/metaDescription';
 
 const TITLE = '3D Models — SmartDisruptions';
-const DESCRIPTION = `${totals.models} 3D models from a game I am building, on a turntable you can walk around. Play their moves, then take each one apart to see what a 3D model is made of, how these were made with AI tools, and what each one cost.`;
+const DESCRIPTION = `${totals.models} 3D models from a game I am building with a team of AI agents, on a turntable you can walk around. Play their moves, then take each one apart to see what a 3D model is made of, how the agents made these, and what each one cost.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,12 +41,12 @@ const BASE = 'https://smartdisruptions.com';
 const PIPE: { title: string; body: string; price: string }[] = [
   {
     title: 'Describe it, get a drawing',
-    body: 'An AI image model draws the thing from a written description. A character needs two pictures, front and back, standing stiff with the arms out so nothing hides anything else.',
+    body: 'An agent writes the description and an AI image model draws it. For anything that matters I ask for six designs and keep one. A character needs two pictures, front and back, standing stiff with the arms out so nothing hides anything else.',
     price: 'About 3 cents a picture',
   },
   {
     title: 'Turn the drawing into a shape',
-    body: 'A second AI tool, Tripo, reads the pictures and builds the shell of triangles and the paint that wraps it.',
+    body: 'An agent hands the pictures to Tripo, an AI 3D tool, which builds the shell of triangles and the paint that wraps it.',
     price: '$1.20 a character · 30 cents a prop',
   },
   {
@@ -60,7 +61,7 @@ const PIPE: { title: string; body: string; price: string }[] = [
   },
   {
     title: 'Fix it, then put it in the game',
-    body: 'Blender, a free 3D program, does the cutting and the repairs, run by scripts and not by hand. Then the game engine loads the file.',
+    body: 'Blender, a free 3D program, does the cutting and the repairs, run by scripts the agents write and not by hand. Then the game engine loads the file.',
     price: 'Free',
   },
 ];
@@ -91,6 +92,11 @@ const WORDS: { term: string; tab?: string; means: string }[] = [
     term: 'Game engine',
     means:
       'The program that draws all of it sixty times a second and decides what happens when you press a button. Mine is Godot, which is free.',
+  },
+  {
+    term: 'Agent',
+    means:
+      'An AI that works on a job by itself: it plans, uses tools, writes code and checks it. I direct several; they did the steps above.',
   },
 ];
 
@@ -137,9 +143,10 @@ export default function ModelsPage() {
             Pick one up and turn it around.
           </h1>
           <p className="md-lede font-read">
-            {totals.models} models from Lantern District, a game I am building.
-            Turn them and play their moves. Then take each one apart to see how
-            a 3D model works, and how these were made.
+            {totals.models} models from Lantern District, a game I am building
+            with a small team of AI agents. Turn them and play their moves. Then
+            take each one apart to see how a 3D model works, and how the agents
+            made these.
           </p>
         </header>
 
@@ -150,8 +157,10 @@ export default function ModelsPage() {
             How these were made
           </h2>
           <p className="md-intro font-read">
-            Every model here went through the same five steps. None of them was
-            sculpted, painted or animated by hand.
+            Every model here went through the same five steps. Each step is a
+            job for an AI agent, with a written plan and the right tools. I set
+            the direction and say yes. None of them was sculpted, painted or
+            animated by hand.
           </p>
           <ol className="md-pipe" role="list">
             {PIPE.map((step) => (
@@ -165,21 +174,27 @@ export default function ModelsPage() {
 
           <div className="md-two">
             <div className="sd-sheet md-sheet">
-              <h3>Who did what</h3>
+              <h3>The agents built. I decided.</h3>
               <p className="font-read">
-                I described what I wanted, picked from the options, played the
-                game and said what was wrong.
+                <strong>My job:</strong> say what I wanted, pick from the
+                options, play the game and give notes. Nothing went into the
+                game without my word.
               </p>
               <p className="font-read">
-                Claude, the AI I build with, wrote the descriptions, ran the
-                tools, and wrote the Blender scripts and the game’s code. The
-                image tool drew. The 3D tool built the shapes and the skeletons.
-                Motion-capture actors performed the acted moves for Mixamo’s
-                library, long before I borrowed them.
+                <strong>The agents’ job:</strong> the agents are Claude, the AI
+                I build with. They wrote the descriptions, ran the image and 3D
+                tools, wrote the Blender scripts and the game’s code, and fixed
+                what I flagged. The image tool drew. The 3D tool built the
+                shapes and the skeletons. Motion-capture actors performed the
+                acted moves for Mixamo’s library, long before I borrowed them.
               </p>
               <p className="font-read">
                 The {totals.models} models on this page cost about $15 in tool
                 credits between them. That does not count Claude, or the hours.
+              </p>
+              <p className="font-read">
+                How I run the agents is on the{' '}
+                <Link href="/about">About page</Link>.
               </p>
             </div>
 
@@ -205,8 +220,9 @@ export default function ModelsPage() {
             What went wrong
           </h2>
           <p className="md-intro font-read">
-            The five steps make it sound tidy. These are the things that did not
-            work the first time.
+            The five steps make it sound tidy. It took rounds: the agents build
+            it, I play it and give notes, they build again. These are the things
+            that did not work the first time.
           </p>
           <div className="sd-sheet md-sheet" style={{ marginTop: '1.5rem' }}>
             <ul className="md-wrong font-read" role="list">

@@ -1059,6 +1059,18 @@
   color: var(--sd-text-primary);
   text-wrap: pretty;
 }
+/* The link to /about under "The agents built. I decided.", in the site's
+   accent ink, as /kanji draws its links. */
+.md-sheet > p a {
+  color: var(--sd-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--sd-accent) 30%, transparent);
+  text-underline-offset: 0.18em;
+}
+.md-sheet > p a:hover {
+  color: var(--sd-accent-hover);
+  text-decoration-color: currentColor;
+}
 .md-words {
   display: grid;
   gap: 0.85rem;
