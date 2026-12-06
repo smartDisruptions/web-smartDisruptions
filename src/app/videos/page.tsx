@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Kiru from '@/components/kiru/Kiru';
+import LearnCard from '@/components/LearnCard';
 import Kanji from '@/components/brand/Kanji';
 import { GLYPHS } from '@/components/brand/glyphs';
 import { shareMeta } from '@/lib/shareCard';
@@ -125,6 +126,8 @@ export default function VideosPage() {
         </header>
 
         <Library perch={<Kiru pose="sit" />} />
+
+        <LearnCard />
       </div>
     </>
   );

@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     description: EXCERPT,
     url: PATH,
     publishedTime: PUBLISHED,
-    authors: ['Josh'],
+    authors: ['Josh Escusa'],
     tags: ['claude code', 'pricing', 'game dev'],
   },
   twitter: { card: 'summary_large_image', title: TITLE, description: EXCERPT },
@@ -67,7 +67,7 @@ const jsonLd = {
   headline: TITLE,
   description: EXCERPT,
   datePublished: PUBLISHED,
-  author: { '@type': 'Person', name: 'Josh' },
+  author: { '@type': 'Person', name: 'Josh Escusa' },
   mainEntityOfPage: `https://smartdisruptions.com${PATH}`,
 };
 
@@ -128,7 +128,7 @@ export default function GuidePage() {
               plain words, with my real numbers.
             </p>
             <p className="gd-byline">
-              <span>Josh</span>
+              <span>Josh Escusa</span>
               <span aria-hidden>·</span>
               <time dateTime={PUBLISHED}>{formatDate(PUBLISHED)}</time>
               <span aria-hidden>·</span>

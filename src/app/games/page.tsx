@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { apps, ARCADE_SLUGS, ARCADE_FEATURED_SLUG, ARCADE_FEATURED_SCREEN, ARCADE_ARCHIVE_SLUGS, BROOM_BLADE_ARCADE_SLUGS, ESCAPE_ROOM_SLUGS, type App } from '@/data/apps';
 import Kanji from '@/components/brand/Kanji';
+import LearnCard from '@/components/LearnCard';
 import { shareMeta } from '@/lib/shareCard';
 import PlayRooms from '@/components/nav/PlayRooms';
 import Featured from './Featured';
@@ -204,6 +205,7 @@ export default function Arcade() {
       />
 
       <div className="arc-wrap">
+        <LearnCard />
         <div className="arc-end">
           <p className="arc-end-line">
             <span style={{ color: 'var(--arc-pink-ink)' }}>──</span>{' '}

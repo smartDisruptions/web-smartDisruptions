@@ -59,7 +59,7 @@ export async function generateMetadata({
       type: 'article',
       url: `/market-storm/${report.slug}`,
       publishedTime: report.publishDate,
-      authors: ['Josh'],
+      authors: ['Josh Escusa'],
       tags: report.tags,
       images,
     },
@@ -92,7 +92,7 @@ export default async function MarketStormDetail({
     datePublished: report.publishDate,
     author: {
       '@type': 'Person',
-      name: 'Josh',
+      name: 'Josh Escusa',
       url: 'https://smartdisruptions.com',
     },
     about: report.company,

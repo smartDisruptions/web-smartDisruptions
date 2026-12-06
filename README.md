@@ -29,3 +29,7 @@ npm run dev
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
 - **Deployment:** Vercel
+
+## License
+
+All rights reserved. This repository is public so the work can be seen, not reused. See [LICENSE](LICENSE).

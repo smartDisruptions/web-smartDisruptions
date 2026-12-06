@@ -145,8 +145,14 @@
   outline: 2px solid var(--sd-accent);
   outline-offset: 3px;
 }
-/* Kiru builds beside the name: small on a phone, where "Josh" leaves the
-   room, bigger beside the header on a wide screen. */
+/* Kiru builds beside the name: small on a phone, where the name keeps clear
+   of him (it wraps to two lines on the narrowest), bigger beside the header
+   on a wide screen. */
+@media (max-width: 43.99rem) {
+  .rs-name {
+    padding-right: 4.75rem;
+  }
+}
 .rs-kiru {
   position: absolute;
   right: 0;

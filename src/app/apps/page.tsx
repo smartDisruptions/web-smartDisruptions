@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import AboutNext from '@/components/about/AboutNext';
+import LearnCard from '@/components/LearnCard';
 import WorkThreshold from '@/components/about/work/threshold/WorkThreshold';
 import WorkWall from '@/components/about/work/wall/WorkWall';
 import { GlyphSprite } from '@/components/about/work/glyphs';
@@ -52,6 +53,9 @@ export default function AppsPage() {
       <GlyphSprite />
       <WorkThreshold />
       <WorkWall />
+      <div className="px-5 sm:px-6">
+        <LearnCard />
+      </div>
       <AboutNext to="about" />
     </div>
   );
