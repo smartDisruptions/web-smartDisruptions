@@ -122,8 +122,8 @@ h1 svg{width:100%;height:auto;overflow:visible}
 .star.earned .off{display:none}
 #wfoot{position:absolute;left:0;right:0;bottom:0;padding:34px 12px calc(var(--sab) + 16px);display:flex;flex-direction:column;align-items:center;gap:12px;
   background:linear-gradient(180deg,rgba(3,8,6,0),rgba(3,8,6,.82) 38%,rgba(3,8,6,.94));
-  opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
-#wfoot.in{opacity:1;transform:none}
+  opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+#wfoot.in{opacity:1;transform:none;pointer-events:auto}
 #wstat{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#f3e2b4;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.9);font-weight:600}
 #wgoals{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.9);font-weight:600;margin-top:-4px}
 #wgoals .ok{color:#f3dc9a}#wgoals .no{color:#8d7c5a}
@@ -1279,7 +1279,8 @@ function loadLevel(n){
   cv.setAttribute('aria-label','An Art Deco vault door with '+['','','two','three','four','five'][NR]+' turning rings around a keyhole: '+L.name+(L.room?', '+L.room:''));
 }
 function hudShow(on){$('hud').classList.toggle('show',on)}
-function clearWin(){$('win').classList.remove('show','finale');[...document.querySelectorAll('.star')].forEach(s=>s.classList.remove('in'));$('wfoot').classList.remove('in')}
+let winT=[];   // the win screen's pending reveals (cleared if the screen is left before they're done)
+function clearWin(){winT.forEach(clearTimeout);winT=[];$('win').classList.remove('show','finale');[...document.querySelectorAll('.star')].forEach(s=>s.classList.remove('in'));$('wfoot').classList.remove('in')}
 // fade to black, change vault, open on its intro (the dial scrambles into the start combination)
 function roomCard(){$('rcK').textContent='Vault Nº '+(CUR+1);$('rcN').textContent=LEVEL.room||LEVEL.name;$('roomCard').classList.add('on')}
 function enterLevel(n){
@@ -1380,7 +1381,7 @@ function ballAt(s){const B=ST.ball,L=B.cum,P=B.path;let lo=0,hi=L.length-1;while
   const t=(s-L[lo])/Math.max(1e-6,L[hi]-L[lo]);return[lerp(P[lo][0],P[hi][0],t),lerp(P[lo][1],P[hi][1],t),(P[hi][1]-P[lo][1])/Math.max(1e-6,L[hi]-L[lo])]}
 
 /* ================= update ================= */
-let last=performance.now(),running=true,FPS={frames:0,t0:performance.now(),fps:0,ms:0,max:0};
+let last=performance.now(),running=true,rafOn=false,FPS={frames:0,t0:performance.now(),fps:0,ms:0,max:0};
 function update(dt){
   ST.time+=dt;const t=ST.time;
   // camera
@@ -1446,21 +1447,25 @@ function update(dt){
   setLoops(dt);
 }
 const NUMW={5:'five',10:'ten',15:'fifteen'};
+// the stamp and the stars sit over the open door (again after a rotation or resize)
+function placeWin(){
+  const wy=LAY.play.y,s=S,st=$('stamp'),sr=$('stars');
+  if(LAND){const sw=Math.min(380,1.72*BEZ1*s),top=Math.max(SAFE.t+sw*155/460+4,wy-150*s);st.style.left=sr.style.left=LAY.play.x+'px';st.style.width=sw+'px';st.style.top=top+'px';sr.style.top=(top+sw*310/460*.42+6)+'px'}   // a landscape phone: over the open door, as in portrait (the right column is the buttons', and covered the stars)
+  else{st.style.left=sr.style.left='';st.style.width='';const top=Math.max(SAFE.t+90,wy-150*s);st.style.top=top+'px';sr.style.top=(top+Math.min(W*.86,380)*310/460*.42+6)+'px'}
+}
 function showWin(){
   const inPar=ST.turns<=PARN,noHint=!ST.hintUsed,stars=1+(noHint?1:0)+(inPar?1:0);ST.stars=stars;hudShow(false);
   PROG.best[CUR]=Math.max(PROG.best[CUR],stars);PROG.open=Math.max(PROG.open,Math.min(LEVELS.length,CUR+2));saveProg();SEL=Math.min(CUR+1,LEVELS.length-1);
   const fin=CUR===LEVELS.length-1;$('win').classList.toggle('finale',fin);
   $('btnNext').textContent=fin?'The vaults':'Next vault';
   $('wfin').textContent=fin?'All '+NUMW[LEVELS.length]+' vaults open · '+totalStars()+' of '+LEVELS.length*3+' stars':'';
-  const wy=LAY.play.y,s=S,st=$('stamp'),sr=$('stars');
-  if(LAND){const cx=W-SAFE.r-Math.min(330,W*.42)/2-8;st.style.left=sr.style.left=cx+'px';st.style.width='min(300px,40vw)';st.style.top=(SAFE.t+H*.3)+'px';sr.style.top=(SAFE.t+H*.3+Math.min(300,W*.4)*310/460*.42+2)+'px'}
-  else{st.style.left=sr.style.left='';st.style.width='';const top=Math.max(SAFE.t+90,wy-150*s);st.style.top=top+'px';sr.style.top=(top+Math.min(W*.86,380)*310/460*.42+6)+'px'}
+  placeWin();
   $('wstat').textContent=ST.turns+(ST.turns===1?' turn':' turns')+' · par '+PARN;
   $('wgoals').innerHTML=[[1,'Opened'],[noHint,'No hint'],[inPar,'In par']].map(([ok,t])=>'<span class="'+(ok?'ok':'no')+'">'+(ok?'★':'☆')+'&nbsp;'+t+'</span>').join('');
   $('win').classList.add('show');ST.shake=6;haptic(40);
   // each star is its own goal, in the order the line under them names: opened, no hint, in par
-  const got=[true,noHint,inPar],els=[...document.querySelectorAll('.star')];els.forEach((el,k)=>{el.classList.toggle('earned',got[k]);setTimeout(()=>{el.classList.add('in');if(got[k])SFX.star(k)},650+k*300)});
-  setTimeout(()=>$('wfoot').classList.add('in'),650+3*300+150);
+  const got=[true,noHint,inPar],els=[...document.querySelectorAll('.star')];els.forEach((el,k)=>{el.classList.toggle('earned',got[k]);winT.push(setTimeout(()=>{el.classList.add('in');if(got[k])SFX.star(k)},650+k*300))});
+  winT.push(setTimeout(()=>$('wfoot').classList.add('in'),650+3*300+150));
 }
 
 /* ================= rendering ================= */
@@ -1601,15 +1606,15 @@ function render(){
 }
 
 /* ================= loop ================= */
-function frame(now){if(!running)return;let dt=(now-last)/1000;last=now;if(dt>.05)dt=.05;if(dt<0)dt=0;
+function frame(now){rafOn=false;if(!running)return;let dt=(now-last)/1000;last=now;if(dt>.05)dt=.05;if(dt<0)dt=0;
   FPS.frames++;if(now-FPS.t0>1000){FPS.fps=FPS.frames*1000/(now-FPS.t0);FPS.frames=0;FPS.t0=now}
-  const c0=performance.now();update(dt);render();const c1=performance.now()-c0;FPS.ms=lerp(FPS.ms,c1,.05);FPS.max=Math.max(FPS.max*.995,c1);requestAnimationFrame(frame)}
+  const c0=performance.now();update(dt);render();const c1=performance.now()-c0;FPS.ms=lerp(FPS.ms,c1,.05);FPS.max=Math.max(FPS.max*.995,c1);rafOn=true;requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){running=false;if(AU.ctx)AU.ctx.suspend().catch(()=>{})}
-  else{running=true;last=performance.now();if(AU.ctx&&ST.phase!=='title')AU.ctx.resume().catch(()=>{});requestAnimationFrame(frame)}});
+  else{running=true;last=performance.now();if(AU.ctx&&ST.phase!=='title')AU.ctx.resume().catch(()=>{});if(!rafOn){rafOn=true;requestAnimationFrame(frame)}}});   // a frame held while hidden runs on return: don't start a second loop
 let rzT=0;function onResize(){clearTimeout(rzT);rzT=setTimeout(()=>{const oS=S,oW=W,oD=DPR,oL=LAND;computeLayout();
     // a mobile URL-bar height change keeps the scale: reuse the textures, only the canvas and positions change
     if(Math.abs(S-oS)<.004&&W===oW&&DPR===oD&&LAND===oL)return;
-    buildAssets();if(ST.phase==='swing'||ST.phase==='won'){TX.interior=makeInterior();TX.rays=makeRays();TX.snap=snapDoor()}},120)}
+    buildAssets();if(ST.phase==='swing'||ST.phase==='won'){TX.interior=makeInterior();TX.rays=makeRays();TX.snap=snapDoor()}if($('win').classList.contains('show'))placeWin()},120)}
 addEventListener('resize',onResize);addEventListener('orientationchange',onResize);
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('touchend',()=>{if(AU.ctx&&AU.ctx.state==='suspended'&&!document.hidden)AU.ctx.resume().catch(()=>{})},{passive:true});
@@ -1648,7 +1653,7 @@ window.__game={
 };
 
 computeLayout();buildTitleSVG();computeLayout();loadLevel(0);buildSelect();refreshSelect();Object.assign(CAM,LAY.title);
-requestAnimationFrame(t=>{last=t;frame(t)});
+rafOn=true;requestAnimationFrame(t=>{last=t;frame(t)});
 })();
 </script>
 </body>

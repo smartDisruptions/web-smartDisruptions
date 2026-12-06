@@ -1525,6 +1525,7 @@
 
   // ================================================================ input
   function press(act) {
+    if (G.paused) return;   // the timeout card is up: no punch queued, no mash, no waking the crowd
     audioInit();
     if (G.mode === "oppDown") { p.health = Math.min(100, p.health + 1.6); p.mash++; sfx("mash"); return; }
     if (G.mode === "playerDown") { if (p.st === "down") { p.mash++; sfx("mash"); burst(60, 128, 2, 1, 20, 40, 60); } return; }
@@ -1623,6 +1624,8 @@
   addEventListener("keyup", function (e) {
     if (KEYS[e.key.toLowerCase()] === "block" && keyHeld) { keyHeld = false; blockHeld = Math.max(0, blockHeld - 1); }
   });
+  // the window lost focus with W held: its keyup goes elsewhere, so let go of the guard here
+  addEventListener("blur", function () { if (keyHeld) { keyHeld = false; blockHeld = Math.max(0, blockHeld - 1); } });
   document.addEventListener("touchmove", function (e) { if (!e.target.closest || !e.target.closest(".ov")) e.preventDefault(); }, { passive: false });
   document.addEventListener("dblclick", function (e) { e.preventDefault(); });
 

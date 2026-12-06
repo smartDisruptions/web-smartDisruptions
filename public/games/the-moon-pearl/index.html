@@ -13084,7 +13084,10 @@ BUS.on('ui:back', () => { if (!TR.on) VIEW.back(); });
 BUS.on('ui:home', () => { if (!TR.on) VIEW.home(); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { PAUSED = true; SAVE.save(); BUS.emit('hidden'); cancelAnimationFrame(rafId); }
-  else { PAUSED = false; BUS.emit('visible'); lastT = 0; cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame); }
+  else {
+    PAUSED = false; BUS.emit('visible'); lastT = 0; cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame);
+    if (wakeSentinel && wakeSentinel.released) { wakeSentinel = null; wakeLock(true); }   // the browser drops the wake lock when the page is hidden: take it again
+  }
 });
 let wakeSentinel = null;
 function wakeLock(on) {

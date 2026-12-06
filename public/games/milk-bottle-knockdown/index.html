@@ -372,7 +372,8 @@ $('quit').onclick = () => { $('pause').hidden = true; G.state='menu'; $('menu').
 // ---------- sound (synthesised, no files) ----------
 let AC = null, master = null, muted = false;
 try { muted = localStorage.getItem('hoopquest-mute') === '1'; } catch(e){}   // one mute for the whole fair
-function audio(){ if (AC || muted) return AC;
+function audio(){ if (AC && AC.state !== 'running' && !muted){ try { AC.resume().catch(() => {}); } catch(e){} }   // iOS suspends it on a lock screen or a call: wake it on the next tap
+  if (AC || muted) return AC;
   try { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = 0.22; master.connect(AC.destination); } catch(e){ AC = null; }
   return AC; }
 function tone(freq, dur, type, vol, when, slideTo){ if (muted || !audio()) return; const t = AC.currentTime + (when || 0);
@@ -525,6 +526,7 @@ function release(){
   if (TUNE_ON) $('tuneLast').textContent = `Last flick: ${Math.round(sp)} px/s → ${kind === 'short' ? 'short' : kind === 'over' ? 'over the top' : 'height ' + Math.round(th) + ' (' + ['bottom','middle','top'][clamp(Math.floor(th/JH), 0, 2)] + ' row)'}, aim ${Math.round(ang*180/Math.PI)}°`;
 }
 canvas.addEventListener('pointerup', release);
+canvas.addEventListener('pointerup', () => { if (AC) audio(); });   // a touch's pointerup is a user gesture (its pointerdown isn't): resume there too
 canvas.addEventListener('pointercancel', release);
 window.addEventListener('resize', resize);
 

@@ -142,6 +142,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:28px;margin:0}
   </aside>
 </div>
 
+<script>addEventListener('error', function () { var s = document.getElementById('status'); if (s && !window.__lesson && /^Building/.test(s.textContent)) s.textContent = 'The 3D heart couldn’t load. Check your connection, then reload.'; }, true);</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
