@@ -480,8 +480,8 @@ export const HOW_BUILT: Record<string, HowBuilt> = {
         body: 'Kage-X from my Neo Dojo cast became the opponent, and Kiru my avatar. Then I played it and asked for changes: specials, fire, a playground, music.',
       },
       {
-        title: 'A story, then a cut',
-        body: 'I wrote a story set on this playground, and its kids became the opponents. Its Story mode stays in my working version.',
+        title: 'Kids for opponents',
+        body: 'I wrote the kids of this playground, and they became the opponents.',
       },
       {
         title: 'A website and a check',
@@ -567,15 +567,11 @@ export const HOW_BUILT: Record<string, HowBuilt> = {
         body: 'Each agent built its part in its own copy of the code. Joining them found bugs none could see alone, like every kanji drawn 28% too low.',
       },
       {
-        title: 'I played it',
-        body: 'The tunnel of red gates over the road hid what was coming, so that day the gates moved beside an open road.',
-      },
-      {
         title: 'Into the Arcade',
         body: 'I read the preview and put it third in the Arcade.',
       },
     ],
-    snag: 'An audit found its power-ups and chase too close to another runner’s. On my call the constable’s dog went, the chase became three lanterns, and a kitsune mask replaced the super jump.',
+    snag: 'On my first play, the tunnel of red gates over the road hid what was coming. The same day the gates moved to the side, beside an open road.',
     numbers: [
       { value: '2 h 32 min', label: 'First commit to first built game' },
       { value: '72', label: 'Commits (saved changes) in the first build' },
@@ -606,7 +602,7 @@ export const HOW_BUILT: Record<string, HowBuilt> = {
         body: 'On November 17 it got its own Arcade cabinet and page.',
       },
     ],
-    snag: 'Its first difficulty names and colour signals leaned too hard on another game. An audit of the site’s games caught it, and they were redone as its own ladder, from Calm to Oni.',
+    snag: 'With the processor slowed four times, one frame mid-run took almost a second: the game was redrawing its scenery at a new quality level while you played. Now it only changes quality when you die, pause or start a run, and the worst frame is 83 milliseconds.',
     numbers: [
       { value: '10', label: 'AI agents building to one written plan' },
       {
