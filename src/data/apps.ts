@@ -114,11 +114,11 @@ export const apps: App[] = [
       'Shows the path a spacecraft takes from Earth to Mars. You can change the settings and watch the trip play out.',
     longDescription:
       'Watch a spacecraft fly from Earth to Mars. The planets move at their real speeds, so you can only launch when they line up.',
-    thumbnailUrl: '/images/apps/spacex-mars-thumbnail.png',
+    thumbnailUrl: '/images/apps/earth-mars-thumbnail.webp',
     screenshotUrls: [
-      '/images/apps/spacex-mars-1.png',
-      '/images/apps/spacex-mars-2.png',
-      '/images/apps/spacex-mars-3.png',
+      '/images/apps/earth-mars-1.webp',
+      '/images/apps/earth-mars-2.webp',
+      '/images/apps/earth-mars-3.webp',
     ],
     techStack: [
       'HTML5 Canvas',
@@ -135,10 +135,10 @@ export const apps: App[] = [
       'A log lists every launch, journey and arrival as it happens.',
       'Works with a mouse or a finger.',
     ],
-    buildDate: '2025-03',
+    buildDate: '2026-03',
     hasFullBreakdown: false,
     buildPlanAvailable: false,
-    liveUrl: 'https://app-spacex-mars.vercel.app',
+    liveUrl: 'https://app-earth-mars.vercel.app',
   },
   {
     slug: 'cloth-simulator',
@@ -251,7 +251,7 @@ export const apps: App[] = [
       'It sketches your personality from your writing, using the five traits psychologists measure.',
       'Your entries are saved on your own device, not on a server. Only the AI model you choose reads them.',
     ],
-    buildDate: '2025-03',
+    buildDate: '2026-03',
     hasFullBreakdown: false,
     buildPlanAvailable: false,
     liveUrl: 'https://app-ai-diary.vercel.app',
@@ -416,9 +416,9 @@ export const apps: App[] = [
     slug: 'siphon-and-seal',
     name: 'Siphon & Seal',
     description:
-      'A real toilet, sawn in half and run by a hydraulic model. Flush it, pour a bucket into it, drill a hole in it, and solve six mysteries about how it works.',
+      'A toilet, cut in half and run by a hydraulic model. Flush it, pour a bucket into it, drill a hole in it, and solve six mysteries about how it works.',
     longDescription:
-      'I sawed a real toilet in half so you can see inside. Press Flush and watch how the water actually leaves the bowl, then solve six mysteries about how it works.',
+      'A toilet, cut in half so you can see inside. Press Flush and watch how the water actually leaves the bowl, then solve six mysteries about how it works.',
     thumbnailUrl: '/images/apps/siphon-and-seal-thumbnail.webp',
     screenshotUrls: [
       '/images/apps/siphon-and-seal-1.webp',
@@ -749,7 +749,7 @@ export const apps: App[] = [
       'Six songs from 140 to 184 BPM, each shaped as about ten seconds of intro, a minute or more of play and ten seconds of exit. A death restarts the song two seconds before the first tile.',
       'The page is about half a megabyte. Each song is downloaded the first time you pick its level, so playing one battle costs one song, about 2 MB.',
       'Three hearts, and a miss costs one, judged within 200 ms on the forgiving setting, with a tap-along calibration for Bluetooth headphones and slow screens.',
-      'Pre-alpha, and it says so: the attacker is a greybox stand-in, and the game is still being built.',
+      'Pre-alpha: the attacker is a greybox stand-in, and the game is still being built.',
     ],
     buildDate: '2026-10',
     hasFullBreakdown: false,
@@ -1053,7 +1053,7 @@ export const apps: App[] = [
     category: 'Game',
     status: 'live',
     outcomes: [
-      'Every answer has at least two clues that point to it, and a reason in the story for being there. I wrote the whole story first, with a table that pairs each lock with its clues, before any art existed.',
+      'Every answer has at least two clues that point to it, and a reason in the story for being there. Claude wrote the whole story first, from my ask, with a table that pairs each lock with its clues, before any art existed.',
       'Every line of dialogue is voiced (129 lines, seven voices), with a theme song and 19 sound effects, all made with ElevenLabs, one take each.',
       'Four AI agents built it side by side on one written contract: the dressing room, the cast and the stage, the cabinet and the props, and the screens with the phone and the intercom.',
       'Measured with the processor slowed four times, every scene\u2019s code takes under 4 ms a frame, so it runs smoothly on an old phone.',

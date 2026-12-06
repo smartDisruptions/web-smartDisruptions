@@ -11,6 +11,10 @@
     "thumb": "/images/wall/apps-cosmo-outbound-thumbnail.webp",
     "hash": "907ac9d6ece2"
   },
+  "/images/apps/earth-mars-thumbnail.webp": {
+    "thumb": "/images/wall/apps-earth-mars-thumbnail.webp",
+    "hash": "cc01430eda03"
+  },
   "/images/apps/hoop-quest-thumbnail.webp": {
     "thumb": "/images/wall/apps-hoop-quest-thumbnail.webp",
     "hash": "d7abe7f73e1c"
@@ -82,10 +86,6 @@
   "/images/apps/siphon-and-seal-thumbnail.webp": {
     "thumb": "/images/wall/apps-siphon-and-seal-thumbnail.webp",
     "hash": "6eb38680817f"
-  },
-  "/images/apps/spacex-mars-thumbnail.png": {
-    "thumb": "/images/wall/apps-spacex-mars-thumbnail.webp",
-    "hash": "cdc366a3305d"
   },
   "/images/apps/the-moon-pearl-thumbnail.webp": {
     "thumb": "/images/wall/apps-the-moon-pearl-thumbnail.webp",
