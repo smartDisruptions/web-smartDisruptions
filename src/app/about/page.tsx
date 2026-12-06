@@ -479,7 +479,7 @@ export default function AboutSitePage() {
         <div className="as-founder">
           <PriorityImg
             src="/images/josh.webp"
-            alt="Josh"
+            alt="Josh Escusa"
             width={320}
             height={320}
             decoding="async"
@@ -488,7 +488,7 @@ export default function AboutSitePage() {
           />
           <div>
             <h2 id="as-founder" className="as-h2 font-display">
-              Josh.
+              Josh Escusa.
             </h2>
             <p className="as-role">AI-native developer and systems builder</p>
             <div className="as-prose font-read">

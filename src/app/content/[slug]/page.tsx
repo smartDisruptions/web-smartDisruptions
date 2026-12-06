@@ -58,7 +58,7 @@ export async function generateMetadata({
       // article:published_time + article:author (fixes the "no author / no
       // publish date" warning in social validators) + article:tag.
       publishedTime: entry.publishDate,
-      authors: ['Josh'],
+      authors: ['Josh Escusa'],
       tags: entry.tags,
       // Prefer the title-baked social card; fall back to the on-page hero.
       ...((entry.ogImage ?? entry.heroImage)
@@ -190,7 +190,7 @@ export default async function ContentDetail({
     datePublished: entry.publishDate,
     author: {
       '@type': 'Person',
-      name: 'Josh',
+      name: 'Josh Escusa',
       url: 'https://smartdisruptions.com',
     },
     ...((entry.ogImage ?? entry.heroImage)

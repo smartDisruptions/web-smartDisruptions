@@ -16,7 +16,7 @@ export default function AboutTeaser() {
         <div className="relative mx-auto w-44 sm:w-52">
           <img
             src="/images/josh.webp"
-            alt="Josh"
+            alt="Josh Escusa"
             width={320}
             height={320}
             loading="lazy"

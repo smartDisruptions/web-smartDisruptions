@@ -113,7 +113,7 @@ export default function ResumePage() {
       {/* ── Who, and the claim ────────────────────────────────────────── */}
       <header className="rs-head">
         <Kanji char="技" draw className="sd-watermark rs-mark" />
-        <h1 className="rs-name font-display">Josh</h1>
+        <h1 className="rs-name font-display">Josh Escusa</h1>
         <p className="rs-role">Software builder</p>
         <p className="rs-claim font-display">
           Describe it, and I’ll build it with AI and ship it.

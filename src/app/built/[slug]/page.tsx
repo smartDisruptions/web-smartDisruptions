@@ -593,18 +593,26 @@ function AppPage({ app }: { app: App }) {
                   className="pointer-events-none absolute -top-[5.6rem] right-5 h-28 w-auto"
                 />
                 <div className="sd-note px-7 pt-9 pb-8 text-center">
-                  <p className="font-display text-4xl leading-tight">
-                    Want the how and why?
+                  <p
+                    className="sd-kicker"
+                    style={{
+                      color:
+                        'color-mix(in srgb, var(--sd-sticky-ink) 80%, transparent)',
+                    }}
+                  >
+                    Learn together
+                  </p>
+                  <p className="font-display mt-3 text-3xl leading-tight sm:text-4xl">
+                    Let&rsquo;s learn to build websites, apps and games.
                   </p>
                   <p className="mt-3 text-[15px] leading-relaxed text-[var(--sd-sticky-ink)]/80">
-                    I write up builds like this one. What I did, what went
-                    wrong, and what is worth copying.
+                    No hype. Just learning together.
                   </p>
                   <Link
-                    href="/content"
+                    href="/learn"
                     className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--sd-sticky-ink)] px-7 py-2 font-bold text-[var(--sd-sticky-ink)] transition-[translate,scale,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[var(--sd-sticky-ink)]/5 active:scale-[0.97]"
                   >
-                    Read the writing
+                    Learn with me
                     <IconArrowRight size={18} />
                   </Link>
                 </div>
