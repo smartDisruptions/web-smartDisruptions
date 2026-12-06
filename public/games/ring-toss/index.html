@@ -474,7 +474,7 @@ function btn(){ const y = floorY + 58; return { mute: { x: 40, y }, gear: { x: 8
 function ringsLeft(){ return RINGS - G.thrown; }
 canvas.addEventListener('pointerdown', e => {
   if (G.state !== 'play') return;
-  audio();
+  audio(); if (AC && AC.state !== 'running') try { AC.resume(); } catch(e){}   // a phone suspends the sound when the player switches apps: a tap brings it back
   const p = toLocal(e), B = btn(), hit = q => Math.hypot(p.x - q.x, p.y - q.y) < 26;
   if (hit(B.pause)){ G.state='pause'; $('pause').hidden=false; return; }
   if (hit(B.mute)){ muted = !muted; try { localStorage.setItem('hoopquest-mute', muted ? '1' : '0'); } catch(e){} if (AC) master.gain.value = muted ? 0 : 0.22; if (!muted){ audio(); sfx.coin(); } return; }
