@@ -7,7 +7,7 @@ import { shareMeta } from '@/lib/shareCard';
 import './privacy.css';
 
 const DESCRIPTION =
-  'What this site collects (very little), what I do with it (send you new builds if you asked for them), and how to be removed (just ask).';
+  'What this site collects (very little), what I do with it (send you guides, a newsletter and course news, if you asked for them), and how to be removed (just ask).';
 
 export const metadata: Metadata = {
   title: 'Privacy — SmartDisruptions',
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
               <Kanji char="秘" draw className="pv-kanji" />
               <h1 className="pv-h1 font-display">Privacy</h1>
             </div>
-            <p className="pv-updated">Last updated: November 16, 2026</p>
+            <p className="pv-updated">Last updated: December 6, 2026</p>
           </div>
           <div className="pv-ninja">
             <Kiru pose="shh" />
@@ -108,9 +108,9 @@ export default function PrivacyPage() {
           <div className="pv-sec-body">
             <p>
               I store the email address you give me, which page you signed up
-              from, and when. That&rsquo;s it. I use it for one thing: sending
-              you an email when I publish a new build breakdown. I never sell
-              it, share it, or use it for anything else.
+              from, and when. That&rsquo;s it. I use it to send you new guides,
+              my newsletter now and then, and news of courses I put out. I never
+              sell it or share it.
             </p>
             <p>
               Want out? Reply &ldquo;unsubscribe&rdquo; to any email I send, and

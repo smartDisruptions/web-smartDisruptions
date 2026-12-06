@@ -61,8 +61,8 @@ export default function BuildAppsPage() {
           </h2>
           <p className="ba-list-body font-read">
             The guides aren&rsquo;t written yet. Leave your email and each new
-            guide comes to you, on apps, websites and games: one email per
-            guide.
+            guide comes to you, on apps, websites and games, with a newsletter
+            now and then and first word on new courses.
           </p>
           <SubscribeForm
             source={ROOM.source}

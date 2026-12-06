@@ -70,8 +70,8 @@ export default function BuildWebsitesPage() {
             The newsletter
           </p>
           <p className="bw-join-line font-read">
-            One list for websites, apps and games. When I post a new guide, you
-            get one email.
+            One list for websites, apps and games: new guides, a newsletter now
+            and then, and first word on new courses.
           </p>
           <SubscribeForm
             source="websites"

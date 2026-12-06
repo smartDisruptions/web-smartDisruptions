@@ -75,7 +75,8 @@ export default function BuildGamesPage() {
           </h2>
           <p className="bg-optin-copy font-read">
             When I write a new guide, on games or anything else I build, it
-            comes to you. One email per guide.
+            comes to you, with a newsletter now and then and first word on new
+            courses.
           </p>
           <SubscribeForm
             source={ROOM.source}

@@ -304,8 +304,8 @@ export default async function ContentDetail({
           Want the next build?
         </h2>
         <p className="wr-sub-copy">
-          One email when I publish a new breakdown — what I built, how, and
-          what I learned. No spam, ever.
+          New breakdowns when I publish them (what I built, how, and what I
+          learned), a newsletter now and then, and first word on new courses.
         </p>
         <SubscribeForm source="post" className="mt-5" />
       </section>

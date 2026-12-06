@@ -38,8 +38,8 @@ const GETS = [
     body: 'What I built, what it cost and what went wrong, measured rather than guessed.',
   },
   {
-    title: 'Mostly new guides',
-    body: 'You hear from me when I publish something new, and once in a while about something I think is worth a look. You can leave any time.',
+    title: 'Guides, news and courses',
+    body: 'New guides as I write them, a newsletter now and then, and first word when I open a new course. You can leave any time.',
   },
 ];
 
