@@ -411,7 +411,7 @@ export const apps: App[] = [
     description:
       'A weightlifting app that shows which muscles are ready to train today, builds a plan the traditional way, and tells you what to put on the bar.',
     longDescription:
-      'I box most days, so I wanted a lifting app that keeps the rotation honest: no muscle trained before it’s back. Ironwheel turns your plan into a wheel that only points at a day once its muscles are ready. Four quick questions, and your first workout starts.',
+      'I box most days, so I wanted a lifting app that keeps the rotation honest: no muscle trained before it’s back. Ironwheel turns your plan into a wheel that only points at a day once its muscles are ready. Five quick questions, and your first workout starts.',
     thumbnailUrl: '/images/apps/ironwheel-thumbnail.webp',
     screenshotUrls: [
       '/images/apps/ironwheel-1.webp',
