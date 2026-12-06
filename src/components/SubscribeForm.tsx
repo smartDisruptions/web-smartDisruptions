@@ -130,8 +130,8 @@ export default function SubscribeForm({
         </p>
       )}
       <p className="mt-3 px-1 text-xs leading-relaxed text-text-secondary">
-        Just your email, just new builds — never sold or shared. Unsubscribe
-        anytime by replying to any email.{' '}
+        Just your email: new guides, a newsletter and course news. Never sold or
+        shared. Unsubscribe anytime by replying to any email.{' '}
         <Link
           href="/privacy"
           className="underline underline-offset-2 hover:text-accent"
