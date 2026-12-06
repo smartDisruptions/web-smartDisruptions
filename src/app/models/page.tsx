@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Kiru from '@/components/kiru/Kiru';
+import LearnCard from '@/components/LearnCard';
 import Kanji from '@/components/brand/Kanji';
 import { shareMeta } from '@/lib/shareCard';
 import { models, modelFile, totals } from '@/data/models';
@@ -255,6 +256,8 @@ export default function ModelsPage() {
             </ul>
           </div>
         </section>
+
+        <LearnCard />
       </div>
     </>
   );

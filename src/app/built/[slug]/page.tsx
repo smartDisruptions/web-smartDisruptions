@@ -13,7 +13,8 @@ import {
 import { Badge, Button, RevealOnScroll } from '@/components/ui';
 import Kanji from '@/components/brand/Kanji';
 import Kiru from '@/components/kiru/Kiru';
-import { IconArrowRight, IconExternal } from '@/components/icons';
+import LearnCard from '@/components/LearnCard';
+import { IconExternal } from '@/components/icons';
 import Device from '@/components/built/Device';
 import BuiltBackLink from '@/components/built/BuiltBackLink';
 import { BackArrow, backTarget } from '@/components/built/back';
@@ -436,6 +437,8 @@ function ProjectPage({ project }: { project: Project }) {
           </div>
         )}
 
+        <LearnCard className="mt-32" />
+
         <div className="mt-20 flex flex-col items-center gap-4 text-center">
           <Kiru pose="bow" className="h-28 w-auto" />
           <BottomBack />
@@ -554,6 +557,7 @@ function AppPage({ app }: { app: App }) {
                 <HowItWasBuilt how={how} />
               </div>
             )}
+            <LearnCard />
           </>
         ) : (
           <>
@@ -586,38 +590,7 @@ function AppPage({ app }: { app: App }) {
               </div>
             )}
 
-            <RevealOnScroll>
-              <div className="relative mx-auto mt-28 max-w-lg">
-                <Kiru
-                  pose="read"
-                  className="pointer-events-none absolute -top-[5.6rem] right-5 h-28 w-auto"
-                />
-                <div className="sd-note px-7 pt-9 pb-8 text-center">
-                  <p
-                    className="sd-kicker"
-                    style={{
-                      color:
-                        'color-mix(in srgb, var(--sd-sticky-ink) 80%, transparent)',
-                    }}
-                  >
-                    Learn together
-                  </p>
-                  <p className="font-display mt-3 text-3xl leading-tight sm:text-4xl">
-                    Let&rsquo;s learn to build websites, apps and games.
-                  </p>
-                  <p className="mt-3 text-[15px] leading-relaxed text-[var(--sd-sticky-ink)]/80">
-                    No hype. Just learning together.
-                  </p>
-                  <Link
-                    href="/learn"
-                    className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--sd-sticky-ink)] px-7 py-2 font-bold text-[var(--sd-sticky-ink)] transition-[translate,scale,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[var(--sd-sticky-ink)]/5 active:scale-[0.97]"
-                  >
-                    Learn with me
-                    <IconArrowRight size={18} />
-                  </Link>
-                </div>
-              </div>
-            </RevealOnScroll>
+            <LearnCard />
           </>
         )}
 

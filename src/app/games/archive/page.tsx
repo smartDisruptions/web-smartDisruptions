@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import LearnCard from '@/components/LearnCard';
 import { apps, ARCADE_ARCHIVE_SLUGS, type App } from '@/data/apps';
 import Kanji from '@/components/brand/Kanji';
 import { shareMeta } from '@/lib/shareCard';
@@ -62,6 +63,8 @@ export default function ArcadeArchive() {
         </header>
 
         <Cabinets games={games} from="archive" title="The older cabinets" titleId="arc-archive-cabinets" />
+
+        <LearnCard />
 
         <div className="arc-end">
           <p className="arc-end-line">
