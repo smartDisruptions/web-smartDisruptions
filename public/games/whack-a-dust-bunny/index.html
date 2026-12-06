@@ -365,7 +365,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 // ---------- sound (synthesised, no files) ----------
 let AC = null, master = null, muted = false;
 try { muted = localStorage.getItem('hoopquest-mute') === '1'; } catch(e){}   // one mute for the whole fair
-function audio(){ if (AC || muted) return AC;
+function audio(){ if (AC){ if (AC.state !== 'running' && AC.state !== 'closed'){ const r = AC.resume(); if (r && r.catch) r.catch(() => {}); } return AC; }   // a call or the lock screen suspends it; the next tap wakes it
+  if (muted) return AC;
   try { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = 0.22; master.connect(AC.destination); } catch(e){ AC = null; }
   return AC; }
 function tone(freq, dur, type, vol, when, slideTo){ if (muted || !audio()) return; const t = AC.currentTime + (when || 0);
