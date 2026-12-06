@@ -25,6 +25,7 @@ import {
   type FrameKind,
 } from '@/components/built/media';
 import { shareMeta } from '@/lib/shareCard';
+import { getHowBuilt, type HowBuilt } from '@/data/howBuilt';
 import '../built.css';
 import { metaDescription } from '@/lib/metaDescription';
 
@@ -130,7 +131,11 @@ function BottomBack() {
 
 /** Portrait devices sit narrower in a column; the CSS reads this. */
 function tallness(frame: FrameKind) {
-  return frame === 'phone' ? 'phone' : frame === 'tablet-tall' ? 'tablet' : undefined;
+  return frame === 'phone'
+    ? 'phone'
+    : frame === 'tablet-tall'
+      ? 'tablet'
+      : undefined;
 }
 
 /** The anchor for a part: "The game" -> "the-game". */
@@ -291,9 +296,65 @@ function Part({
   );
 }
 
+/**
+ * How it was built: the build's own record, told short (src/data/howBuilt.ts).
+ * The steps run down a vermilion rail; beside them, the numbers stamped as
+ * hanko like a part's receipts, and the one thing that went wrong on a paper
+ * slip, because a build story with no failure in it is a sales page.
+ */
+function HowItWasBuilt({ how }: { how: HowBuilt }) {
+  return (
+    <section aria-labelledby="bt-how-title" className="bt-how">
+      <div className="sd-reveal">
+        <p className="sd-kicker">The build · {how.when}</p>
+        <h2
+          id="bt-how-title"
+          className="font-display sd-brush-under mt-3 text-4xl text-text-primary sm:text-5xl"
+        >
+          How it was built
+        </h2>
+        <p className="font-read mt-6 max-w-[62ch] text-xl leading-[1.6] text-text-primary">
+          {how.lede}
+        </p>
+      </div>
+      <div className="bt-how-grid">
+        <RevealOnScroll className="sd-sheet p-6 sm:p-8">
+          <ol className="bt-steps font-read" role="list">
+            {how.steps.map((step, i) => (
+              <li key={step.title} className="bt-step">
+                <span className="bt-step-n font-display" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3 className="bt-step-title font-display">{step.title}</h3>
+                <p className="bt-step-body">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </RevealOnScroll>
+        <div className="bt-how-side">
+          <h3 className="bt-sr">Numbers from the build</h3>
+          <dl className="bt-receipts">
+            {how.numbers.map((r) => (
+              <div key={r.label} className="bt-receipt sd-reveal">
+                <Hanko value={r.value} />
+                <dd>{r.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="sd-note bt-snag sd-reveal">
+            <h3 className="bt-snag-h font-display">What went wrong</h3>
+            <p className="font-read bt-snag-p">{how.snag}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** A project, described one part at a time. */
 function ProjectPage({ project }: { project: Project }) {
   const many = project.parts.length > 1;
+  const how = getHowBuilt(project.slug);
 
   return (
     <div className="bt pb-16">
@@ -335,9 +396,22 @@ function ProjectPage({ project }: { project: Project }) {
         {many && (
           <nav aria-label="Parts" className="bt-jumps mt-4">
             {project.parts.map((part) => (
-              <a key={part.heading} href={`#${partId(part)}`} className="bt-jump">
+              <a
+                key={part.heading}
+                href={`#${partId(part)}`}
+                className="bt-jump"
+              >
                 {part.heading}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
                   <path d="M12 5v14M6 13l6 6 6-6" />
                 </svg>
               </a>
@@ -348,10 +422,19 @@ function ProjectPage({ project }: { project: Project }) {
 
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         {project.parts.map((part, i) => (
-          <div key={part.heading} className={i === 0 ? 'mt-16 sm:mt-24' : 'mt-24 sm:mt-32'}>
+          <div
+            key={part.heading}
+            className={i === 0 ? 'mt-16 sm:mt-24' : 'mt-24 sm:mt-32'}
+          >
             <Part part={part} i={i} count={project.parts.length} />
           </div>
         ))}
+
+        {how && (
+          <div className="mt-24 sm:mt-32">
+            <HowItWasBuilt how={how} />
+          </div>
+        )}
 
         <div className="mt-20 flex flex-col items-center gap-4 text-center">
           <Kiru pose="bow" className="h-28 w-auto" />
@@ -367,12 +450,14 @@ function ProjectPage({ project }: { project: Project }) {
  *
  * A game's page talks to someone who wants to play it, not build it (Josh,
  * 2026-10-24): a short teaser instead of a tour of the mechanics, a Play
- * button, How to play, and none of the build notes (what it does, what it is
- * built with, the write-ups).
+ * button, How to play, and none of the feature tour (what it does, what it is
+ * built with, the write-ups). Below How to play it does get the short "How it
+ * was built" story, for the player who wonders (Josh, 2026-12-05).
  */
 function AppPage({ app }: { app: App }) {
   const frame = frameFor(app.thumbnailUrl, 'web-app');
   const game = GAME_SLUGS.includes(app.slug);
+  const how = getHowBuilt(app.slug);
   return (
     <div className="bt pb-16">
       <DetailHero
@@ -403,9 +488,17 @@ function AppPage({ app }: { app: App }) {
               </Button>
             )}
             {app.siteUrl && (
-              <a href={app.siteUrl} target="_blank" rel="noopener" className="bt-jump">
+              <a
+                href={app.siteUrl}
+                target="_blank"
+                rel="noopener"
+                className="bt-jump"
+              >
                 Visit the website
-                <span className="sr-only"> for {app.name} (opens in a new tab)</span>
+                <span className="sr-only">
+                  {' '}
+                  for {app.name} (opens in a new tab)
+                </span>
                 <IconExternal />
               </a>
             )}
@@ -454,7 +547,14 @@ function AppPage({ app }: { app: App }) {
         )}
 
         {game ? (
-          app.howToPlay && <HowToPlay how={app.howToPlay} />
+          <>
+            {app.howToPlay && <HowToPlay how={app.howToPlay} />}
+            {how && (
+              <div className="mt-20 sm:mt-28">
+                <HowItWasBuilt how={how} />
+              </div>
+            )}
+          </>
         ) : (
           <>
             <div className="bt-details mt-14 sm:mt-20">
@@ -479,6 +579,12 @@ function AppPage({ app }: { app: App }) {
                 </ul>
               </RevealOnScroll>
             </div>
+
+            {how && (
+              <div className="mt-20 sm:mt-28">
+                <HowItWasBuilt how={how} />
+              </div>
+            )}
 
             <RevealOnScroll>
               <div className="relative mx-auto mt-28 max-w-lg">
