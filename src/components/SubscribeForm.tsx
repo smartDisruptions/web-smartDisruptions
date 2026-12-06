@@ -17,7 +17,7 @@ export default function SubscribeForm({
   source = 'site',
   className = '',
   cta = 'Get the next build',
-  done = 'You’re in. Next build, your inbox.',
+  done = 'You’re on the list. The first email is still to come.',
 }: {
   source?:
     | 'site'

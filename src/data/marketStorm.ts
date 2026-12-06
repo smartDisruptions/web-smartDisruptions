@@ -301,7 +301,7 @@ export const MARKET_STORM_DISCLAIMER =
 // The method blurb — Market Storm is method-forward: what makes it distinct is
 // the AI research pipeline, and every report says how it was made.
 export const MARKET_STORM_METHOD =
-  "Every Market Storm report is produced by STORM — a multi-agent research method adapted from Stanford's STORM. Several AI agents each take a different stake (a fundamentals analyst, a short-seller, an industry engineer, a valuation watcher), interview each other while grounded in live web search, and surface the load-bearing claims. A separate skeptic pass then tries to *refute* each of those claims against primary sources. What survives is written up here — with the caveats it earned. The finance is the payload; the method is the point.";
+  "Every Market Storm report is produced by STORM — a multi-agent research method adapted from Stanford's STORM. Several AI agents each take a different stake (a fundamentals analyst, a short-seller, an industry engineer, a valuation watcher), interview each other while grounded in live web search, and surface the load-bearing claims. A separate skeptic pass then tries to *refute* the load-bearing claims against primary sources. What survives is written up here — with the caveats it earned. The finance is the payload; the method is the point.";
 
 const amznQ2_2026: MarketStormReport = {
   slug: 'amzn-q2-2026',

@@ -1,0 +1,30 @@
+name: checks
+
+# Every pull request into main runs the site's own checks before it can merge:
+# lint, the content and data tests (npm test) and a full production build.
+# The résumé's "automated checks on every change that block a bad merge"
+# rests on this file and on main's branch rule requiring it to pass.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

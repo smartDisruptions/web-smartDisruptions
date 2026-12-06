@@ -76,4 +76,4 @@ The reason a file you write beats the memory the AI keeps for you is simple — 
 
 The thing I'm still figuring out: making that memory follow me into *every* tool, not just the one that reads my file — same context in any chat app, any browser, whatever I happen to open — so I never introduce myself to my own AI again.
 
-That's the next hill I'm climbing, and I'll write up how it goes. But the part that already changed how I work was embarrassingly simple: I wrote down who I am, once, in a file I control — and stopped making the AI guess.
+That's the next hill I'm climbing. But the part that already changed how I work was embarrassingly simple: I wrote down who I am, once, in a file I control — and stopped making the AI guess.

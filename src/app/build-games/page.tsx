@@ -81,7 +81,7 @@ export default function BuildGamesPage() {
           <SubscribeForm
             source={ROOM.source}
             cta="Get the game guides"
-            done="You’re in. Next guide, your inbox."
+            done="You’re on the list. The first guide is still to come."
             className="bg-form"
           />
         </section>
