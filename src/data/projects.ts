@@ -54,7 +54,7 @@ export type Project = {
   parts: ProjectPart[];
   /**
    * Kinds the project also counts as on /about, beyond the kinds of its
-   * parts. Broom & Blade's game is the chore app the family uses every day,
+   * parts. Broom & Blade's game is the chore app the family uses,
    * so it hangs under Apps as well as Games (Josh, 2026-11-06).
    */
   alsoKinds?: ProjectPart['kind'][];
