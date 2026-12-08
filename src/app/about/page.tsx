@@ -473,9 +473,9 @@ export default function AboutSitePage() {
                 databases and the systems that run on them.
               </p>
               <p>
-                AI became part of every workday around 2023. Since then my
-                work has moved from writing the code to directing the agents
-                that write it.
+                Around 2023 I started teaching myself AI at home, on my own
+                time. Since then, how I build has moved from writing the code
+                to directing the agents that write it.
               </p>
               <p>
                 What I care about most is orchestration: how to organize AI so
