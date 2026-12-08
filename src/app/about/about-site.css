@@ -93,24 +93,38 @@
 .as-hero .sd-kicker {
   justify-content: center;
 }
+/* Three short sentences, one per line: the rhythm is the point, so no
+   sentence should break in the middle. Measured in the display face:
+   "A team of AI agents." is ~10.8em, "Things you can try today." ~13.3em.
+   Phone: sized to the column so the middle line stays whole down to 320px;
+   the last line breaks once, at "Things you / can try today." */
 .as-h1 {
   margin-top: 1.1rem;
-  /* "A team of AI agents." is the widest line, ~10.5em: 8.4vw keeps it on
-     one line down to 320px. The slashed line must hold one line. */
-  font-size: clamp(1.9rem, 8.4vw, 4.4rem);
-  line-height: 1.03;
+  font-size: clamp(1.5rem, calc((100vw - 3.25rem) / 11.2), 2.75rem);
+  line-height: 1.06;
   color: var(--sd-text-primary);
+}
+/* Wider screens: the heading steps out of the 44rem text column and is sized
+   so the longest line (~13.3em) holds one line at every width. */
+@media (min-width: 40rem) {
+  .as-h1 {
+    --as-h1-w: min(calc(100vw - 3rem), 60rem);
+    width: var(--as-h1-w);
+    margin-inline: calc((100% - var(--as-h1-w)) / 2);
+    font-size: min(4.2rem, calc(var(--as-h1-w) / 14));
+  }
 }
 .as-h1-line {
   display: block;
   text-wrap: balance;
 }
-/* The payoff line sits on the site's gold highlighter. */
-.as-h1-real {
-  width: fit-content;
-  margin-inline: auto;
+/* The payoff line sits on the site's gold highlighter. Inline, with each
+   wrapped line getting its own band, because on a narrow phone it can wrap. */
+.as-h1-try {
   padding-inline: 0.12em;
   background: linear-gradient(transparent 58%, var(--sd-hl) 58%, var(--sd-hl) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .as-lead {
   margin-top: 1.4rem;
@@ -639,8 +653,8 @@
   line-height: 1.15;
   color: var(--sd-text-primary);
 }
-/* A status: "Every day" is the pen colour, filled; anything still to come is
-   an outline. The same two marks run through the whole page. */
+/* A status: "Published" is the pen colour, filled; anything still to come
+   is an outline. */
 .as-tag {
   display: inline-flex;
   align-items: center;
@@ -658,11 +672,6 @@
   border-color: transparent;
   background: color-mix(in srgb, var(--sd-pen) 14%, transparent);
   color: var(--sd-pen-ink);
-}
-.as-key {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
 }
 
 /* ── 2. What the agents do ─────────────────────────────────────────────── */
@@ -720,19 +729,6 @@
   font-size: 0.98rem;
   line-height: 1.5;
   color: var(--sd-text-secondary);
-}
-.as-now {
-  margin-top: 1.4rem;
-  padding: 1.1rem 1.25rem;
-  border-left: 3px solid var(--sd-gold);
-  border-radius: 0 0.75rem 0.75rem 0;
-  background: color-mix(in srgb, var(--sd-gold) 10%, transparent);
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: var(--sd-text-secondary);
-}
-.as-now strong {
-  color: var(--sd-text-primary);
 }
 
 /* ── 3. The human role ─────────────────────────────────────────────────── */
