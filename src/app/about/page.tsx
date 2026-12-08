@@ -241,8 +241,7 @@ export default function AboutSitePage() {
           <p className="sd-kicker">About Smart Disruptions</p>
           <h1 id="as-title" className="as-h1 font-display">
             <span className="as-h1-line">One person.</span>{' '}
-            <span className="as-h1-line">A team of AI agents.</span>{' '}
-            <span className="as-h1-line as-h1-real">Real products.</span>
+            <span className="as-h1-line">A team of AI agents.</span>
           </h1>
           <p className="as-lead font-read">
             A small product studio and an applied AI lab, in one.
