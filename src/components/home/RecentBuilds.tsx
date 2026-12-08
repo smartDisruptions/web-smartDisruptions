@@ -64,7 +64,7 @@ export default function RecentBuilds() {
       <div className="sd-reveal">
         <p className="sd-kicker">Recently built</p>
         <h2 id="hm-use" className="font-display mt-3 text-4xl sm:text-5xl">
-          What I built lately.
+          What we built recently.
         </h2>
       </div>
       {/* The reveal is on the row, not on each card: on a phone the row
