@@ -51,7 +51,7 @@ const TECHNIQUES = [
     kanji: '繋',
     pick: 'MCP',
     name: 'MCP',
-    line: 'Plugs real tools into the AI, so it can act, not just answer.',
+    line: 'Plugs tools into the AI, so it can act, not just answer.',
     Scene: SceneMcp,
   },
   {
@@ -80,61 +80,52 @@ const TECHNIQUES = [
   },
 ] as const;
 
-/** What the agents do, and whether it runs every day or is still growing. */
+/** What the agents do. */
 const JOBS = [
   {
     kanji: '繋',
     name: 'Connect',
     line: 'Agents reach GitHub, Vercel, Figma, voice and 3D services through MCP.',
-    live: true,
   },
   {
     kanji: '帳',
     name: 'Remember',
     line: 'A knowledge vault holds my preferences, rules and past decisions. Every session starts knowing them.',
-    live: true,
   },
   {
     kanji: '探',
     name: 'Research',
     line: 'Agents look at a question from several sides before I decide.',
-    live: false,
   },
   {
     kanji: '形',
     name: 'Design',
     line: 'Several designs drawn side by side. I pick one before anything is built.',
-    live: true,
   },
   {
     kanji: '築',
     name: 'Build',
     line: 'Agents write the code from one plan, each on its own branch.',
-    live: true,
   },
   {
     kanji: '検',
     name: 'Test',
     line: 'Bots play the games and audits measure them before I see a build.',
-    live: true,
   },
   {
     kanji: '守',
     name: 'Maintain',
     line: 'Older products get fixes and speed-ups the same way.',
-    live: false,
   },
   {
     kanji: '技',
     name: 'Make skills',
     line: 'A process that works becomes a written skill the agents reuse.',
-    live: true,
   },
   {
     kanji: '書',
     name: 'Write it down',
     line: 'Each finished procedure goes into a build journal, step by step.',
-    live: true,
   },
 ];
 
@@ -265,11 +256,6 @@ export default function AboutSitePage() {
             creativity and AI work together to build digital products.
           </p>
           <p>
-            Not demos. Things people use. A food truck takes orders with card
-            payments. A university runs a net price calculator. My son and I
-            play the games.
-          </p>
-          <p>
             <strong>The products matter. But how they get built is the real
             experiment.</strong>
           </p>
@@ -329,10 +315,6 @@ export default function AboutSitePage() {
         <h3 id="as-jobs-title" className="as-h3 font-display">
           What the agents do
         </h3>
-        <p className="as-key">
-          <span className="as-tag as-tag-live">Every day</span>
-          <span className="as-tag">Still growing</span>
-        </p>
         <ol role="list" className="as-jobs">
           {JOBS.map((j) => (
             <li key={j.name} className="as-job">
@@ -340,21 +322,12 @@ export default function AboutSitePage() {
               <div>
                 <p className="as-job-top">
                   <span className="as-job-name font-display">{j.name}</span>
-                  <span className={j.live ? 'as-tag as-tag-live' : 'as-tag'}>
-                    {j.live ? 'Every day' : 'Growing'}
-                  </span>
                 </p>
                 <p className="as-job-line">{j.line}</p>
               </div>
             </li>
           ))}
         </ol>
-        <p className="as-now font-read">
-          <strong>Right now:</strong> a 3D game has three agent sessions
-          working on it at once. One builds the hero, one the maps, one the
-          enemies. Each works on its own branch and tells the others when it
-          merges.
-        </p>
       </section>
 
       {/* 3 ─ The human role */}

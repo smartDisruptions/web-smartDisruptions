@@ -653,8 +653,8 @@
   line-height: 1.15;
   color: var(--sd-text-primary);
 }
-/* A status: "Every day" is the pen colour, filled; anything still to come is
-   an outline. The same two marks run through the whole page. */
+/* A status: "Published" is the pen colour, filled; anything still to come
+   is an outline. */
 .as-tag {
   display: inline-flex;
   align-items: center;
@@ -672,11 +672,6 @@
   border-color: transparent;
   background: color-mix(in srgb, var(--sd-pen) 14%, transparent);
   color: var(--sd-pen-ink);
-}
-.as-key {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
 }
 
 /* ── 2. What the agents do ─────────────────────────────────────────────── */
@@ -734,19 +729,6 @@
   font-size: 0.98rem;
   line-height: 1.5;
   color: var(--sd-text-secondary);
-}
-.as-now {
-  margin-top: 1.4rem;
-  padding: 1.1rem 1.25rem;
-  border-left: 3px solid var(--sd-gold);
-  border-radius: 0 0.75rem 0.75rem 0;
-  background: color-mix(in srgb, var(--sd-gold) 10%, transparent);
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: var(--sd-text-secondary);
-}
-.as-now strong {
-  color: var(--sd-text-primary);
 }
 
 /* ── 3. The human role ─────────────────────────────────────────────────── */
