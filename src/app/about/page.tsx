@@ -14,7 +14,7 @@ import './about-site.css';
 
 const TITLE = 'About — SmartDisruptions';
 const DESCRIPTION =
-  'Smart Disruptions is a small product studio and an applied AI lab: one person directing a team of AI agents to build real websites, apps and games.';
+  'Smart Disruptions is a small product studio and an applied AI lab: one person directing a team of AI agents to build websites, apps and games.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -152,7 +152,7 @@ const BUILD = [
     kanji: '場',
     name: 'Websites',
     count: counts.websites,
-    line: 'Real sites for real businesses, like a food truck’s online ordering with card payments.',
+    line: 'Sites for businesses, like a food truck’s online ordering with card payments.',
     href: '/apps',
   },
   {
@@ -201,7 +201,7 @@ const TODAY = [
   'Several agent sessions building one product at once, each in its own lane.',
   'Agents that remember me, my rules and my past work between sessions.',
   'Bots that test games and sites before I look.',
-  'Products in real use by a business, a university and a family.',
+  'Products in use by a business, a university and a family.',
 ];
 
 const TOWARD = [
@@ -256,7 +256,7 @@ export default function AboutSitePage() {
             creativity and AI work together to build digital products.
           </p>
           <p>
-            <strong>The products matter. But how they get built is the real
+            <strong>The products matter. But how they get built is the
             experiment.</strong>
           </p>
         </div>
