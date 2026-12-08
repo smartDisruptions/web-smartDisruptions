@@ -105,6 +105,14 @@
   display: block;
   text-wrap: balance;
 }
+/* The payoff line sits on the site's gold highlighter. Inline, with each
+   wrapped line getting its own band, because on a narrow phone it can wrap. */
+.as-h1-try {
+  padding-inline: 0.12em;
+  background: linear-gradient(transparent 58%, var(--sd-hl) 58%, var(--sd-hl) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .as-lead {
   margin-top: 1.4rem;
   font-size: clamp(1.2rem, 4.6vw, 1.65rem);
