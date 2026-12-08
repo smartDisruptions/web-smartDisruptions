@@ -1,0 +1,38 @@
+Hi,
+
+You signed up at smartdisruptions.com to get the next build. This is the first email, and it covers everything I've shipped since mid-November.
+
+NEW TO PLAY
+
+King of the Pole: tetherball on a school playground against thirteen kids, each with a special of their own. Swipe to hit, and wind the rope all the way round the pole to win. It's the Arcade's featured game now.
+https://www.smartdisruptions.com/games/king-of-the-pole
+
+Kid Volt Knockout: Kid Volt now climbs a rooftop ladder of five opponents. Punch on the beat and watch for the sparkle that shows where he's open.
+https://www.smartdisruptions.com/games/kid-volt-knockout
+
+Tumbler and Rooftop Run: two new cabinets in the Arcade.
+https://www.smartdisruptions.com/games
+
+NEW APPS
+
+Atlas Blitz: a geography quiz trainer for your phone. 70 countries and 241 facts across Africa and the Middle East, read aloud and drilled until they stick.
+https://www.smartdisruptions.com/built/atlas-blitz
+
+Patch's Beats: make a beat with drums, bells and gongs from Haiti, Nigeria and the Philippines while Patch dances above the grid.
+https://www.smartdisruptions.com/built/patchs-beats
+
+ON THE SITE
+
+- A new About page in eight parts: https://www.smartdisruptions.com/about
+- A short "How it was built" story on 33 project, app and game pages.
+- The 3D models, and how the agents made them: https://www.smartdisruptions.com/models
+- A kanji page, and a second trailer for every game: https://www.smartdisruptions.com/videos
+
+Reply and tell me which one you played first.
+
+Josh
+
+---
+You're getting this because you signed up at smartdisruptions.com.
+Smart Disruptions · {{POSTAL_ADDRESS}}
+Unsubscribe: {{UNSUBSCRIBE_URL}}

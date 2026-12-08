@@ -84,7 +84,7 @@ export default function PrivacyPage() {
               <Kanji char="秘" draw className="pv-kanji" />
               <h1 className="pv-h1 font-display">Privacy</h1>
             </div>
-            <p className="pv-updated">Last updated: December 6, 2026</p>
+            <p className="pv-updated">Last updated: December 8, 2026</p>
           </div>
           <div className="pv-ninja">
             <Kiru pose="shh" />
@@ -108,13 +108,16 @@ export default function PrivacyPage() {
           <div className="pv-sec-body">
             <p>
               I store the email address you give me, which page you signed up
-              from, and when. That&rsquo;s it. I use it to send you new guides,
-              my newsletter now and then, and news of courses I put out. I never
-              sell it or share it.
+              from, when, and which newsletters it has been sent. That&rsquo;s
+              it. I use it to send you new guides, my newsletter now and then,
+              and news of courses I put out. I never sell it. The only other
+              company that sees it is Resend, the service that delivers the
+              emails.
             </p>
             <p>
-              Want out? Reply &ldquo;unsubscribe&rdquo; to any email I send, and
-              I&rsquo;ll delete your address. You can also ask me what I have
+              Want out? Tap Unsubscribe at the bottom of any email I send, or
+              reply &ldquo;unsubscribe&rdquo; to it, and your address is
+              deleted. You can also ask me what I have
               stored about you — the honest answer will be &ldquo;your email
               address.&rdquo;
             </p>
