@@ -148,9 +148,18 @@ export default function PrivacyPage() {
           <div className="pv-sec-body">
             <p>
               The site uses Vercel Analytics — aggregate, cookieless page counts
-              so I can see which posts people read. It doesn&rsquo;t identify
-              you, and there are no ad trackers here. The games and apps save
-              progress in your own browser; nothing leaves your device.
+              so I can see which posts people read — and Vercel Speed
+              Insights, which measures how fast each page loads (the timings,
+              the page and the kind of connection). Neither uses cookies or
+              identifies you, and there are no ad trackers here.
+            </p>
+            <p>
+              Most of the games and apps save progress in your own browser, and
+              nothing leaves your device. Three are different: Broom &amp; Blade keeps a household&rsquo;s
+              board on a server so the whole family can share it; AI Diary
+              sends your entries to the AI model you pick, through OpenRouter;
+              and Samurai Kitchen sends your order to Square, which takes the
+              payment.
             </p>
           </div>
         </section>

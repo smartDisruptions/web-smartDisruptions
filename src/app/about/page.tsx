@@ -543,8 +543,8 @@ export default function AboutSitePage() {
             </span>
           </Link>
           <Link href="/learn" className="as-open-card sd-card">
-            <span className="as-tag as-tag-live">Published</span>
-            <span className="as-open-h font-display">How it was built</span>
+            <span className="as-tag">Coming</span>
+            <span className="as-open-h font-display">How to build it</span>
             <span className="as-open-p">
               Step-by-step guides to building websites, apps and games with
               AI.

@@ -249,7 +249,7 @@ export const apps: App[] = [
       'Talk to Ember, the companion, about any entry, or rename it to whatever you like. It turns the things you said you’d do into a to-do list.',
       'After a run of heavy days it checks in gently and points to real help.',
       'It sketches your personality from your writing, using the five traits psychologists measure.',
-      'Your entries are saved on your own device, not on a server. Only the AI model you choose reads them.',
+      'Your entries are saved on your own device, not on a server. Only OpenRouter and the AI model you choose see them.',
     ],
     buildDate: '2026-03',
     hasFullBreakdown: false,

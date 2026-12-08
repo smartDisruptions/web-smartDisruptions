@@ -76,7 +76,7 @@ export default function BuildWebsitesPage() {
           <SubscribeForm
             source="websites"
             cta="Get the guides"
-            done="You’re in. Next guide, your inbox."
+            done="You’re on the list. The first guide is still to come."
           />
         </aside>
       </section>

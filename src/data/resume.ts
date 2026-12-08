@@ -358,7 +358,7 @@ export const HOW_I_BUILD: { title: string; line: string; proof?: ProofLink }[] =
     },
     {
       title: 'I test it and secure it',
-      line: 'Automated tests on every change, accessibility checks that block a bad release, and security audits on the live site, not just the code.',
+      line: 'Automated checks on every change, and security audits on the live site, not just the code.',
       proof: {
         label: 'I found my own task list on the open internet',
         href: '/content/my-private-task-list-was-public',

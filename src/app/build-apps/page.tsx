@@ -67,7 +67,7 @@ export default function BuildAppsPage() {
           <SubscribeForm
             source={ROOM.source}
             cta="Get the app guides"
-            done="You’re in. Next guide, your inbox."
+            done="You’re on the list. The first guide is still to come."
             className="ba-list-form"
           />
         </div>
