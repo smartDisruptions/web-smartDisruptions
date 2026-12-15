@@ -19,6 +19,11 @@ export interface App {
    */
   siteUrl?: string;
   /**
+   * A game's trailer: the slug of a game trailer in src/data/videos.ts. Its
+   * page links to it on /videos, beside Play.
+   */
+  trailer?: string;
+  /**
    * Something a visitor has to do before the app works, said plainly. The
    * app's page shows it right under the Try it button, so nobody opens the
    * app, finds it doing nothing and leaves. (AI Diary needs an API key,
@@ -1615,6 +1620,7 @@ export const apps: App[] = [
     hasFullBreakdown: false,
     buildPlanAvailable: false,
     liveUrl: '/games/seal-smack',
+    trailer: 'seal-smack',
     howToPlay: {
       on: 'Plays on a phone or a computer, and it’s best with the sound on for the narrator.',
       ways: [

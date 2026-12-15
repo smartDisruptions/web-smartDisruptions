@@ -14,7 +14,8 @@ import { Badge, Button, RevealOnScroll } from '@/components/ui';
 import Kanji from '@/components/brand/Kanji';
 import Kiru from '@/components/kiru/Kiru';
 import LearnCard from '@/components/LearnCard';
-import { IconExternal } from '@/components/icons';
+import { IconArrowRight, IconExternal } from '@/components/icons';
+import { videos } from '@/data/videos';
 import Device from '@/components/built/Device';
 import BuiltBackLink from '@/components/built/BuiltBackLink';
 import { BackArrow, backTarget } from '@/components/built/back';
@@ -481,8 +482,9 @@ function AppPage({ app }: { app: App }) {
         </div>
         {/* The button comes before the long description, so on a phone it
             is on the first screen rather than a long scroll down. Beside it,
-            more quietly, the thing's own website when it has one. */}
-        {(app.liveUrl || app.siteUrl) && (
+            more quietly, the thing's own website when it has one, and its
+            trailer on /videos when it has one (`trailer`). */}
+        {(app.liveUrl || app.siteUrl || app.trailer) && (
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {app.liveUrl && (
               <Button href={app.liveUrl} size="lg">
@@ -504,6 +506,12 @@ function AppPage({ app }: { app: App }) {
                 </span>
                 <IconExternal />
               </a>
+            )}
+            {app.trailer && (
+              <Link href={trailerHref(app.trailer)} className="bt-jump">
+                Watch the trailer
+                <IconArrowRight size={16} />
+              </Link>
             )}
           </div>
         )}
@@ -607,6 +615,13 @@ function AppPage({ app }: { app: App }) {
  * it (touch or a mouse, the keyboard, a controller), with each thing you do
  * and how.
  */
+/** A game's trailer on /videos, which opens the video named in the hash. */
+function trailerHref(slug: string) {
+  if (!videos.some((v) => v.slug === slug && v.kind === 'game-trailer'))
+    throw new Error(`built: no game trailer "${slug}" in src/data/videos.ts`);
+  return `/videos#${slug}`;
+}
+
 function HowToPlay({ how }: { how: NonNullable<App['howToPlay']> }) {
   return (
     <RevealOnScroll className="sd-sheet mt-14 p-6 sm:mt-20 sm:p-8">
