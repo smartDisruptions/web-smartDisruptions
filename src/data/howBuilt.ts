@@ -541,7 +541,7 @@ export const HOW_BUILT: Record<string, HowBuilt> = {
       },
       {
         title: 'A website and a check',
-        body: 'In November: its own website, a check for bugs, older browsers and accessibility, then the Arcade’s featured spot on November 25.',
+        body: 'In November: its own website, a check for bugs, older browsers and accessibility, then the Arcade’s featured spot on November 25, until Seal Smack took it on December 15.',
       },
     ],
     snag: 'One kid’s stomp froze the game. Each camera push-in redrew the players onto new drawing surfaces, 114 in one round, until Safari refused more. Now the drawings are reused.',

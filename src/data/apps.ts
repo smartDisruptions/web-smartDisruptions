@@ -1685,10 +1685,12 @@ export const ARCADE_SLUGS = ['lantern-night', 'night-parade', 'tokaido-run', 'ro
  * release. It is one of ARCADE_SLUGS, and /games leaves it out of the row
  * below so it isn't listed twice. King of the Pole since 2026-11-22 (Josh's
  * call); Tumbler, featured from 2026-11-17, is a cabinet in the row again.
+ * Seal Smack since 2026-12-15 (Josh's call); King of the Pole is a cabinet in
+ * the row again.
  */
-export const ARCADE_FEATURED_SLUG = 'king-of-the-pole';
+export const ARCADE_FEATURED_SLUG = 'seal-smack';
 /** The featured cabinet's screen, wide with what matters in the middle. */
-export const ARCADE_FEATURED_SCREEN = '/images/apps/king-of-the-pole-3.webp';
+export const ARCADE_FEATURED_SCREEN = '/images/apps/seal-smack-featured.webp';
 
 /**
  * The Broom & Blade Arcade, the last room on /games before the archive's door

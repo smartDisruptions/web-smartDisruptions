@@ -77,6 +77,7 @@ export const SIZES: Record<string, readonly [number, number]> = {
   '/images/apps/seal-smack-2.webp': [1600, 900],
   '/images/apps/seal-smack-3.webp': [1600, 900],
   '/images/apps/seal-smack-thumbnail.webp': [1200, 630],
+  '/images/apps/seal-smack-featured.webp': [1600, 900],
   '/images/apps/the-moon-pearl-1.webp': [1600, 900],
   '/images/apps/the-moon-pearl-2.webp': [1600, 900],
   '/images/apps/the-moon-pearl-3.webp': [780, 1688],
