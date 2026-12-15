@@ -96,6 +96,14 @@
       "880": "/images/arcade/rubble-rouser-thumbnail-880.webp"
     }
   },
+  "/images/apps/seal-smack-thumbnail.webp": {
+    "hash": "909af525b2bb",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/seal-smack-thumbnail-480.webp",
+      "880": "/images/arcade/seal-smack-thumbnail-880.webp"
+    }
+  },
   "/images/apps/tokaido-run-thumbnail.webp": {
     "hash": "858a22e61219",
     "width": 1200,

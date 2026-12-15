@@ -847,6 +847,33 @@ export const HOW_BUILT: Record<string, HowBuilt> = {
       },
     ],
   },
+  'seal-smack': {
+    when: 'December 2026',
+    lede: 'One line asked for a 3D seal-smacking game with golf mechanics, and to be blown away by the visuals, gameplay and sound. It went live the same day.',
+    steps: [
+      {
+        title: 'One contract, then the parts',
+        body: 'Claude wrote one plan for how every part talks to the others: the course, the ball’s physics, the seal, the swing and the sound. Then the parts were built to it.',
+      },
+      {
+        title: 'Sound on a budget',
+        body: 'I gave it up to 20,000 ElevenLabs credits. It spent 5,791 on 99 sounds: the music, the effects and a narrator who comments on every shot.',
+      },
+      {
+        title: 'A trailer, and every screen size',
+        body: 'Next came a 30-second trailer of real gameplay and a layout check across 17 screen sizes, from a small phone to an ultrawide monitor.',
+      },
+      {
+        title: 'Three rounds of feel',
+        body: 'I asked how to make it feel better without slowing it down. Of 24 ideas, 19 went in over three rounds, from a freeze on every smack to a kid mode.',
+      },
+    ],
+    snag: 'Filming the trailer showed two things the tests missed: the default aim on the second hole pointed straight over the pond, and a white glare hid the seal on the night greens. Both were fixed before it went live.',
+    numbers: [
+      { value: '1 day', label: 'From the one-line ask to live, with all three rounds' },
+      { value: '99 sounds', label: 'Made with ElevenLabs for 5,791 credits' },
+    ],
+  },
   'the-moon-pearl': {
     when: 'October to November 2026',
     lede: 'It replaced an earlier escape room whose story I found hard to follow. AI agents wrote the code; I played each version and gave notes.',

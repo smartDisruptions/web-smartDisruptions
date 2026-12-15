@@ -73,6 +73,10 @@ export const SIZES: Record<string, readonly [number, number]> = {
   '/images/apps/king-of-the-pole-2.webp': [780, 1688],
   '/images/apps/king-of-the-pole-3.webp': [1600, 900],
   '/images/apps/king-of-the-pole-thumbnail.webp': [1200, 630],
+  '/images/apps/seal-smack-1.webp': [1600, 900],
+  '/images/apps/seal-smack-2.webp': [1600, 900],
+  '/images/apps/seal-smack-3.webp': [1600, 900],
+  '/images/apps/seal-smack-thumbnail.webp': [1200, 630],
   '/images/apps/the-moon-pearl-1.webp': [1600, 900],
   '/images/apps/the-moon-pearl-2.webp': [1600, 900],
   '/images/apps/the-moon-pearl-3.webp': [780, 1688],
@@ -229,6 +233,7 @@ const MARKS: Record<string, string> = {
   'rubble-rouser': '崩', // to crumble, as in 崩れる: every building comes down
   tumbler: '錠', // a lock, as in 錠前: the vault door's
   'king-of-the-pole': '王', // king
+  'seal-smack': '打', // to hit, as in 打つ: and a golf stroke is 打, da
   // The Broom & Blade Arcade
   'hoop-quest': '籠', // a basket
   'kid-volt-knockout': '拳', // a fist

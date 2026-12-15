@@ -522,6 +522,12 @@ export const KANJI: KanjiEntry[] = [
     places: [p('Tumbler', '/built/tumbler')],
   },
   {
+    char: '打',
+    reading: 'utsu · da',
+    meaning: 'to hit',
+    places: [p('Seal Smack', '/built/seal-smack')],
+  },
+  {
     char: '籠',
     reading: 'kago · rō',
     meaning: 'a basket',
