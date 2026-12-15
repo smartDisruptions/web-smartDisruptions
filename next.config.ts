@@ -221,6 +221,15 @@ const nextConfig: NextConfig = {
           source: '/games/the-moon-pearl',
           destination: '/games/the-moon-pearl/index.html',
         },
+        // Seal Smack, 3D golf with a seal: a Vite build of
+        // ~/Documents/src/app-seal-smack (its `node tools/sd.mjs` builds it here), its
+        // scripts in assets/ and 99 sounds in audio/. The page has
+        // <base href="/games/seal-smack/">, so those load from beside it at
+        // this slash-less address. Its own site is seal-smack.vercel.app.
+        {
+          source: '/games/seal-smack',
+          destination: '/games/seal-smack/index.html',
+        },
         // The Broom & Blade Arcade's five machines: the same, one file each.
         ...[
           'hoop-quest',

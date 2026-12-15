@@ -23,15 +23,6 @@
       "880": "/images/arcade/cosmo-outbound-thumbnail-880.webp"
     }
   },
-  "/images/apps/king-of-the-pole-3.webp": {
-    "hash": "5ff1c12f602f",
-    "width": 1600,
-    "sizes": {
-      "480": "/images/arcade/king-of-the-pole-3-480.webp",
-      "880": "/images/arcade/king-of-the-pole-3-880.webp",
-      "1280": "/images/arcade/king-of-the-pole-3-1280.webp"
-    }
-  },
   "/images/apps/king-of-the-pole-thumbnail.webp": {
     "hash": "09a0fe5c1727",
     "width": 1200,
@@ -94,6 +85,23 @@
     "sizes": {
       "480": "/images/arcade/rubble-rouser-thumbnail-480.webp",
       "880": "/images/arcade/rubble-rouser-thumbnail-880.webp"
+    }
+  },
+  "/images/apps/seal-smack-featured.webp": {
+    "hash": "df7d9ea2f214",
+    "width": 1600,
+    "sizes": {
+      "480": "/images/arcade/seal-smack-featured-480.webp",
+      "880": "/images/arcade/seal-smack-featured-880.webp",
+      "1280": "/images/arcade/seal-smack-featured-1280.webp"
+    }
+  },
+  "/images/apps/seal-smack-thumbnail.webp": {
+    "hash": "909af525b2bb",
+    "width": 1200,
+    "sizes": {
+      "480": "/images/arcade/seal-smack-thumbnail-480.webp",
+      "880": "/images/arcade/seal-smack-thumbnail-880.webp"
     }
   },
   "/images/apps/tokaido-run-thumbnail.webp": {

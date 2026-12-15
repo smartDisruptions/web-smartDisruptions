@@ -332,10 +332,7 @@ export const KANJI: KanjiEntry[] = [
     char: '王',
     reading: 'ō',
     meaning: 'king',
-    places: [
-      p('The Arcade: the featured cabinet', '/games'),
-      p('King of the Pole', '/built/king-of-the-pole'),
-    ],
+    places: [p('King of the Pole', '/built/king-of-the-pole')],
   },
   {
     char: '力',
@@ -520,6 +517,15 @@ export const KANJI: KanjiEntry[] = [
     reading: 'jō',
     meaning: 'a lock',
     places: [p('Tumbler', '/built/tumbler')],
+  },
+  {
+    char: '打',
+    reading: 'utsu · da',
+    meaning: 'to hit',
+    places: [
+      p('The Arcade: the featured cabinet', '/games'),
+      p('Seal Smack', '/built/seal-smack'),
+    ],
   },
   {
     char: '籠',

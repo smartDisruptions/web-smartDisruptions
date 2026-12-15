@@ -19,6 +19,11 @@ export interface App {
    */
   siteUrl?: string;
   /**
+   * A game's trailer: the slug of a game trailer in src/data/videos.ts. Its
+   * page links to it on /videos, beside Play.
+   */
+  trailer?: string;
+  /**
    * Something a visitor has to do before the app works, said plainly. The
    * app's page shows it right under the Try it button, so nobody opens the
    * app, finds it doing nothing and leaves. (AI Diary needs an API key,
@@ -1586,6 +1591,65 @@ export const apps: App[] = [
       ],
     },
   },
+  {
+    slug: 'seal-smack',
+    name: 'Seal Smack',
+    description:
+      'Golf in Antarctica, played by a seal. Biscuit tail-smacks the ball across six icy holes, from dawn to an aurora night, past sleeping elephant seals and wandering penguins.',
+    longDescription:
+      'Seal Smack: The Blubber Open is 3D golf on the ice. You play Biscuit, a seal who hits the ball with his tail, his flippers, his belly or his nose, across six holes that run from a pink dawn to a night under the aurora. Each swing is three taps: one to start the meter, one to set the power and one to stop it on the gold stripe. Wind pushes the ball, water costs a stroke, powder pits swallow it, sleeping elephant seals bounce it on, and penguins wander into its path. Every hole hides golden fish to collect. A dry nature-documentary narrator calls the round as it happens, and a good smack freezes for a split second before the ball takes off. Your best round is saved, a kid mode slows the meter and widens the sweet spot, and the last card hands you a score to share.',
+    thumbnailUrl: '/images/apps/seal-smack-thumbnail.webp',
+    screenshotUrls: [
+      '/images/apps/seal-smack-1.webp',
+      '/images/apps/seal-smack-2.webp',
+      '/images/apps/seal-smack-3.webp',
+    ],
+    techStack: ['three.js', 'Vite', 'JavaScript', 'Web Audio API', 'ElevenLabs'],
+    category: 'Game',
+    status: 'live',
+    outcomes: [
+      'Built from one line: “Make a 3d seal smacking game with golf game mechanics.” The ask was to blow me away with the visuals, the gameplay and the sound.',
+      'Six holes, par 23, each at its own time of day: Breakfast Floe, The Long Slide, Penguin Parade, Blubber Alley, Crystal Narrows and Aurora Bowl.',
+      'Four clubs, each a different part of the seal: the Tail Whip, the Flipper Flick, the Belly Chip and the Nose Boop.',
+      'All 99 sounds were made with ElevenLabs for 5,791 credits: seven music tracks, 35 sound effects and 57 lines for the narrator, who reacts to what you just did.',
+      'A bot played the whole round start to finish after each round of changes, and a layout check walks every screen at 17 sizes, from a 320-pixel phone to an ultrawide monitor, counting anything that overlaps or gets cut off. The first run found 1,676 problems. Every run since has found none.',
+      'After the first build I asked for ways to make it feel better without slowing it down, and got 24 ideas. 19 of them went in, built in three rounds: a freeze on every smack, replays of the big moments, camera tricks on a tense putt, hot streaks, a seal who reacts to every shot, saved bests and a kid mode.',
+      'It holds 55 to 60 frames a second at phone size, on the busiest hole.',
+    ],
+    buildDate: '2026-12',
+    hasFullBreakdown: false,
+    buildPlanAvailable: false,
+    liveUrl: '/games/seal-smack',
+    trailer: 'seal-smack',
+    howToPlay: {
+      on: 'Plays on a phone or a computer, and it’s best with the sound on for the narrator.',
+      ways: [
+        {
+          device: 'Touch or mouse',
+          controls: [
+            { action: 'Tee off', how: 'Tap TEE OFF. Switch on Kid mode under it first for a slower meter.' },
+            { action: 'Aim', how: 'Drag left or right.' },
+            {
+              action: 'Swing',
+              how: 'Tap SMACK three times: once to start the meter, once to set the power, and once to stop it on the gold stripe.',
+            },
+            { action: 'Change club', how: 'Tap a club at the bottom left. The game picks a good one for each shot.' },
+            { action: 'See the whole hole', how: 'Tap the map button at the top.' },
+            { action: 'Skip a wait or a replay', how: 'Tap anywhere.' },
+          ],
+        },
+        {
+          device: 'Keyboard',
+          controls: [
+            { action: 'Aim', how: '`←` and `→`' },
+            { action: 'Swing', how: '`Space`, three times.' },
+            { action: 'Change club', how: '`↑` and `↓`' },
+            { action: 'Map', how: '`M`' },
+          ],
+        },
+      ],
+    },
+  },
 ];
 
 export function getAppBySlug(slug: string): App | undefined {
@@ -1615,18 +1679,23 @@ export function getAppBySlug(slug: string): App | undefined {
  * These live here rather than in the games page because /built reads them too:
  * anything in the arcade, front room or archive, is deliberately absent from
  * the catalogue, so the pages must not keep separate lists that can drift apart.
+ *
+ * Seal Smack, golf with a seal, joined as the last cabinet in the row on
+ * 2026-12-15 (Josh: it "deserves its own spot in the arcade").
  */
-export const ARCADE_SLUGS = ['lantern-night', 'night-parade', 'tokaido-run', 'rooftop-run', 'neo-dojo-survivors', 'rhythm-and-blade', 'moondrift', 'cosmo-outbound', 'rubble-rouser', 'tumbler', 'king-of-the-pole'];
+export const ARCADE_SLUGS = ['lantern-night', 'night-parade', 'tokaido-run', 'rooftop-run', 'neo-dojo-survivors', 'rhythm-and-blade', 'moondrift', 'cosmo-outbound', 'rubble-rouser', 'tumbler', 'king-of-the-pole', 'seal-smack'];
 
 /**
  * The featured game: the big cabinet at the top of /games, marked as a new
  * release. It is one of ARCADE_SLUGS, and /games leaves it out of the row
  * below so it isn't listed twice. King of the Pole since 2026-11-22 (Josh's
  * call); Tumbler, featured from 2026-11-17, is a cabinet in the row again.
+ * Seal Smack since 2026-12-15 (Josh's call); King of the Pole is a cabinet in
+ * the row again.
  */
-export const ARCADE_FEATURED_SLUG = 'king-of-the-pole';
+export const ARCADE_FEATURED_SLUG = 'seal-smack';
 /** The featured cabinet's screen, wide with what matters in the middle. */
-export const ARCADE_FEATURED_SCREEN = '/images/apps/king-of-the-pole-3.webp';
+export const ARCADE_FEATURED_SCREEN = '/images/apps/seal-smack-featured.webp';
 
 /**
  * The Broom & Blade Arcade, the last room on /games before the archive's door

@@ -15,7 +15,7 @@ import { ArrowIcon } from './Cabinets';
  *
  * Kiru's Rooftop Run stood here, playable on the page, until 2026-11-17, when
  * Tumbler took the spot as a new release, and King of the Pole took it from
- * Tumbler on 2026-11-22 (Josh's calls). A featured game opens on its own page,
+ * Tumbler on 2026-11-22, and Seal Smack took it on 2026-12-15 (Josh's calls). A featured game opens on its own page,
  * like every cabinet in the row. No client code: the screen is a picture and
  * a link.
  *

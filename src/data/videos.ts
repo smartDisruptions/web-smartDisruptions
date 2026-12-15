@@ -183,6 +183,26 @@ const OPUS_TRAILER_STEPS: VideoStep[] = [
 ];
 
 /** In the order the library shows them when nothing is sorted. */
+/** How Fable 5.2 made the Seal Smack trailer. */
+const SEAL_TRAILER_STEPS: VideoStep[] = [
+  {
+    title: 'Filmed a frame at a time.',
+    body: 'The finished game was played on a stopped clock and photographed one frame at a time, so every shot is a smooth 60 frames a second whatever the computer could manage. Each smack, bounce and hole-out was marked with the frame it lands on.',
+  },
+  {
+    title: 'Cut to the game’s own music.',
+    body: 'The title theme runs at 80 beats a minute. Every cut sits on a beat, and the big moments are pinned to one: the smack lands on the drop.',
+  },
+  {
+    title: 'The narrator, with captions.',
+    body: 'The documentary voice is the game’s own, made with ElevenLabs when the game was. Each line is captioned on screen long enough to read, so it works with the sound off.',
+  },
+  {
+    title: 'Two shapes.',
+    body: 'It was cut twice, widescreen and upright for a phone, from the same filmed shots. This page plays the widescreen one.',
+  },
+];
+
 export const videos: Video[] = [
   {
     slug: 'keep-the-light-on',
@@ -604,6 +624,28 @@ export const videos: Video[] = [
       'Every cut a hard cut on the beat',
     ],
     steps: OPUS_TRAILER_STEPS,
+  },
+  {
+    slug: 'seal-smack',
+    kind: 'game-trailer',
+    title: 'Seal Smack: The Blubber Open',
+    line: 'Golf’s coldest major, played by a seal who hits the ball with his tail.',
+    about:
+      'A perfect drive in slow motion, a golden fish, a bounce off four tonnes of sleeping blubber and a penguin who will remember this, then a birdie under the aurora. The narrator calls it all like a nature documentary.',
+    date: '2026-12-14',
+    seconds: 30,
+    maker: 'fable-5-2',
+    topics: ['games'],
+    dir: '/videos/seal-smack',
+    tint: ['#644bd2', '#d24b83'],
+    cost: TRAILER_COST,
+    facts: [
+      'Real gameplay',
+      'Music: the game’s title theme',
+      '80 beats a minute',
+      '60 frames a second',
+    ],
+    steps: SEAL_TRAILER_STEPS,
   },
   {
     slug: 'rose-window',
