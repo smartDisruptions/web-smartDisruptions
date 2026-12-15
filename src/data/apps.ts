@@ -1615,7 +1615,6 @@ export const apps: App[] = [
     hasFullBreakdown: false,
     buildPlanAvailable: false,
     liveUrl: '/games/seal-smack',
-    siteUrl: 'https://seal-smack.vercel.app',
     howToPlay: {
       on: 'Plays on a phone or a computer, and it’s best with the sound on for the narrator.',
       ways: [
