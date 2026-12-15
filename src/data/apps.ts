@@ -353,7 +353,7 @@ export const apps: App[] = [
     slug: 'atlas-blitz',
     name: 'Atlas Blitz',
     description:
-      'A geography quiz trainer for your phone. Tap the country, fill in the blank, beat the clock: every country and fact about Africa and the Middle East from a stack of worksheets, drilled until it sticks.',
+      'A geography quiz trainer for your phone. Tap the country, fill in the blank, beat the clock: every country and fact about Africa, the Middle East and Asia from a stack of worksheets, drilled until it sticks.',
     longDescription:
       'Every country and fact from a stack of geography worksheets, turned into quick rounds on a real map. Short rounds, misses that come back until they stick, and a voice that reads every question aloud.',
     thumbnailUrl: '/images/apps/atlas-blitz-thumbnail.webp',
@@ -366,7 +366,7 @@ export const apps: App[] = [
     category: 'Education',
     status: 'live',
     outcomes: [
-      '70 countries and 241 facts across Africa’s five regions and the Middle East, on a real map.',
+      '102 countries and 379 facts across Africa, the Middle East and Asia, on a real map. You pick the continent on the start screen.',
       'Train mixes four kinds of question: tap the country, name the one that glows, fill in the blank, or say which country a fact is about.',
       'Anything new is taught before it is asked, and a miss comes back two questions later, until it sticks.',
       'Blitz 60 is one minute against the clock with three shields, so mashing answers ends the run. Explore lets you tap any country and read its facts.',

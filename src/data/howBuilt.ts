@@ -485,10 +485,14 @@ export const HOW_BUILT: Record<string, HowBuilt> = {
         title: 'Public on my word',
         body: 'It went online the same day, first behind a login, then open to anyone once I said so.',
       },
+      {
+        title: 'Then Asia',
+        body: 'His next unit was Asia. Seven more worksheet pages added 32 countries and 138 facts, a second map, and a start screen where you pick the continent.',
+      },
     ],
     snag: 'On his first play a miss could leave him stuck: the Next button fell below the screen, and a tiny country had to be tapped to go on. That night, Next stayed on screen, the map learned to pinch and zoom, and a tap between small countries zooms in instead of guessing.',
     numbers: [
-      { value: '964', label: 'Lines recorded, one clip each' },
+      { value: '1,483', label: 'Lines recorded, one clip each' },
       { value: '2', label: 'Days from his worksheets to a public link' },
     ],
   },
