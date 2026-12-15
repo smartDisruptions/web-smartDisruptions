@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     'next-env.d.ts',
     // Past designs of the site, frozen as built (scripts/archive-site.mjs).
     'public/archive/**',
+    // Seal Smack's Vite build: minified output, its source lives in app-seal-smack.
+    'public/games/seal-smack/assets/**',
   ]),
 ]);
 
