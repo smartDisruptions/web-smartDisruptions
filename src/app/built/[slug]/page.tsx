@@ -26,7 +26,7 @@ import {
   shotTransition,
   type FrameKind,
 } from '@/components/built/media';
-import { shareMeta } from '@/lib/shareCard';
+import { buildCard, shareMeta } from '@/lib/shareCard';
 import { getHowBuilt, type HowBuilt } from '@/data/howBuilt';
 import '../built.css';
 import { metaDescription } from '@/lib/metaDescription';
@@ -85,7 +85,12 @@ export async function generateMetadata({
       title: `${project.name} — SmartDisruptions`,
       description: metaDescription(project.summary),
       alternates: { canonical: path },
-      ...shareMeta({ title: project.name, description: project.summary, path }),
+      ...shareMeta({
+        title: project.name,
+        description: project.summary,
+        path,
+        image: buildCard(slug, project.name),
+      }),
     };
   }
   const app = getAppBySlug(slug);
@@ -94,7 +99,12 @@ export async function generateMetadata({
       title: `${app.name} — SmartDisruptions`,
       description: metaDescription(app.description),
       alternates: { canonical: path },
-      ...shareMeta({ title: app.name, description: app.description, path }),
+      ...shareMeta({
+        title: app.name,
+        description: app.description,
+        path,
+        image: buildCard(slug, app.name),
+      }),
     };
   }
   return { title: 'What I built' };
