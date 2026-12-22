@@ -19,15 +19,33 @@ export const SITE_CARD = {
   alt: 'SmartDisruptions — building real things with AI, in public',
 };
 
+/**
+ * A build's own share picture: 1200 x 630, at /images/apps/<slug>-og.jpg.
+ * Every page under /built has one (scripts/test-share-cards.mjs fails the
+ * build's checks when one is missing), so a link to a game or an app posts
+ * with that game or app in the picture and not the site card.
+ */
+export function buildCard(slug: string, name: string) {
+  return {
+    url: `/images/apps/${slug}-og.jpg`,
+    width: 1200,
+    height: 630,
+    alt: `${name}, on SmartDisruptions`,
+  };
+}
+
 export function shareMeta({
   title,
   description,
   path,
+  image,
 }: {
   title: string;
   description: string;
   /** The page's own path, e.g. '/learn' (made absolute by metadataBase). */
   path: string;
+  /** The page's own picture, in place of the site card (see buildCard). */
+  image?: { url: string; width: number; height: number; alt: string };
 }): Pick<Metadata, 'openGraph' | 'twitter'> {
   return {
     openGraph: {
@@ -37,13 +55,13 @@ export function shareMeta({
       siteName: 'SmartDisruptions',
       type: 'website',
       locale: 'en_US',
-      images: [SITE_CARD],
+      images: [image ?? SITE_CARD],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [{ ...SITE_CARD, url: '/twitter-image' }],
+      images: [image ?? { ...SITE_CARD, url: '/twitter-image' }],
     },
   };
 }

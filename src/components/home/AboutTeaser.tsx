@@ -24,9 +24,6 @@ export default function AboutTeaser() {
             className="aspect-square w-full rounded-full object-cover ring-4 ring-[var(--sd-surface)] shadow-[0_24px_50px_-24px_var(--sd-card-shadow)]"
           />
           <Seal char="忍" className="absolute -right-1 bottom-2 w-12" />
-          <p className="sd-note font-display absolute -bottom-6 -left-8 w-36 -rotate-6 p-3 text-[1.05rem] leading-tight">
-            mistakes included. always.
-          </p>
         </div>
         <div>
           <p className="sd-kicker">The person behind it</p>

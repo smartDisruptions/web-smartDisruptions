@@ -4,7 +4,7 @@ import Kiru, { type KiruPose } from '@/components/kiru/Kiru';
 import Kanji from '@/components/brand/Kanji';
 import { counts } from '@/components/about/work/data';
 import { getArchivedNotes, getFieldNotes } from '@/lib/fieldNotes';
-import { GAME_SLUGS } from '@/data/apps';
+import { ARCADE_GAME_COUNT } from '@/components/nav/PlayRooms';
 import { IconArrowRight } from '@/components/icons';
 
 type Room = {
@@ -71,7 +71,7 @@ export default function DojoMap() {
       href: '/games',
       title: 'Arcade',
       line: 'Games you can play right now.',
-      count: `${GAME_SLUGS.length} games`,
+      count: `${ARCADE_GAME_COUNT} games`,
       kanji: '遊',
       pose: 'game',
       tone: 'hm-room-arcade',

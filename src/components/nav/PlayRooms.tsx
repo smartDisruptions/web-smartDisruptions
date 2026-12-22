@@ -59,8 +59,9 @@ const ROOMS = [
 ] as const;
 type RoomId = (typeof ROOMS)[number]['id'];
 
-/** The same count the Arcade's own "Games" sign shows. */
-const GAMES = [
+/** The same count the Arcade's own "Games" sign shows, and the home page's
+    Arcade door (the archive's two older cabinets are not in it). */
+export const ARCADE_GAME_COUNT = [
   ...ARCADE_SLUGS,
   ...ESCAPE_ROOM_SLUGS,
   ...BROOM_BLADE_ARCADE_SLUGS,
@@ -76,7 +77,7 @@ export default function PlayRooms({
   glyphs?: Partial<Record<RoomId, string>>;
 }) {
   const count: Record<RoomId, number> = {
-    arcade: GAMES,
+    arcade: ARCADE_GAME_COUNT,
     videos: videos.length,
     models: models.length,
   };
