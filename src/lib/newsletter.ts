@@ -10,7 +10,9 @@ import type { NeonQueryFunction } from '@neondatabase/serverless';
 // is server-only, and anyone holding it could read the list anyway. If it
 // rotates, old links stop working and the page says to reply instead.
 
-export const SITE_URL = 'https://smartdisruptions.com';
+// The www address, because the bare domain redirects there, and a mail app's
+// one-tap Unsubscribe may not follow a redirect.
+export const SITE_URL = 'https://www.smartdisruptions.com';
 
 export function unsubscribeToken(email: string, key: string): string {
   return createHmac('sha256', key)

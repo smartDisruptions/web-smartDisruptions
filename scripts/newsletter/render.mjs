@@ -10,7 +10,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 export const ISSUES = {
   '01': {
-    subject: 'Five new things to play from Smart Disruptions',
+    subject: 'Six new things to play from Smart Disruptions',
   },
 };
 

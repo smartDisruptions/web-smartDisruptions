@@ -11,7 +11,7 @@ import {
 } from '../src/lib/newsletter.ts';
 import { ISSUES, renderIssue } from './newsletter/render.mjs';
 
-const SITE = 'https://smartdisruptions.com';
+const SITE = 'https://www.smartdisruptions.com';
 const KEY = 'postgres://test-key';
 
 // Codes: right address passes, any change fails, case doesn't matter.
@@ -56,7 +56,7 @@ for (const issue of Object.keys(ISSUES)) {
 
   const assets = [
     ...html.matchAll(
-      /(?:src="|url\()https:\/\/smartdisruptions\.com(\/email\/[^")]+)/g
+      /(?:src="|url\()https:\/\/www\.smartdisruptions\.com(\/email\/[^")]+)/g
     ),
   ].map((m) => m[1]);
   assert.ok(assets.length > 0, `issue ${issue}: no pictures found`);
