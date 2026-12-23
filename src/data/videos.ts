@@ -14,7 +14,7 @@
  *   lite.mp4      a lighter copy (about 1 Mbps) for slow connections
  *   poster.webp   1280x720, the frame on the screen before play
  *   thumb.webp     640x360, the same frame for the library and for phones
- *   captions.vtt  the lyrics, timed (music videos only)
+ *   captions.vtt  the lyrics or the narration, timed (where it has words)
  * `scripts/video-encode.sh` makes the two copies from a master, and
  * `node scripts/video-assets.mjs` makes the two stills and prints a `tint`.
  */
@@ -50,6 +50,7 @@ export type KindId = (typeof kinds)[number]['id'];
 /** The Claude model that made it. Newest model first. */
 export const makers = [
   { id: 'fable-5-2', name: 'Claude Fable 5.2', short: 'Fable 5.2' },
+  { id: 'opus-5-6', name: 'Claude Opus 5.6', short: 'Opus 5.6' },
   { id: 'opus-5-5', name: 'Claude Opus 5.5', short: 'Opus 5.5' },
 ] as const;
 export type MakerId = (typeof makers)[number]['id'];
@@ -57,6 +58,7 @@ export type MakerId = (typeof makers)[number]['id'];
 /** What it is about. `say` is how it reads inside the finder's sentence. */
 export const topics = [
   { id: 'science', label: 'Science', say: 'science' },
+  { id: 'math', label: 'Math', say: 'math' },
   { id: 'nature', label: 'Nature', say: 'nature' },
   { id: 'rhythm', label: 'Rhythm', say: 'rhythm' },
   { id: 'stories', label: 'Stories', say: 'stories' },
@@ -181,6 +183,49 @@ const OPUS_TRAILER_STEPS: VideoStep[] = [
     body: 'The music is the game’s own score and the hits are the game’s own sounds, with a few from my sound library and a few made in code. The drum or piano attacks in each song were measured so the cuts sit on them.',
   },
 ];
+
+/** How Opus 5.6's science films were made. They share one answer. */
+const OPUS56_FILM_STEPS: VideoStep[] = [
+  {
+    title: 'Opus 5.6 chose the films.',
+    body: 'I asked for short films on real science and math, each in a different style. It picked every subject and every look, then gave each film to its own agent. All the work is in git, and every commit is co-authored by Claude Opus 5.6.',
+  },
+  {
+    title: 'Code draws every frame.',
+    body: 'Each film has its own small renderer or drawing program, written for it. Where it could, the film simulates the real thing instead of animating it by hand: grains on a plate, birds in a flock, a crystal growing. It was all rendered on four ordinary processor cores, with no graphics chip.',
+  },
+  {
+    title: 'The score is code. The voice is not.',
+    body: 'Each score is written in code, on the same clock as the picture, and mixed in 5.1 surround. This page plays the stereo mix. The narrator is an ElevenLabs voice, and the captions are the narration.',
+  },
+  {
+    title: 'Every claim has a source.',
+    body: 'Each film keeps a list of what it says and where that comes from, and a second list of what was slowed down, enlarged or simplified so you can see it.',
+  },
+];
+
+/** How Fable 5.2's science films were made. They share one answer too. */
+const FABLE_FILM_STEPS: VideoStep[] = [
+  {
+    title: 'Fable 5.2 chose the films.',
+    body: 'The ask was six more, on new subjects, made in new ways. It picked every subject and every look, then gave each film to its own agent. All the work is in git, and every commit is co-authored by Claude Fable 5.2.',
+  },
+  {
+    title: 'The subject makes the picture.',
+    body: 'Each film is generated from the thing it is about. A chemical simulation is the paint, a published plate model moves the clay continents, a painted pot unrolls into a diagram, and the pulsars’ own sound draws the screen. Code draws every frame, on four ordinary processor cores.',
+  },
+  {
+    title: 'The score is code. The voice is not.',
+    body: 'Each score is written in code, on the same clock as the picture, and mixed in 5.1 surround. This page plays the stereo mix. The narrator is an ElevenLabs voice, and the captions are the narration.',
+  },
+  {
+    title: 'Every claim has a source.',
+    body: 'Each film keeps a list of what it says and where that comes from, and a second list of what was sped up, enlarged or simplified so you can see it. Spots and Stripes went back once: the first cheetah was weakly drawn, so it was redrawn and the whole film was rendered again.',
+  },
+];
+/** What a narrated science film cost: the narrator's voice and nothing else. */
+const voiceCost = (credits: number) =>
+  `About ${credits} ElevenLabs credits for the narrator’s voice. No image or video model was used.`;
 
 /** In the order the library shows them when nothing is sorted. */
 /** How Fable 5.2 made the Seal Smack trailer. */
@@ -315,6 +360,29 @@ export const videos: Video[] = [
     ],
   },
   {
+    slug: 'little-green-men',
+    kind: 'code-film',
+    title: 'Little Green Men',
+    line: 'In 1967 a graduate student found a tick in the sky every 1.337 seconds. Here 22 real pulsars play together.',
+    about:
+      'Jocelyn Bell’s pen draws the first pulsar on chart paper. Then the screen turns to green phosphor, and every glowing shape on it is drawn by the sound you are hearing. Each of the 22 stars plays at its true spin rate, from one turn every 1.337 seconds up to hundreds a second.',
+    date: '2026-12-22',
+    seconds: 87.5,
+    maker: 'fable-5-2',
+    topics: ['science', 'rhythm'],
+    dir: '/films/fable-5-2/little-green-men',
+    captions: true,
+    tint: ['#4bd260', '#d2a94b'],
+    cost: voiceCost(260),
+    facts: [
+      'Chart paper, then a phosphor screen',
+      '22 real pulsars at their true spin rates',
+      'The sound draws every shape',
+      'One beat is 1.337 seconds',
+    ],
+    steps: FABLE_FILM_STEPS,
+  },
+  {
     slug: 'speed-of-light',
     kind: 'code-film',
     title: '186,282',
@@ -330,6 +398,29 @@ export const videos: Video[] = [
     cost: FILM_COST,
     facts: film('Swiss graphic'),
     steps: OPUS_FILM_STEPS,
+  },
+  {
+    slug: 'what-sand-hears',
+    kind: 'code-film',
+    title: 'What Sand Hears',
+    line: 'Sand on a singing steel plate runs from the places that move and settles where the plate stays still.',
+    about:
+      'Every note draws its own figure. The film first works out how a real 40 cm steel plate can ring, then throws 260,000 grains onto it and lets them find the lines. Nobody places them.',
+    date: '2026-12-22',
+    seconds: 82,
+    maker: 'opus-5-6',
+    topics: ['science'],
+    dir: '/films/opus-5-6/what-sand-hears',
+    captions: true,
+    tint: ['#d29d4b', '#bacb52'],
+    cost: voiceCost(250),
+    facts: [
+      'Photoreal close-up',
+      '260,000 simulated grains of sand',
+      'The plate’s true notes, worked out first',
+      'The sound is built from the same vibrations',
+    ],
+    steps: OPUS56_FILM_STEPS,
   },
   {
     slug: 'kiru',
@@ -354,6 +445,29 @@ export const videos: Video[] = [
     steps: TRAILER_STEPS,
   },
   {
+    slug: 'spots-and-stripes',
+    kind: 'code-film',
+    title: 'Spots and Stripes',
+    line: 'One small rule from Alan Turing grows a cheetah’s spots, a zebrafish’s stripes and an angelfish that adds stripes as it grows.',
+    about:
+      'Painted live in watercolour on one sheet of paper. Every pattern is a real simulation of two chemicals, one that makes more of itself and one that holds it back, and the simulation is the paint. The narrow tail turns spots into rings without being told to.',
+    date: '2026-12-22',
+    seconds: 86,
+    maker: 'fable-5-2',
+    topics: ['science', 'math', 'nature'],
+    dir: '/films/fable-5-2/spots-and-stripes',
+    captions: true,
+    tint: ['#d2a44b', '#4b6ad2'],
+    cost: voiceCost(260),
+    facts: [
+      'Ink and watercolour',
+      'A chemical simulation is the paint',
+      'Nothing drawn by hand inside the animals',
+      'Score for cello, clarinet and prepared piano',
+    ],
+    steps: FABLE_FILM_STEPS,
+  },
+  {
     slug: 'kiru-the-lesson',
     kind: 'game-trailer',
     title: 'Kiru: The Lesson',
@@ -376,6 +490,29 @@ export const videos: Video[] = [
     steps: OPUS_TRAILER_STEPS,
   },
   {
+    slug: 'six',
+    kind: 'code-film',
+    title: 'Six',
+    line: 'One speck of dust falls through a winter cloud and grows into a six-armed jewel.',
+    about:
+      'Every flat crystal in the film was grown, not drawn: a program follows water vapour drifting, freezing and sticking, and all six arms answer the same air at once. The ice is clear. The colour comes from lamps outside the frame, as in snowflake photography.',
+    date: '2026-12-22',
+    seconds: 82,
+    maker: 'opus-5-6',
+    topics: ['science', 'nature'],
+    dir: '/films/opus-5-6/six',
+    captions: true,
+    tint: ['#435fda', '#7a4bd3'],
+    cost: voiceCost(270),
+    facts: [
+      'Clear ice under coloured lamps',
+      'Every flat crystal grown by simulation',
+      'Light bent through the ice, front and back',
+      'Six voices in the score, one for each arm',
+    ],
+    steps: OPUS56_FILM_STEPS,
+  },
+  {
     slug: 'fox-and-the-moon',
     kind: 'code-film',
     title: 'The Fox and the Moon',
@@ -391,6 +528,29 @@ export const videos: Video[] = [
     cost: FILM_COST,
     facts: film('Ink and wash'),
     steps: OPUS_FILM_STEPS,
+  },
+  {
+    slug: 'drift',
+    kind: 'code-film',
+    title: 'Drift',
+    line: 'A clay globe, a clay seafloor and a clay mountain range show how the continents move.',
+    about:
+      'Alfred Wegener said the continents drift and could not say how. The answer was stripes on the ocean floor. The globe is real data, 233 plate pieces moved by a published reconstruction, and each strip of new seafloor takes its colour from the real record of the Earth’s magnetic field flipping.',
+    date: '2026-12-22',
+    seconds: 86,
+    maker: 'fable-5-2',
+    topics: ['science'],
+    dir: '/films/fable-5-2/drift',
+    captions: true,
+    tint: ['#d2864b', '#4ba7d2'],
+    cost: voiceCost(280),
+    facts: [
+      'Stop-motion clay',
+      '233 plate pieces on a published plate model',
+      'Stripes from the real magnetic record',
+      '12 poses a second, like stop motion',
+    ],
+    steps: FABLE_FILM_STEPS,
   },
   {
     slug: 'learn-again',
@@ -487,6 +647,29 @@ export const videos: Video[] = [
     ],
   },
   {
+    slug: 'never-before',
+    kind: 'code-film',
+    title: 'Never Before',
+    line: 'Shuffle a deck of cards properly and you are almost certainly holding an order that has never existed.',
+    about:
+      'A small heist film about one number, 52 factorial. One warm lamp, green felt, smoke. The shuffles are real: each riffle is simulated card by card with the model mathematicians use, and the same landing times make the sound.',
+    date: '2026-12-22',
+    seconds: 78,
+    maker: 'opus-5-6',
+    topics: ['math'],
+    dir: '/films/opus-5-6/never-before',
+    captions: true,
+    tint: ['#d2ba4b', '#5bd24b'],
+    cost: voiceCost(280),
+    facts: [
+      '1970s heist film',
+      '52 card faces drawn in code',
+      'Every riffle simulated card by card',
+      '7,107 decks in one shot',
+    ],
+    steps: OPUS56_FILM_STEPS,
+  },
+  {
     slug: 'escapement',
     kind: 'code-film',
     title: 'Escapement',
@@ -502,6 +685,29 @@ export const videos: Video[] = [
     cost: FILM_COST,
     facts: film('Living blueprint'),
     steps: OPUS_FILM_STEPS,
+  },
+  {
+    slug: 'the-shadow-at-noon',
+    kind: 'code-film',
+    title: 'The Shadow at Noon',
+    line: 'Around 240 BC, Eratosthenes measured the whole Earth with one short shadow.',
+    about:
+      'The story is painted round a Greek pot, black figures on orange clay, turning under museum light. Then the painted band unrolls and bends into his diagram, with the geometry to scale: 7.2 degrees, one fiftieth of a circle. The pot is invented. The measurement is not.',
+    date: '2026-12-22',
+    seconds: 80,
+    maker: 'fable-5-2',
+    topics: ['science', 'math', 'stories'],
+    dir: '/films/fable-5-2/the-shadow-at-noon',
+    captions: true,
+    tint: ['#d9a444', '#bad24c'],
+    cost: voiceCost(260),
+    facts: [
+      'Greek black-figure vase',
+      'The frieze is repainted every frame',
+      'Geometry to scale: 7.2°, one fiftieth',
+      'Lyre, reed pipe and frame drum, made in code',
+    ],
+    steps: FABLE_FILM_STEPS,
   },
   {
     slug: 'tether-ball',
@@ -526,6 +732,29 @@ export const videos: Video[] = [
     steps: TRAILER_STEPS,
   },
   {
+    slug: 'one-lap',
+    kind: 'code-film',
+    title: 'One Lap',
+    line: 'Ride with one red blood cell on its trip around your body, in real time.',
+    about:
+      'Sixty seconds: out of the heart, through a capillary too narrow for it, up through the veins, past the air in a lung, and back. The cells are simulated. They tumble, push each other aside and fold up to fit. The heart beats 64 times a minute and the music counts to it.',
+    date: '2026-12-22',
+    seconds: 75,
+    maker: 'opus-5-6',
+    topics: ['science'],
+    dir: '/films/opus-5-6/one-lap',
+    captions: true,
+    tint: ['#d2654b', '#cbaa52'],
+    cost: voiceCost(260),
+    facts: [
+      'Inside living tissue',
+      'A 60-second lap, in real time',
+      'Up to about 1,500 simulated cells',
+      'Heart and score at 64 beats a minute',
+    ],
+    steps: OPUS56_FILM_STEPS,
+  },
+  {
     slug: 'tether-ball-story-mode',
     kind: 'game-trailer',
     title: 'Tether Ball: Story Mode',
@@ -548,6 +777,29 @@ export const videos: Video[] = [
     steps: OPUS_TRAILER_STEPS,
   },
   {
+    slug: 'the-dance-floor',
+    kind: 'code-film',
+    title: 'The Dance Floor',
+    line: 'In a dark hive, a bee tells her sisters where the flowers are by dancing an angle.',
+    about:
+      'A paper honeycomb unfolds into the countryside to show how they read it. The dance is computed, not posed, and the hive turning into the landscape is one scene seen by one moving camera, so the angle she dances is the same angle on the map.',
+    date: '2026-12-22',
+    seconds: 82,
+    maker: 'opus-5-6',
+    topics: ['science', 'nature'],
+    dir: '/films/opus-5-6/the-dance-floor',
+    captions: true,
+    tint: ['#c0d24b', '#7acb52'],
+    cost: voiceCost(280),
+    facts: [
+      'Cut-paper theatre',
+      '700 paper hexagons',
+      'The dance is computed, not posed',
+      'Score in 3/4 at the bee’s own tempo',
+    ],
+    steps: OPUS56_FILM_STEPS,
+  },
+  {
     slug: 'three-against-four',
     kind: 'code-film',
     title: 'Three Against Four',
@@ -565,6 +817,29 @@ export const videos: Video[] = [
     steps: OPUS_FILM_STEPS,
   },
   {
+    slug: 'four-hundred',
+    kind: 'code-film',
+    title: 'Four Hundred',
+    line: 'A thumb hides a tree, a coin hides a plate, and the Moon hides the Sun.',
+    about:
+      'Why total eclipses happen, and why they won’t always. The Sun is about 400 times wider than the Moon and about 400 times farther away. A picture book in five flat inks, where the only thing that isn’t flat is the corona.',
+    date: '2026-12-22',
+    seconds: 85,
+    maker: 'opus-5-6',
+    topics: ['science'],
+    dir: '/films/opus-5-6/four-hundred',
+    captions: true,
+    tint: ['#4b7ed2', '#6652cb'],
+    cost: voiceCost(280),
+    facts: [
+      'Mid-century picture book',
+      'Five flat inks',
+      'A corona traced along magnetic field lines',
+      'Score: a jazz waltz, written in code',
+    ],
+    steps: OPUS56_FILM_STEPS,
+  },
+  {
     slug: 'one-drop',
     kind: 'code-film',
     title: 'One Drop',
@@ -580,6 +855,29 @@ export const videos: Video[] = [
     cost: FILM_COST,
     facts: film('Darkfield microscope'),
     steps: OPUS_FILM_STEPS,
+  },
+  {
+    slug: 'seven-neighbors',
+    kind: 'code-film',
+    title: 'Seven Neighbors',
+    line: 'Twenty thousand starlings, no leader, and one rule: follow your seven nearest neighbors.',
+    about:
+      'A flight simulation of 20,000 birds in which each one steers only by the seven nearest. The falcon’s alarm passes from neighbor to neighbor the same way. Printed like a risograph, in three inks that never quite line up.',
+    date: '2026-12-22',
+    seconds: 79,
+    maker: 'opus-5-6',
+    topics: ['science', 'nature'],
+    dir: '/films/opus-5-6/seven-neighbors',
+    captions: true,
+    tint: ['#de5040', '#d6a348'],
+    cost: voiceCost(240),
+    facts: [
+      'Risograph print',
+      '20,000 simulated starlings',
+      'Three inks, printed plate by plate',
+      '84 voices that tune to their neighbors',
+    ],
+    steps: OPUS56_FILM_STEPS,
   },
   {
     slug: 'serious-slap-champion',
@@ -602,6 +900,29 @@ export const videos: Video[] = [
       '60 frames a second',
     ],
     steps: TRAILER_STEPS,
+  },
+  {
+    slug: 'the-motor-in-your-thumb',
+    kind: 'code-film',
+    title: 'The Motor in Your Thumb',
+    line: 'Wiggle your thumb, then fall into the muscle that moved it, down to the spinning machine that makes its fuel.',
+    about:
+      'The machine is ATP synthase, a real rotary motor about twenty nanometres tall. Everything in the film, the hand and the title included, is built from soft painted beads. The motor is slowed about 200 times so you can see it step.',
+    date: '2026-12-22',
+    seconds: 76.5,
+    maker: 'opus-5-6',
+    topics: ['science'],
+    dir: '/films/opus-5-6/the-motor-in-your-thumb',
+    captions: true,
+    tint: ['#4bd2c7', '#d75547'],
+    cost: voiceCost(300),
+    facts: [
+      'Molecular illustration',
+      'Up to two million beads a frame',
+      'About 7,400 motors in one mitochondrion',
+      'Slowed about 200 times',
+    ],
+    steps: OPUS56_FILM_STEPS,
   },
   {
     slug: 'serious-slap-champion-fight-night',
