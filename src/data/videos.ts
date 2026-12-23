@@ -212,7 +212,7 @@ const FABLE_FILM_STEPS: VideoStep[] = [
   },
   {
     title: 'The subject makes the picture.',
-    body: 'Each film is generated from the thing it is about. A chemical simulation is the paint, a published plate model moves the clay continents, a painted pot unrolls into a diagram, and the pulsars’ own sound draws the screen. Code draws every frame, on four ordinary processor cores.',
+    body: 'Each film is generated from the thing it is about. A chemical simulation is the paint, a published plate model moves the clay continents, a painted pot unrolls into a diagram, the pulsars’ own sound draws the screen, and a program sews a whole film stitch by stitch. Code draws every frame, on four ordinary processor cores.',
   },
   {
     title: 'The score is code. The voice is not.',
@@ -967,6 +967,29 @@ export const videos: Video[] = [
       '60 frames a second',
     ],
     steps: SEAL_TRAILER_STEPS,
+  },
+  {
+    slug: 'handed-down',
+    kind: 'code-film',
+    title: 'Handed Down',
+    line: 'Monarch butterflies fly back to a forest in Mexico that none of them has ever seen.',
+    about:
+      'It takes three or four short-lived generations to fly north, and then a single long-lived one flies the whole way back. Told entirely in embroidery: a program lays about 56,000 stitches one at a time, and unpicks the generations that die. At the end 2,943 stitched butterflies lift off the cloth.',
+    date: '2026-12-22',
+    seconds: 86,
+    maker: 'fable-5-2',
+    topics: ['science', 'nature'],
+    dir: '/films/fable-5-2/handed-down',
+    captions: true,
+    tint: ['#d29e4b', '#4b5fd2'],
+    cost: 'About 300 ElevenLabs credits for the narrator’s voice and the sewing sounds. No image or video model was used.',
+    facts: [
+      'Embroidery on linen',
+      'About 56,000 stitches, laid one at a time',
+      'Every stitch a thread with its own shadow',
+      'Sewing sounds from ElevenLabs',
+    ],
+    steps: FABLE_FILM_STEPS,
   },
   {
     slug: 'rose-window',
