@@ -6,9 +6,11 @@ import { flushSync } from 'react-dom';
 const DIR = '/videos/not-yet';
 
 /**
- * The lighter copy (720p, about 1 Mbps) for a small screen or a slow or
- * data-saving connection, the full one for everything else. Safari reports no
- * connection, so there the screen's size decides.
+ * Three copies. film.mp4 is the full one (1080p, about 7 Mbps). phone.mp4 is
+ * 720p at about 2.3 Mbps, for a small screen or a middling connection: sharp on
+ * a phone, and it holds up when the games move fast. lite.mp4 (about 1 Mbps)
+ * goes blocky there, so it is only for a data saver or a truly slow line.
+ * Safari reports no connection, so there the screen's size decides.
  */
 function source() {
   const net = (
@@ -20,13 +22,11 @@ function source() {
       };
     }
   ).connection;
-  const slow =
-    !!net &&
-    (!!net.saveData ||
-      (!!net.effectiveType && net.effectiveType !== '4g') ||
-      (net.downlink ?? 10) < 5);
+  if (net?.saveData || (net?.effectiveType ?? '4g') !== '4g')
+    return `${DIR}/lite.mp4`;
+  const middling = (net?.downlink ?? 10) < 8;
   const small = window.matchMedia('(max-width: 47.99rem)').matches;
-  return `${DIR}/${slow || small ? 'lite.mp4' : 'film.mp4'}`;
+  return `${DIR}/${middling || small ? 'phone.mp4' : 'film.mp4'}`;
 }
 
 /**
@@ -54,6 +54,16 @@ export default function HomeFilm() {
     el.play().catch(() => {});
   }
 
+  /** That copy failed: carry on from the same moment in the lightest one. */
+  function lighter() {
+    const el = video.current;
+    if (!el?.src || el.src.endsWith('lite.mp4')) return;
+    const at = el.currentTime;
+    el.src = `${DIR}/lite.mp4`;
+    el.currentTime = at;
+    el.play().catch(() => {});
+  }
+
   return (
     <section
       aria-labelledby="hm-film"
@@ -77,7 +87,15 @@ export default function HomeFilm() {
           height={720}
           tabIndex={started ? 0 : -1}
           aria-label="Not Yet, a video about how a game gets made, 1 minute 19 seconds"
-        />
+          onError={lighter}
+        >
+          <track
+            kind="captions"
+            src={`${DIR}/captions.vtt`}
+            srcLang="en"
+            label="English"
+          />
+        </video>
         {!started && (
           <button type="button" className="hm-film-start" onClick={play}>
             {/* eslint-disable-next-line @next/next/no-img-element -- a sized
@@ -85,7 +103,7 @@ export default function HomeFilm() {
             <img
               src={`${DIR}/thumb.webp`}
               srcSet={`${DIR}/thumb.webp 640w, ${DIR}/poster.webp 1280w`}
-              sizes="(min-width: 72rem) 69rem, (min-width: 40rem) 100vw, 60vw"
+              sizes="(min-width: 72rem) 69rem, 100vw"
               width={1280}
               height={720}
               alt=""
