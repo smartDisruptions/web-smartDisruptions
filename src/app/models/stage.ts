@@ -17,7 +17,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { gleam, Pace, softRoom } from './pace';
 
 /** How the model is drawn. */
 export type Look =
@@ -120,6 +120,11 @@ export class Stage {
   /** The body's own materials as they load, for turning the surface off. */
   private surfaces = new Map<THREE.MeshPhysicalMaterial, Surface>();
   private string: THREE.Mesh | null = null;
+
+  private key: THREE.DirectionalLight;
+  private pace: Pace;
+  /** The hips and how high they stand, to notice a jump. */
+  private hips: { bone: THREE.Object3D; y: number } | null = null;
   private box = new THREE.Box3();
   private points: Partial<Record<FocusName, THREE.Vector3>> = {};
   private handBone: THREE.Object3D | null = null;
@@ -197,19 +202,17 @@ export class Stage {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-    // A soft room to reflect, made in code: no picture to download.
-    const pmrem = new THREE.PMREMGenerator(this.renderer);
-    this.scene.environment = pmrem.fromScene(
-      new RoomEnvironment(),
-      0.04
-    ).texture;
+    this.pace = new Pace(this.renderer);
+    this.scene.environment = softRoom(this.renderer);
     this.scene.environmentIntensity = 0.45;
-    pmrem.dispose();
+    // A phone can take the graphics back while the page is in the background.
+    // three.js puts the models back by itself, but not the room they reflect.
+    canvas.addEventListener('webglcontextrestored', this.relight);
 
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8d8676, 1.15));
-    const key = new THREE.DirectionalLight(0xfff1dc, 2.6);
+    const key = (this.key = new THREE.DirectionalLight(0xfff1dc, 2.6));
     key.position.set(2.6, 5.2, 3.6);
-    key.castShadow = true;
+    key.castShadow = this.pace.level.shadows;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.near = 0.5;
     key.shadow.camera.far = 14;
@@ -330,10 +333,8 @@ export class Stage {
         if (std.map && !isWorn(std)) this.firstMap ??= std.map;
         // Polished metal has no colour of its own, only what it reflects, and
         // the room is kept dim. Give it a brighter one, as the game does.
-        if (opts.gleam && std.metalnessMap) {
-          std.envMap = this.scene.environment;
-          std.envMapIntensity = opts.gleam;
-        }
+        if (opts.gleam && std.metalnessMap)
+          gleam(std, this.scene.environment, opts.gleam);
       }
     });
 
@@ -365,6 +366,11 @@ export class Stage {
       this.bones.find((b) => b.name.endsWith(name)) ?? null;
     this.headBone = bone('Head');
     this.handBone = bone('RightHand');
+    const hips = bone('Hips');
+    this.hips = hips && {
+      bone: hips,
+      y: hips.getWorldPosition(new THREE.Vector3()).y,
+    };
     const c = this.box.getCenter(new THREE.Vector3());
     const h = this.box.max.y - this.box.min.y;
     this.points = {
@@ -470,6 +476,8 @@ export class Stage {
     this.bones = [];
     this.points = {};
     this.headBone = this.handBone = null;
+    this.hips = null;
+    this.pace.rest();
   }
 
   // ── How it is drawn ─────────────────────────────────────────────────────
@@ -912,6 +920,7 @@ export class Stage {
   private frame = (now: number) => {
     this.raf = 0;
     const dt = this.clock ? Math.min((now - this.clock) / 1000, 0.1) : 0;
+    if (this.clock && this.pace.tick(now - this.clock)) this.ease();
     this.clock = now;
     let busy = false;
 
@@ -953,7 +962,12 @@ export class Stage {
       this.scene.updateMatrixWorld();
       this.drawBones();
     }
+    // Rise with a jump, so it doesn't leave the top of the picture. Only for
+    // the drawing: where the reader put the camera is left alone.
+    const rise = this.rise();
+    this.camera.position.y += rise;
     this.renderer.render(this.scene, this.camera);
+    this.camera.position.y -= rise;
     this.hooks.onView?.({
       height: this.camera.position.y,
       focusY: this.controls.target.y,
@@ -962,6 +976,28 @@ export class Stage {
     });
     if (busy) this.invalidate();
     else this.clock = 0;
+  };
+
+  private rise() {
+    if (!this.hips || !this.action) return 0;
+    const y = this.hips.bone.getWorldPosition(this.v1).y;
+    return Math.max(0, y - this.hips.y - 0.3);
+  }
+
+  /** This device is struggling: draw fewer pixels, then drop the shadows. */
+  private ease() {
+    this.key.castShadow = this.pace.level.shadows;
+    this.measure();
+  }
+
+  private relight = () => {
+    this.scene.environment?.dispose();
+    const room = (this.scene.environment = softRoom(this.renderer));
+    for (const mat of [...this.paintMaterials(), ...this.ghosts]) {
+      const std = mat as THREE.MeshStandardMaterial;
+      if (std.envMap) std.envMap = room;
+    }
+    this.invalidate();
   };
 
   private measure() {
@@ -974,7 +1010,7 @@ export class Stage {
       2,
       Math.sqrt(2.4e6 / (w * h))
     );
-    this.renderer.setPixelRatio(dpr);
+    this.renderer.setPixelRatio(dpr * this.pace.level.scale);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
@@ -1004,6 +1040,7 @@ export class Stage {
     this.watch.disconnect();
     document.removeEventListener('visibilitychange', this.wake);
     this.canvas.removeEventListener('dblclick', this.pick);
+    this.canvas.removeEventListener('webglcontextrestored', this.relight);
     this.controls.dispose();
     this.clear();
     this.clay.dispose();
