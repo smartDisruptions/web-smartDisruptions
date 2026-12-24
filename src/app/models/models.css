@@ -434,7 +434,13 @@
   opacity: 0.55;
   filter: saturate(0.6);
 }
+.md-wait-note button {
+  pointer-events: auto;
+}
 .md-wait-note {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: center;
   max-width: 22rem;
   font-family: var(--font-sans);
   font-size: 0.85rem;

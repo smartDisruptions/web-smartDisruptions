@@ -67,7 +67,7 @@ function caption(step: Step, m: Model3D): string {
     case 'shape':
       return `Under the paint is a hollow shell made of ${tris} flat triangles. Nothing on it is truly curved: small triangles only look curved from a distance. More triangles make a smoother shape, and more work for the computer.`;
     case 'paint':
-      return `The colour is one flat picture, ${num.format(m.paint)} pixels square, wrapped around the shell like the label on a tin. That is the picture in the corner. It looks scrambled because the shell was cut into small patches so it could lie flat.${m.skins ? ' Swap the picture and the same shape becomes a different character.' : ''}`;
+      return `The colour is one flat picture, ${num.format(m.paint)} pixels square, wrapped around the shell like the label on a tin. That is the picture in the corner. It looks scrambled because the shell was cut into small patches so it could lie flat.${m.skins ? ' Swap the picture and the same shape becomes a different character.' : ''}${m.surface ? ' Two more pictures, laid out the same way, say where it is bumpy and where it shines. Press “Colour only” to see it without them.' : ''}`;
     case 'bones':
       return m.bones
         ? `Inside is a skeleton of ${m.bones} bones. Nobody moves ${tris} triangles by hand. Each patch of the shell is tied to the bones nearest it, and follows them.`
@@ -93,11 +93,13 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
   const [info, setInfo] = useState<StageInfo | null>(null);
   const [ready, setReady] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
+  const [tries, setTries] = useState(0);
   const [failed, setFailed] = useState<'webgl' | 'file' | null>(null);
   const [clip, setClip] = useState('idle');
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [skin, setSkin] = useState(0);
+  const [surface, setSurface] = useState(true);
   const [spin, setSpin] = useState(false);
   const [focus, setFocus] = useState<FocusName | null>('whole');
   const [broken, setBroken] = useState(0);
@@ -140,21 +142,34 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
       try {
         const { Stage } = await import('./stage');
         if (dead || !canvas.current) return;
-        const set = (el: HTMLInputElement | null, v: number) => {
-          if (el && document.activeElement !== el) el.value = String(v);
+        // `say` is what a screen reader reads out in place of the bare number.
+        const set = (el: HTMLInputElement | null, v: number, say: string) => {
+          if (!el) return;
+          if (document.activeElement !== el) el.value = String(v);
+          if (el.getAttribute('aria-valuetext') !== say)
+            el.setAttribute('aria-valuetext', say);
+        };
+        const share = (el: HTMLInputElement | null, v: number) => {
+          const low = Number(el?.min ?? 0);
+          const part = (v - low) / (Number(el?.max ?? 1) - low || 1);
+          return `${Math.round(Math.min(1, Math.max(0, part)) * 100)} percent`;
         };
         made = new Stage(canvas.current, {
           onView: (v) => {
-            set(turnIn.current, v.turn);
-            set(heightIn.current, v.height);
-            set(focusIn.current, v.focusY);
-            set(zoomIn.current, -v.distance);
+            const zoom = -v.distance;
+            set(turnIn.current, v.turn, `${Math.round(v.turn)} degrees`);
+            set(heightIn.current, v.height, share(heightIn.current, v.height));
+            set(focusIn.current, v.focusY, share(focusIn.current, v.focusY));
+            set(zoomIn.current, zoom, share(zoomIn.current, zoom));
           },
           onTime: (t, d) => {
             if (timeIn.current) {
               timeIn.current.max = String(d);
-              if (document.activeElement !== timeIn.current)
-                timeIn.current.value = String(t);
+              set(
+                timeIn.current,
+                t,
+                `${t.toFixed(1)} of ${d.toFixed(1)} seconds`
+              );
             }
             if (timeOut.current)
               timeOut.current.textContent = `${t.toFixed(1)} of ${d.toFixed(1)} s`;
@@ -221,6 +236,7 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
     setProgress(0);
     setInfo(null);
     setSkin(0);
+    setSurface(true);
     setBroken(0);
     setFocus('whole');
     setFailed((f) => (f === 'file' ? null : f));
@@ -229,6 +245,8 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
       url: modelFile(model, `${model.slug}.glb`),
       bytes: model.kb * 1024,
       float: model.float,
+      gleam: model.gleam,
+      string: model.string,
       onProgress: (p) => !dead && setProgress(p),
     })
       .then((got) => {
@@ -248,7 +266,7 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
     return () => {
       dead = true;
     };
-  }, [model, engine]);
+  }, [model, engine, tries]);
 
   // ── Keep the stage in step with the controls ────────────────────────────
   useEffect(() => {
@@ -284,6 +302,11 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
     // drawSheet reads refs only
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [skin, loaded, model]);
+
+  useEffect(() => {
+    if (!loaded || !model.surface) return;
+    stage.current?.setSurface(surface || step !== 'paint');
+  }, [surface, step, loaded, model]);
 
   useEffect(() => {
     if (!loaded || !model.shards) return;
@@ -412,7 +435,12 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
                       className="md-tile"
                       aria-pressed={m.slug === model.slug}
                       data-slug={m.slug}
-                      onClick={() => choose(m.slug)}
+                      onClick={() => {
+                        // Picking the one that failed asks for it again.
+                        if (failed === 'file' && m.slug === model.slug)
+                          setTries((n) => n + 1);
+                        choose(m.slug);
+                      }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -458,11 +486,22 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={thumb} alt="" width={280} height={280} />
               {failed ? (
-                <p className="md-wait-note">
-                  {failed === 'webgl'
-                    ? 'This browser could not start the 3D view. The picture, the drawing and the notes are all still here.'
-                    : 'That model did not load. Pick it again to retry.'}
-                </p>
+                <div className="md-wait-note" role="alert">
+                  {failed === 'webgl' ? (
+                    'This browser could not start the 3D view. The picture, the drawing and the notes are all still here.'
+                  ) : (
+                    <>
+                      That model did not load.
+                      <button
+                        type="button"
+                        className="md-chip"
+                        onClick={() => setTries((n) => n + 1)}
+                      >
+                        Try again
+                      </button>
+                    </>
+                  )}
+                </div>
               ) : (
                 <div
                   className="md-bar"
@@ -571,6 +610,26 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
                 ))}
               </div>
             ) : null}
+            {step === 'paint' && model.surface ? (
+              <div className="md-chips" role="group" aria-label="Surface">
+                <button
+                  type="button"
+                  className="md-chip"
+                  aria-pressed={surface}
+                  onClick={() => setSurface(true)}
+                >
+                  Bumps and shine
+                </button>
+                <button
+                  type="button"
+                  className="md-chip"
+                  aria-pressed={!surface}
+                  onClick={() => setSurface(false)}
+                >
+                  Colour only
+                </button>
+              </div>
+            ) : null}
             {step === 'break' && model.shards ? (
               <label className="md-slide">
                 <span>Whole</span>
@@ -640,7 +699,9 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
                   defaultValue={0}
                   aria-label="Scrub through the move"
                   onPointerDown={() => setPlaying(false)}
-                  onKeyDown={() => setPlaying(false)}
+                  onKeyDown={(e) => {
+                    if (e.key !== 'Tab' && e.key !== 'Shift') setPlaying(false);
+                  }}
                   onInput={(e) =>
                     stage.current?.seek(Number(e.currentTarget.value))
                   }

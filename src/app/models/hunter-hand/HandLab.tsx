@@ -46,6 +46,13 @@ const WRIST = [
   { name: 'Roll', min: -80, max: 80 },
 ];
 
+/** How far each finger is closed when the page opens, thumb first. */
+const REST = [0.15, 0.2, 0.25, 0.3, 0.3];
+
+/** What a screen reader reads out for a slider, in place of a bare number. */
+const sayValue = (el: HTMLInputElement | null, say: string) =>
+  el?.setAttribute('aria-valuetext', say);
+
 export default function HandLab({ perch }: { perch?: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -54,11 +61,12 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
   const curlIn = useRef<(HTMLInputElement | null)[]>([]);
   const spreadIn = useRef<HTMLInputElement>(null);
   const wristIn = useRef<(HTMLInputElement | null)[]>([]);
-  const curl = useRef([0.15, 0.2, 0.25, 0.3, 0.3]);
+  const curl = useRef(REST);
   const wrist = useRef([0, 0, 0]);
 
   const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<'webgl' | 'file' | null>(null);
+  const [tries, setTries] = useState(0);
   const [progress, setProgress] = useState(0);
   const [touched, setTouched] = useState(false);
   const [stuck, setStuck] = useState(false);
@@ -74,6 +82,7 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
     w.forEach((v, i) => {
       const el = wristIn.current[i];
       if (el) el.value = String(v);
+      sayValue(el, `${Math.round(v)} degrees`);
     });
   };
   const writeCurl = (c: number[]) => {
@@ -81,7 +90,12 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
     c.forEach((v, i) => {
       const el = curlIn.current[i];
       if (el) el.value = String(v);
+      sayValue(el, `${Math.round(v * 100)} percent closed`);
     });
+  };
+  const writeSpread = (deg: number) => {
+    if (spreadIn.current) spreadIn.current.value = String(deg);
+    sayValue(spreadIn.current, `${deg} degrees`);
   };
 
   const showSign = useCallback((id: string) => {
@@ -91,7 +105,7 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
     if (!got) return;
     writeCurl(got.curl);
     writeWrist(got.wrist);
-    if (spreadIn.current) spreadIn.current.value = String(got.spread);
+    writeSpread(got.spread);
   }, []);
 
   const showHold = useCallback(
@@ -114,6 +128,8 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
   useEffect(() => {
     let dead = false;
     let made: HandStage | null = null;
+    setFailed(null);
+    setProgress(0);
     const start = async () => {
       try {
         const { HandStage } = await import('./hand-stage');
@@ -148,7 +164,7 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
         else made.playRipple();
       } catch (e) {
         console.error(e);
-        if (!dead) setFailed(true);
+        if (!dead) setFailed(made ? 'file' : 'webgl');
       }
     };
     // After the first paint, so the words never wait for it.
@@ -159,7 +175,7 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
       made?.dispose();
       stage.current = null;
     };
-  }, [showHold, showSign]);
+  }, [showHold, showSign, tries]);
 
   useEffect(() => stage.current?.setLook(look), [look, ready]);
   useEffect(() => stage.current?.setSpin(spin), [spin, ready]);
@@ -228,7 +244,7 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
 
   const bendAll = () => {
     const c = curlIn.current.map((el) => Number(el?.value ?? 0));
-    curl.current = c;
+    writeCurl(c);
     stage.current?.setCurl(c);
     setSign(null);
     setHold(null);
@@ -236,7 +252,7 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
   };
   const turnWrist = () => {
     const w = wristIn.current.map((el) => Number(el?.value ?? 0));
-    wrist.current = w;
+    writeWrist(w);
     stage.current?.setWrist(w);
     setTour(false);
   };
@@ -276,10 +292,22 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={POSTER} alt="" width={800} height={800} />
               {failed ? (
-                <p className="md-wait-note">
-                  This browser could not start the 3D view. The drawings and the
-                  story below are all still here.
-                </p>
+                <div className="md-wait-note" role="alert">
+                  {failed === 'webgl' ? (
+                    'This browser could not start the 3D view. The drawings and the story below are all still here.'
+                  ) : (
+                    <>
+                      The hand did not load.
+                      <button
+                        type="button"
+                        className="md-chip"
+                        onClick={() => setTries((n) => n + 1)}
+                      >
+                        Try again
+                      </button>
+                    </>
+                  )}
+                </div>
               ) : (
                 <div
                   className="md-bar"
@@ -466,7 +494,8 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
                     min={0}
                     max={1}
                     step={0.01}
-                    defaultValue={[0.15, 0.2, 0.25, 0.3, 0.3][i]}
+                    defaultValue={REST[i]}
+                    aria-valuetext={`${Math.round(REST[i] * 100)} percent closed`}
                     onInput={bendAll}
                   />
                 </label>
@@ -480,9 +509,11 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
                   max={16}
                   step={0.5}
                   defaultValue={0}
+                  aria-valuetext="0 degrees"
                   onInput={(e) => {
                     const deg = Number(e.currentTarget.value);
                     bendAll();
+                    writeSpread(deg);
                     stage.current?.setSpread(deg);
                   }}
                 />
@@ -502,6 +533,7 @@ export default function HandLab({ perch }: { perch?: ReactNode }) {
                     max={w.max}
                     step={1}
                     defaultValue={0}
+                    aria-valuetext="0 degrees"
                     onInput={turnWrist}
                   />
                 </label>

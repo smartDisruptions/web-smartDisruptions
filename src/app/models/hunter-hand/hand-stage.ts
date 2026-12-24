@@ -22,9 +22,9 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { clone as cloneRig } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { gleam, Pace, softRoom } from '../pace';
 import raw from './hand-data.json';
 import { DIGITS, type Digit, type HandLook, type HoldId } from './hand-words';
 
@@ -320,6 +320,7 @@ export class HandStage {
   private theme: MutationObserver;
   private resize: ResizeObserver;
   private watch: IntersectionObserver;
+  private pace: Pace;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -339,20 +340,17 @@ export class HandStage {
     r.toneMappingExposure = 1.05;
     r.shadowMap.enabled = true;
     r.shadowMap.type = THREE.PCFSoftShadowMap;
-    const pmrem = new THREE.PMREMGenerator(r);
-    this.scene.environment = pmrem.fromScene(
-      new RoomEnvironment(),
-      0.04
-    ).texture;
+    this.pace = new Pace(r);
+    this.scene.environment = softRoom(r);
+    canvas.addEventListener('webglcontextrestored', this.relight);
     this.scene.environmentIntensity = 0.5;
-    pmrem.dispose();
 
     // The lights walk round with the camera, so whichever side of the hand is
     // turned to the reader is the lit one.
     this.lights.add(new THREE.HemisphereLight(0xffffff, 0x8d8676, 0.9));
     const key = (this.key = new THREE.DirectionalLight(0xfff1dc, 2.7));
     key.position.set(-1.1, 1.7, 1.5);
-    key.castShadow = true;
+    key.castShadow = this.pace.level.shadows;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.near = 0.5;
     key.shadow.camera.far = 5;
@@ -521,7 +519,15 @@ export class HandStage {
         .then(({ scene }) => {
           scene.traverse((o) => {
             const m = o as THREE.Mesh;
-            if (m.isMesh) m.castShadow = m.receiveShadow = true;
+            if (!m.isMesh) return;
+            m.castShadow = m.receiveShadow = true;
+            // Steel shows only what it reflects: a brighter room for the blade.
+            if (name === 'katana')
+              gleam(
+                m.material as THREE.MeshStandardMaterial,
+                this.scene.environment,
+                1.7
+              );
           });
           return scene;
         });
@@ -1190,6 +1196,10 @@ export class HandStage {
   private frame = (now: number) => {
     this.raf = 0;
     const dt = this.clock ? Math.min((now - this.clock) / 1000, 0.05) : 1 / 60;
+    if (this.clock && this.pace.tick(now - this.clock)) {
+      this.key.castShadow = this.pace.level.shadows;
+      this.measure();
+    }
     this.clock = now;
     let busy = this.controls.autoRotate;
     if (this.right && this.other) {
@@ -1227,6 +1237,17 @@ export class HandStage {
     else this.clock = 0;
   };
 
+  /** The graphics were taken back and returned: rebuild the room's light. */
+  private relight = () => {
+    this.scene.environment?.dispose();
+    const room = (this.scene.environment = softRoom(this.renderer));
+    this.scene.traverse((o) => {
+      const mat = (o as THREE.Mesh).material as THREE.MeshStandardMaterial;
+      if (mat?.envMap) mat.envMap = room;
+    });
+    this.invalidate();
+  };
+
   private measure() {
     const w = this.canvas.clientWidth;
     const h = this.canvas.clientHeight;
@@ -1236,7 +1257,7 @@ export class HandStage {
       2,
       Math.sqrt(2.4e6 / (w * h))
     );
-    this.renderer.setPixelRatio(dpr);
+    this.renderer.setPixelRatio(dpr * this.pace.level.scale);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
@@ -1266,6 +1287,7 @@ export class HandStage {
     c.removeEventListener('pointerup', this.up, true);
     c.removeEventListener('pointercancel', this.up, true);
     c.removeEventListener('pointerleave', this.leave);
+    c.removeEventListener('webglcontextrestored', this.relight);
     this.controls.dispose();
     this.scene.traverse((o) => {
       const m = o as THREE.Mesh;
