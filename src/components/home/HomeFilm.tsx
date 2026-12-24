@@ -69,14 +69,9 @@ export default function HomeFilm() {
       aria-labelledby="hm-film"
       className="mx-auto max-w-6xl px-5 pt-14 sm:px-6 sm:pt-20"
     >
-      <p className="sd-kicker">How it gets made</p>
-      <h2 id="hm-film" className="font-display mt-3 text-4xl sm:text-5xl">
-        It starts with one sentence.
+      <h2 id="hm-film" className="sd-kicker">
+        How we build digital products and experiences
       </h2>
-      <p className="font-read mt-4 max-w-2xl text-[1.08rem] leading-relaxed text-text-secondary">
-        The agents build it. I keep saying &ldquo;Not yet&rdquo; until it&apos;s
-        right.
-      </p>
       <div className="hm-film sd-print">
         <video
           ref={video}

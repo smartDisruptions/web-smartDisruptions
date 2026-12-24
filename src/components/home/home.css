@@ -33,7 +33,7 @@
    nothing below it moves. The screen is night in both themes: it holds a
    film. The play button is the primary-button vermilion, as on /videos. */
 .hm-film {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   aspect-ratio: 16 / 9;
   background: #05060c;
 }
