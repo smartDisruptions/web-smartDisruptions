@@ -110,6 +110,13 @@ export function GET() {
       x: '3d model models animation animations character rig skeleton bones mesh triangles texture paint viewer turntable rotate lantern district oni kappa tengu yokai keeper bow katana shotgun godot blender tripo mixamo how it was made',
     },
     {
+      t: 'The Hunter’s Hand',
+      u: '/models/hunter-hand',
+      k: 'Page',
+      d: 'A 3D hand you can bend, finger by finger, and how it was built',
+      x: '3d hand fingers thumb wrist glove rig bones signs grip sword bow katana lantern district hunter interactive model',
+    },
+    {
       t: 'About Smart Disruptions',
       u: '/about',
       k: 'Page',

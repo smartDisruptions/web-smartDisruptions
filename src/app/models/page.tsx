@@ -153,6 +153,28 @@ export default function ModelsPage() {
 
         <Viewer perch={<Kiru pose="sit" />} />
 
+        <Link href="/models/hunter-hand" className="md-door">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/models/hunter-hand/make/grip.webp"
+            alt=""
+            width={900}
+            height={720}
+            loading="lazy"
+            decoding="async"
+          />
+          <span>
+            <strong className="font-display">The hunter’s hand</strong>
+            <span className="font-read">
+              The newest one, on a page of its own. Bend its fingers, hand it a
+              sword, and see the notes it took to get right.
+            </span>
+            <em>
+              Go and bend a finger <span aria-hidden="true">→</span>
+            </em>
+          </span>
+        </Link>
+
         <section className="md-section" aria-labelledby="md-how">
           <h2 id="md-how" className="md-h2 font-display sd-brush-under">
             How these were made
