@@ -30,16 +30,14 @@ function source() {
 }
 
 /**
- * Not Yet, right under the hero (Josh, December 2026). The hero says "I run a
- * team of AI agents. Here's what we built."; this shows how: one typed
- * sentence, the agents build it, and it isn't done until he stops saying
- * "Not yet."
+ * Not Yet, between the splash and what you get (Josh, December 2026). The page
+ * says "I build with Claude"; this shows how: one typed sentence, the agents
+ * build it, and it isn't done until he stops saying "Not yet."
  *
- * It never plays on its own. The film needs its sound, and the reel and the
- * receipts marquee both came off this page for noise. Until someone presses
- * play the page fetches one still and no video.
+ * It never plays on its own: the film needs its sound, and this page is calm.
+ * Until someone presses play the page fetches one still and no video.
  */
-export default function HomeFilm() {
+export default function LearnFilm() {
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
 
@@ -65,14 +63,11 @@ export default function HomeFilm() {
   }
 
   return (
-    <section
-      aria-labelledby="hm-film"
-      className="mx-auto max-w-6xl px-5 pt-14 sm:px-6 sm:pt-20"
-    >
-      <h2 id="hm-film" className="sd-kicker">
+    <section aria-labelledby="ln-film" className="ln-watch">
+      <h2 id="ln-film" className="sd-kicker">
         How we build digital products and experiences
       </h2>
-      <div className="hm-film sd-print">
+      <div className="ln-film sd-print">
         <video
           ref={video}
           controls
@@ -92,24 +87,24 @@ export default function HomeFilm() {
           />
         </video>
         {!started && (
-          <button type="button" className="hm-film-start" onClick={play}>
+          <button type="button" className="ln-film-start" onClick={play}>
             {/* eslint-disable-next-line @next/next/no-img-element -- a sized
               WebP pair; next/image would add a request hop for nothing. */}
             <img
               src={`${DIR}/thumb.webp`}
               srcSet={`${DIR}/thumb.webp 640w, ${DIR}/poster.webp 1280w`}
-              sizes="(min-width: 72rem) 69rem, 100vw"
+              sizes="(min-width: 60rem) 58rem, 100vw"
               width={1280}
               height={720}
               alt=""
               loading="lazy"
               decoding="async"
             />
-            <span className="hm-film-label">
-              <span className="hm-film-play" aria-hidden="true" />
+            <span className="ln-film-label">
+              <span className="ln-film-play" aria-hidden="true" />
               <span>
                 Watch the video
-                <span className="hm-film-time">1 min 19 s, with sound</span>
+                <span className="ln-film-time">1 min 19 s, with sound</span>
               </span>
             </span>
           </button>
