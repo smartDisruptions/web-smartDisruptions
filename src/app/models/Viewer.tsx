@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import Link from 'next/link';
 import {
   kindNames,
   modelBySlug,
@@ -374,6 +375,29 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
           </svg>
         </button>
         <nav className="md-shelf" aria-label="Pick a model" ref={shelf}>
+          {/* The hunter's hand has a page of its own: bending fingers, signs
+              and grips are more than this stage does. So it is a link, first
+              on the shelf, and wider than a tile so it doesn't read as one
+              more thing to put on the stage. */}
+          <div className="md-group">
+            <h2 className="md-group-name">New</h2>
+            <Link href="/models/hunter-hand" className="md-tile md-tile-page">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/models/hunter-hand/thumb.webp"
+                alt=""
+                width={280}
+                height={280}
+                decoding="async"
+              />
+              <span>
+                <b>The hunter’s hand</b>
+                <em>
+                  Bend its fingers <i aria-hidden="true">→</i>
+                </em>
+              </span>
+            </Link>
+          </div>
           {groups.map(({ kind, list }) => (
             <div className="md-group" key={kind}>
               <h2 className="md-group-name">
@@ -775,6 +799,14 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
             <b>What it cost</b>
             {model.cost}
           </p>
+          {model.next ? (
+            <Link href={model.next.href} className="md-next">
+              {model.next.line}
+              <em>
+                {model.next.go} <span aria-hidden="true">→</span>
+              </em>
+            </Link>
+          ) : null}
         </div>
 
         <div className="md-card-b">

@@ -60,6 +60,8 @@ export type Model3D = {
   shards?: { file: string; pieces: number; inner: string };
   /** Hangs in the air instead of standing on the floor. */
   float?: boolean;
+  /** A later version of this one, with a page of its own. */
+  next?: { href: string; line: string; go: string };
 };
 
 export type ModelSet = {
@@ -411,6 +413,11 @@ export const models: Model3D[] = [
     drawing:
       'A gloved left arm in red and gold armour, its fist closed around a plain green bar.',
     float: true,
+    next: {
+      href: '/models/hunter-hand',
+      line: 'This fist never opens. The hand that came after it does.',
+      go: 'Bend its fingers',
+    },
   },
 
   // ── Props ───────────────────────────────────────────────────────────────

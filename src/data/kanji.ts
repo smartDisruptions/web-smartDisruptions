@@ -188,6 +188,12 @@ export const KANJI: KanjiEntry[] = [
     ],
   },
   {
+    char: '手',
+    reading: 'te · shu',
+    meaning: 'hand',
+    places: [p('The Hunter’s Hand, behind the title', '/models/hunter-hand')],
+  },
+  {
     char: '形',
     reading: 'katachi · kei',
     meaning: 'shape, form',

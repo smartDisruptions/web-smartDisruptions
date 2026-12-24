@@ -238,6 +238,42 @@
 .md-tile:active {
   scale: 0.96;
 }
+/* The one on the shelf that opens a page instead of taking the stage. */
+.md-tile-page {
+  grid-template: 1fr / auto 1fr;
+  align-items: center;
+  justify-items: start;
+  gap: 0.6rem;
+  width: 12.4rem;
+  /* As tall as the tiles beside it: picture, gap, two lines, padding. */
+  min-height: calc(3.9rem + 0.3rem + 0.68rem * 2.3 + 0.85rem + 2px);
+  padding-right: 0.7rem;
+  border-color: color-mix(in srgb, var(--sd-accent) 45%, var(--sd-border));
+  text-align: left;
+}
+.md-tile-page img {
+  width: 3.1rem;
+  height: 5.2rem;
+  object-fit: cover;
+}
+.md-tile-page span {
+  display: grid;
+  gap: 0.4rem;
+  min-height: 0;
+}
+.md-tile-page b {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--sd-text-primary);
+}
+.md-tile-page em {
+  font-size: 0.74rem;
+  font-style: normal;
+  color: var(--sd-accent);
+}
+.md-tile-page i {
+  font-style: normal;
+}
 .md-tile[aria-pressed='true'] {
   border-color: var(--sd-pen);
   background: color-mix(in srgb, var(--sd-pen) 9%, var(--sd-surface));
@@ -1130,5 +1166,83 @@
   .md-bar span,
   .md-stage {
     transition: none;
+  }
+}
+
+/* ── The door to a model with a page of its own (/models/hunter-hand) ───── */
+/* Under a model that a later one replaced: the way to that one. */
+.md-next {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 1.1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--sd-accent) 45%, var(--sd-border));
+  border-radius: var(--radius-xl);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--sd-text-primary);
+}
+.md-next:hover {
+  border-color: var(--sd-accent);
+}
+.md-next em {
+  font-style: normal;
+  font-weight: 650;
+  color: var(--sd-accent);
+}
+.md-door {
+  display: grid;
+  gap: 0.5rem 2rem;
+  align-items: center;
+  margin-top: clamp(2.5rem, 7vw, 4rem);
+  border: 1px solid var(--sd-border);
+  border-radius: var(--radius-xl);
+  background: var(--sd-surface);
+  overflow: hidden;
+  transition:
+    border-color 0.2s,
+    transform 0.12s;
+}
+.md-door:hover {
+  border-color: color-mix(in srgb, var(--sd-accent) 55%, transparent);
+}
+.md-door:active {
+  transform: scale(0.99);
+}
+.md-door img {
+  width: 100%;
+  height: auto;
+}
+.md-door > span {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding: 0 1.25rem 1.4rem;
+}
+.md-door strong {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--sd-text-primary);
+}
+.md-door > span > .font-read {
+  max-width: 32rem;
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: var(--sd-text-secondary);
+}
+.md-door em {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 650;
+  color: var(--sd-accent);
+}
+@media (min-width: 48rem) {
+  .md-door {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+  .md-door > span {
+    padding: 1.5rem 2rem 1.5rem 0;
   }
 }
