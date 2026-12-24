@@ -60,6 +60,15 @@ export type Model3D = {
   shards?: { file: string; pieces: number; inner: string };
   /** Hangs in the air instead of standing on the floor. */
   float?: boolean;
+  /** It has bump and shine pictures as well as its paint, as in the game. */
+  surface?: boolean;
+  /** How bright a room its polished metal reflects (the stage's is 0.45). */
+  gleam?: number;
+  /** A bow's string, drawn in light: its two ends, in the model's units. */
+  string?: {
+    top: readonly [number, number, number];
+    bottom: readonly [number, number, number];
+  };
   /** A later version of this one, with a page of its own. */
   next?: { href: string; line: string; go: string };
 };
@@ -95,21 +104,23 @@ export const models: Model3D[] = [
   {
     slug: 'oni',
     set: 'lantern',
+    surface: true,
     kind: 'character',
     name: 'Red Oni',
     role: 'The first boss',
     about:
-      'An oni is a horned ogre from Japanese folklore. This one guards the middle of the temple with a spiked club. The same shape with blue paint is the last boss.',
-    triangles: 19967,
+      'An oni is a horned ogre from Japanese folklore. This one waits in a den inside the mountain, with a spiked club. The same shape with blue paint is the next boss.',
+    triangles: 23999,
     bones: 65,
     paint: 2048,
-    kb: 2058,
+    kb: 2323,
     cost: '$2.25: $1.20 for the shape, 25 cents for the skeleton, 80 cents for eight stock moves. The acted moves were free.',
     made: [
       'He was the first model I made this way, as a test of the whole chain: drawing, shape, skeleton, moves, game.',
       'One sheet showing him from four sides is no use to the 3D tool, because he stands a little differently in each view. Two separate pictures, front and back, in the same stiff pose, worked.',
       'The only stock attack is a plain sword swing, so his real attacks come from a free library of acted moves.',
       'The Blue Oni is not a second model. A short script recoloured the paint.',
+      'His skin came later. Two more pictures, made by script for nothing, add the creases, the pores and the shine. The iron shackles on his wrists are built in code and hung from his forearm bones.',
     ],
     drawing:
       'The Red Oni drawn from the front, arms held out from his sides, on a plain grey background.',
@@ -139,21 +150,23 @@ export const models: Model3D[] = [
   {
     slug: 'ko_oni',
     set: 'lantern',
+    surface: true,
     kind: 'character',
     name: 'Ko-oni',
     role: 'The small one that runs at you',
     about:
-      'A little oni, and the most common thing in the temple. Some charge with a club. Others hang back and throw fire.',
-    triangles: 12551,
+      'A little oni, and the one you meet most. Some charge with a club. Others hang back and throw fire.',
+    triangles: 15575,
     bones: 65,
     paint: 2048,
-    kb: 1112,
+    kb: 1593,
     cost: '$1.85 for the shape, the skeleton and the stock moves.',
     made: [
       'After playing an early build I asked for more two-legged yokai, and three were made the same day: this one, the kappa and the tengu.',
       'Two legs is the practical choice as well. The 3D tool gives a two-legged character a full set of stock moves, and a four-legged one only a walk.',
       'The hunched scurry is on purpose. It is a different recording from the upright run, and it reads as a small thing in a hurry.',
       'The red one is the tougher version: the same shape, bigger, with twice the health.',
+      'Its jab, kick, backhand, claw rake and pounce are the Red Oni’s own recordings. I asked for more attacks, and the two share a skeleton, so the little one could borrow them.',
     ],
     drawing:
       'The small blue oni drawn from the front, arms out, on a plain grey background.',
@@ -164,6 +177,11 @@ export const models: Model3D[] = [
       M('scurry', 'Scurry'),
       M('attack', 'Club attack'),
       M('smash', 'Overhead smash'),
+      M('jab', 'Jab'),
+      M('kick', 'Kick'),
+      M('backhand', 'Backhand'),
+      M('rake', 'Claw rake'),
+      M('pounce', 'Pounce'),
       M('cast', 'Throw fire'),
       M('hit', 'Take a hit'),
       M('blown_back', 'Blown back'),
@@ -174,6 +192,7 @@ export const models: Model3D[] = [
   {
     slug: 'kappa',
     set: 'lantern',
+    surface: true,
     kind: 'character',
     name: 'Kappa',
     role: 'Fast, and it jumps',
@@ -182,12 +201,14 @@ export const models: Model3D[] = [
     triangles: 12378,
     bones: 65,
     paint: 2048,
-    kb: 876,
+    kb: 1368,
     cost: '$1.85 for the shape, the skeleton and the stock moves.',
     made: [
       'Made in the same batch as the ko-oni and the tengu, from a front and a back picture.',
       'Its leap had a bug that was in the game, not the model. It jumped on the spot, because a line of code further down cancelled its speed every frame.',
       'The violet one is the tougher version, recoloured by script.',
+      'It looks wet because it has a clear coat over the paint, like varnish. It lives in water, so it should shine.',
+      'It borrows moves too: the jab, kick, spin and backhand are the Red Oni’s, and the throw is the ko-oni’s. The kappa throws a ball of pond water.',
     ],
     drawing:
       'The kappa drawn from the front, arms out, on a plain grey background.',
@@ -198,6 +219,11 @@ export const models: Model3D[] = [
       M('scurry', 'Scurry'),
       M('leap', 'Leap'),
       M('swipe', 'Claw swipe'),
+      M('jab', 'Jab'),
+      M('kick', 'Kick'),
+      M('spin', 'Spin'),
+      M('backhand', 'Backhand'),
+      M('cast', 'Throw water'),
       M('hit', 'Take a hit'),
       M('blown_back', 'Blown back'),
       T('fall', 'Fall'),
@@ -210,6 +236,7 @@ export const models: Model3D[] = [
   {
     slug: 'tengu',
     set: 'lantern',
+    surface: true,
     kind: 'character',
     name: 'Crow Tengu',
     role: 'Keeps its distance and throws spears',
@@ -218,7 +245,7 @@ export const models: Model3D[] = [
     triangles: 11947,
     bones: 65,
     paint: 2048,
-    kb: 1924,
+    kb: 2123,
     cost: '$1.85 for the shape, the skeleton and the stock moves. Repainting it cost nothing.',
     made: [
       'It came back from the 3D tool with no colour: the paint was a flat grey square. My note after playing was that it looked like an unfinished model.',
@@ -290,19 +317,21 @@ export const models: Model3D[] = [
   {
     slug: 'bow',
     set: 'lantern',
+    surface: true,
+    string: { top: [0, 0.683, 0.24], bottom: [0, -0.559, 0.24] },
     kind: 'weapon',
     name: 'Lantern Bow',
     role: 'Hold to draw, let go to loose',
     about:
-      'The hunter’s second weapon. The small lantern under the grip glows brighter as you draw.',
+      'One of the two weapons the hunter carries. The small lanterns under the grip glow brighter as you draw.',
     triangles: 13790,
     bones: 0,
     paint: 2048,
-    kb: 257,
+    kb: 548,
     cost: 'About 23 cents for six designs to pick from, then the shape.',
     made: [
       'I picked this from six designs, and asked for one change: move the lantern below the grip.',
-      'It has no skeleton and no string. The game draws the string as a line and bends the two limbs in code, so the model is one stiff piece.',
+      'It has no skeleton and no string. The game draws the string as a thread of light and bends the two limbs in code, so the model is one stiff piece. This page draws the string the same way.',
       'My first note was about how it sat on screen, not the model: the bow was angled off to the side. The hold was redone after looking at how other first-person games frame a drawn bow.',
     ],
     drawing:
@@ -314,9 +343,9 @@ export const models: Model3D[] = [
     set: 'lantern',
     kind: 'weapon',
     name: 'Shotgun',
-    role: 'The main weapon',
+    role: 'Retired from the game',
     about:
-      'Strong up close, weak far away. It fires ten pellets in the same pattern every time, so you can learn what a shot will do.',
+      'This was the main weapon until I took it out. The hunter carries only the bow and the sword now. It was strong up close and weak far away, and it fired twelve pellets in the same pattern every time.',
     triangles: 14053,
     bones: 0,
     paint: 2048,
@@ -324,7 +353,7 @@ export const models: Model3D[] = [
     cost: PROP_COST,
     made: [
       'One drawing, one shape. The model is the easy part of a gun.',
-      'Everything that makes it feel strong is outside the model: the kick, the pump, the sound, and how fast the damage falls off with distance.',
+      'Everything that made it feel strong was outside the model: the kick, the pump, the sound, and how fast the damage fell off with distance.',
     ],
     drawing:
       'The shotgun drawn side-on: a wooden stock and a red and black body.',
@@ -333,18 +362,21 @@ export const models: Model3D[] = [
   {
     slug: 'katana',
     set: 'lantern',
+    surface: true,
     kind: 'weapon',
     name: 'Katana',
     role: 'Right click',
     about: 'The hunter’s sword. One cut bursts a door.',
+    gleam: 1.5,
     triangles: 8602,
     bones: 0,
     paint: 2048,
-    kb: 155,
+    kb: 371,
     cost: PROP_COST,
     made: [
-      'The model is a blade and a hilt. The swing is not an animation file: the game moves the sword and both arms with code.',
+      'The model is a blade and a hilt. The swing is not an animation file: the game moves the sword and his arm with code.',
       'That swing took a few rounds. One of my notes was that the wrists bent weirdly.',
+      'Polished steel has almost no colour of its own. What you see on the blade is the room around it, so turn it and watch the light run along the edge.',
     ],
     drawing:
       'The katana drawn side-on: a red-wrapped hilt and a plain steel blade.',
@@ -357,7 +389,7 @@ export const models: Model3D[] = [
     name: 'Rifle',
     role: 'Cut from the game',
     about:
-      'The first gun the hunter had. After about a week of playing I asked for it to be removed. The shotgun and the bow stayed.',
+      'The first gun the hunter had. After about a week of playing I asked for it to be removed. The shotgun followed it five days later, and that left the bow and the sword.',
     triangles: 13956,
     bones: 0,
     paint: 2048,
@@ -397,18 +429,18 @@ export const models: Model3D[] = [
     set: 'lantern',
     kind: 'weapon',
     name: 'Hunter’s arms',
-    role: 'All you ever see of yourself',
+    role: 'The first hands, now retired',
     about:
-      'In a first-person game you never see your own body, only your hands. So the hunter is two gloved fists and two forearms, and nothing else was built.',
+      'These were the hunter’s first hands: two gloved fists and two forearms, and nothing else was built. A new hand with working fingers has replaced them, and he has legs and boots now too.',
     triangles: 17254,
     bones: 0,
     paint: 2048,
     kb: 241,
     cost: PROP_COST,
     made: [
-      'One arm was drawn and modelled, the left. A script cut it into a fist and a forearm, then mirrored both to make the right. The game puts the four pieces where the weapon needs them; here they are laid out as two arms.',
+      'One arm was drawn and modelled, the left. A script cut it into a fist and a forearm, then mirrored both to make the right. The game put the four pieces where the weapon needed them; here they are laid out as two arms.',
       'The green bar in the drawing is a stand-in for whatever the hand will hold. The script deletes it, which leaves the fist hollow, so a sword hilt or a bow can run through it.',
-      'The hand and the forearm are separate pieces so the game can bend the wrist. There are no finger bones: the fist never opens.',
+      'The hand and the forearm are separate pieces so the game could bend the wrist. There are no finger bones: the fist never opens.',
     ],
     drawing:
       'A gloved left arm in red and gold armour, its fist closed around a plain green bar.',

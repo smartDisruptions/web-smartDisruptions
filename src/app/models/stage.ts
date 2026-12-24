@@ -66,8 +66,14 @@ export type LoadOptions = {
   /** The file's size, for the progress bar when the server sends no length. */
   bytes: number;
   float?: boolean;
+  /** How bright a room its polished metal reflects; 0.45 is the stage's. */
+  gleam?: number;
+  /** A bow's string of light: its two ends, in the model's own units. */
+  string?: { top: Triple; bottom: Triple };
   onProgress?: (fraction: number) => void;
 };
+
+type Triple = readonly [number, number, number];
 
 export type ShardOptions = { url: string; inner: string };
 
@@ -111,6 +117,9 @@ export class Stage {
   private paints = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
   private firstMap: THREE.Texture | null = null;
   private skinMap: THREE.Texture | null = null;
+  /** The body's own materials as they load, for turning the surface off. */
+  private surfaces = new Map<THREE.MeshPhysicalMaterial, Surface>();
+  private string: THREE.Mesh | null = null;
   private box = new THREE.Box3();
   private points: Partial<Record<FocusName, THREE.Vector3>> = {};
   private handBone: THREE.Object3D | null = null;
@@ -316,9 +325,14 @@ export class Stage {
       this.paints.set(m, m.material);
       for (const mat of asList(m.material)) {
         const std = mat as THREE.MeshStandardMaterial;
-        if (std.map) {
-          std.map.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
-          this.firstMap ??= std.map;
+        const sharp = this.renderer.capabilities.getMaxAnisotropy();
+        for (const map of texturesOf(std)) map.anisotropy = sharp;
+        if (std.map && !isWorn(std)) this.firstMap ??= std.map;
+        // Polished metal has no colour of its own, only what it reflects, and
+        // the room is kept dim. Give it a brighter one, as the game does.
+        if (opts.gleam && std.metalnessMap) {
+          std.envMap = this.scene.environment;
+          std.envMapIntensity = opts.gleam;
         }
       }
     });
@@ -374,6 +388,10 @@ export class Stage {
 
     this.buildOverlays();
     this.buildBones();
+    if (opts.string) {
+      this.string = lightString(opts.string.top, opts.string.bottom);
+      root.add(this.string);
+    }
     this.applyLook();
 
     // Frame it.
@@ -436,6 +454,9 @@ export class Stage {
     this.skinMap?.dispose();
     this.skinMap = null;
     this.firstMap = null;
+    for (const [mat, s] of this.surfaces) Object.assign(mat, s);
+    this.surfaces.clear();
+    this.string = null;
     if (this.shardRoot) disposeTree(this.shardRoot);
     this.shardRoot = null;
     this.shardWork = null;
@@ -554,7 +575,7 @@ export class Stage {
     const out: THREE.MeshStandardMaterial[] = [];
     for (const mat of this.paints.values())
       for (const one of asList(mat))
-        out.push(one as THREE.MeshStandardMaterial);
+        if (!isWorn(one)) out.push(one as THREE.MeshStandardMaterial);
     return out;
   }
 
@@ -574,6 +595,7 @@ export class Stage {
       }
       o.visible = whole && this.look !== 'paint';
     });
+    if (this.string) this.string.visible = this.look === 'paint';
     const bones = this.bonesOn && whole;
     if (this.boneLines) this.boneLines.visible = bones;
     if (this.boneDots) this.boneDots.visible = bones;
@@ -600,11 +622,39 @@ export class Stage {
     }
     const old = this.skinMap;
     this.skinMap = url ? map : null;
-    for (const mat of [...this.paintMaterials(), ...this.ghosts]) {
+    const ghosts = this.ghosts.filter((g) => !isWorn(g));
+    for (const mat of [...this.paintMaterials(), ...ghosts]) {
       (mat as THREE.MeshStandardMaterial).map = map;
       mat.needsUpdate = true;
     }
     old?.dispose();
+    this.invalidate();
+  }
+
+  /** With its bumps and shine, or with the colour alone, the way it came
+      from the 3D tool. */
+  setSurface(on: boolean) {
+    for (const one of this.paintMaterials()) {
+      const mat = one as THREE.MeshPhysicalMaterial;
+      if (!this.surfaces.has(mat)) {
+        if (on) continue;
+        this.surfaces.set(mat, {
+          normalMap: mat.normalMap,
+          roughnessMap: mat.roughnessMap,
+          metalnessMap: mat.metalnessMap,
+          aoMap: mat.aoMap,
+          emissiveMap: mat.emissiveMap,
+          emissiveIntensity: mat.emissiveIntensity,
+          roughness: mat.roughness,
+          metalness: mat.metalness,
+          ...(mat.isMeshPhysicalMaterial ? { clearcoat: mat.clearcoat } : {}),
+        });
+      }
+      const own = this.surfaces.get(mat)!;
+      Object.assign(mat, on ? own : { ...own, ...COLOUR_ONLY });
+      if (!on && mat.isMeshPhysicalMaterial) mat.clearcoat = 0;
+      mat.needsUpdate = true;
+    }
     this.invalidate();
   }
 
@@ -971,13 +1021,98 @@ export class Stale extends Error {
 
 const asList = <T>(x: T | T[]): T[] => (Array.isArray(x) ? x : [x]);
 
+/** Something the model wears (shackles, rope): not part of its paint. */
+const isWorn = (mat: THREE.Material) => mat.name.startsWith('wear');
+
+type Surface = Pick<
+  THREE.MeshStandardMaterial,
+  | 'normalMap'
+  | 'roughnessMap'
+  | 'metalnessMap'
+  | 'aoMap'
+  | 'emissiveMap'
+  | 'emissiveIntensity'
+  | 'roughness'
+  | 'metalness'
+> & { clearcoat?: number };
+
+const COLOUR_ONLY: Surface = {
+  normalMap: null,
+  roughnessMap: null,
+  metalnessMap: null,
+  aoMap: null,
+  emissiveMap: null,
+  emissiveIntensity: 0,
+  roughness: 0.8,
+  metalness: 0,
+};
+
+const texturesOf = (mat: THREE.MeshStandardMaterial) =>
+  [
+    mat.map,
+    mat.normalMap,
+    mat.roughnessMap,
+    mat.metalnessMap,
+    mat.aoMap,
+    mat.emissiveMap,
+  ].filter((t) => t !== null);
+
+/**
+ * The bow's string. In the game it is light and not a rod: a strip that
+ * turns its face to the eye, with a hot thread in a soft glow. (Blended
+ * plainly here, not added on, so it shows on the light theme's paper too.)
+ */
+function lightString(top: Triple, bottom: Triple) {
+  const half = 0.014;
+  const geo = new THREE.PlaneGeometry(half * 2, 1, 1, 12);
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    uniforms: {
+      a: { value: new THREE.Vector3(...bottom) },
+      b: { value: new THREE.Vector3(...top) },
+    },
+    vertexShader: /* glsl */ `
+      uniform vec3 a;
+      uniform vec3 b;
+      varying float across;
+      varying float along;
+      void main() {
+        along = position.y + 0.5;
+        across = position.x;
+        vec3 p = mix(a, b, along);
+        vec3 eye = (inverse(modelMatrix) * vec4(cameraPosition, 1.0)).xyz;
+        vec3 side = normalize(cross(b - a, eye - p));
+        gl_Position = projectionMatrix * modelViewMatrix
+          * vec4(p + side * across, 1.0);
+      }`,
+    fragmentShader: /* glsl */ `
+      varying float across;
+      varying float along;
+      void main() {
+        float y = abs(across);
+        float core = exp(-pow(y / 0.0017, 2.0));
+        float glow = exp(-y / 0.0036) * (1.0 - smoothstep(0.009, 0.014, y));
+        float ends = smoothstep(0.0, 0.03, along) * smoothstep(1.0, 0.97, along);
+        vec3 c = mix(vec3(1.0, 0.62, 0.16), vec3(1.0, 0.95, 0.8), core);
+        gl_FragColor = vec4(c, max(core, glow * 0.7) * ends);
+      }`,
+  });
+  const strip = new THREE.Mesh(geo, mat);
+  strip.frustumCulled = false;
+  strip.renderOrder = 3;
+  return strip;
+}
+
 function disposeTree(root: THREE.Object3D) {
   root.traverse((o) => {
     const m = o as THREE.Mesh;
     if (!m.isMesh) return;
     m.geometry.dispose();
     for (const mat of asList(m.material)) {
-      (mat as THREE.MeshStandardMaterial).map?.dispose();
+      for (const map of texturesOf(mat as THREE.MeshStandardMaterial))
+        map?.dispose();
       mat.dispose();
     }
   });

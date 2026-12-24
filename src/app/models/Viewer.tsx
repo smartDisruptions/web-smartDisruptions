@@ -67,7 +67,7 @@ function caption(step: Step, m: Model3D): string {
     case 'shape':
       return `Under the paint is a hollow shell made of ${tris} flat triangles. Nothing on it is truly curved: small triangles only look curved from a distance. More triangles make a smoother shape, and more work for the computer.`;
     case 'paint':
-      return `The colour is one flat picture, ${num.format(m.paint)} pixels square, wrapped around the shell like the label on a tin. That is the picture in the corner. It looks scrambled because the shell was cut into small patches so it could lie flat.${m.skins ? ' Swap the picture and the same shape becomes a different character.' : ''}`;
+      return `The colour is one flat picture, ${num.format(m.paint)} pixels square, wrapped around the shell like the label on a tin. That is the picture in the corner. It looks scrambled because the shell was cut into small patches so it could lie flat.${m.skins ? ' Swap the picture and the same shape becomes a different character.' : ''}${m.surface ? ' Two more pictures, laid out the same way, say where it is bumpy and where it shines. Press “Colour only” to see it without them.' : ''}`;
     case 'bones':
       return m.bones
         ? `Inside is a skeleton of ${m.bones} bones. Nobody moves ${tris} triangles by hand. Each patch of the shell is tied to the bones nearest it, and follows them.`
@@ -98,6 +98,7 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [skin, setSkin] = useState(0);
+  const [surface, setSurface] = useState(true);
   const [spin, setSpin] = useState(false);
   const [focus, setFocus] = useState<FocusName | null>('whole');
   const [broken, setBroken] = useState(0);
@@ -221,6 +222,7 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
     setProgress(0);
     setInfo(null);
     setSkin(0);
+    setSurface(true);
     setBroken(0);
     setFocus('whole');
     setFailed((f) => (f === 'file' ? null : f));
@@ -229,6 +231,8 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
       url: modelFile(model, `${model.slug}.glb`),
       bytes: model.kb * 1024,
       float: model.float,
+      gleam: model.gleam,
+      string: model.string,
       onProgress: (p) => !dead && setProgress(p),
     })
       .then((got) => {
@@ -284,6 +288,11 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
     // drawSheet reads refs only
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [skin, loaded, model]);
+
+  useEffect(() => {
+    if (!loaded || !model.surface) return;
+    stage.current?.setSurface(surface || step !== 'paint');
+  }, [surface, step, loaded, model]);
 
   useEffect(() => {
     if (!loaded || !model.shards) return;
@@ -569,6 +578,26 @@ export default function Viewer({ perch }: { perch?: ReactNode }) {
                     {sk.label}
                   </button>
                 ))}
+              </div>
+            ) : null}
+            {step === 'paint' && model.surface ? (
+              <div className="md-chips" role="group" aria-label="Surface">
+                <button
+                  type="button"
+                  className="md-chip"
+                  aria-pressed={surface}
+                  onClick={() => setSurface(true)}
+                >
+                  Bumps and shine
+                </button>
+                <button
+                  type="button"
+                  className="md-chip"
+                  aria-pressed={!surface}
+                  onClick={() => setSurface(false)}
+                >
+                  Colour only
+                </button>
               </div>
             ) : null}
             {step === 'break' && model.shards ? (
