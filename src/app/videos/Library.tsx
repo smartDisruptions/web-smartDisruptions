@@ -411,7 +411,7 @@ export default function Library({ perch }: { perch?: ReactNode }) {
                     kind="captions"
                     src={videoFile(v, 'captions.vtt')}
                     srcLang="en"
-                    label="Lyrics"
+                    label={v.kind === 'music-video' ? 'Lyrics' : 'Captions'}
                   />
                 ) : null}
               </video>
