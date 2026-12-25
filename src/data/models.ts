@@ -110,10 +110,10 @@ export const models: Model3D[] = [
     role: 'The first boss',
     about:
       'An oni is a horned ogre from Japanese folklore. This one waits in a den inside the mountain, with a spiked club. The same shape with blue paint is the next boss.',
-    triangles: 23999,
+    triangles: 25663,
     bones: 65,
     paint: 2048,
-    kb: 2323,
+    kb: 2340,
     cost: '$2.25: $1.20 for the shape, 25 cents for the skeleton, 80 cents for eight stock moves. The acted moves were free.',
     made: [
       'He was the first model I made this way, as a test of the whole chain: drawing, shape, skeleton, moves, game.',
@@ -121,6 +121,7 @@ export const models: Model3D[] = [
       'The only stock attack is a plain sword swing, so his real attacks come from a free library of acted moves.',
       'The Blue Oni is not a second model. A short script recoloured the paint.',
       'His skin came later. Two more pictures, made by script for nothing, add the creases, the pores and the shine. The iron shackles on his wrists are built in code and hung from his forearm bones.',
+      'The shape tool only modelled what shows, so he had no back under the tiger skin, and you could see right through him when he bent over. A script now measures the space inside his clothes and fills it with a torso.',
     ],
     drawing:
       'The Red Oni drawn from the front, arms held out from his sides, on a plain grey background.',
