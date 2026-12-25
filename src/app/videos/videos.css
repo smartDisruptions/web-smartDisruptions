@@ -84,6 +84,117 @@
   text-wrap: pretty;
 }
 
+/* ── The marquee: Perimeter's theater ───────────────────────────────────── */
+/* An object, like Kiru: a red curtain is the same in both themes, so its
+   colours are its own. The words sit on the curtain with a shade behind them
+   (cream on the shaded cloth is 7:1 or better). */
+.vd-marquee {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  min-height: 21rem;
+  margin-top: 1.5rem;
+  border-radius: 22px;
+  background: #3a0709;
+  color: #f7ebd8;
+}
+.vd-marquee picture {
+  display: contents;
+}
+.vd-marquee img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.vd-marquee::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    75% 80% at 50% 54%,
+    rgb(30 3 4 / 0.66),
+    rgb(30 3 4 / 0.3) 70%,
+    transparent
+  );
+}
+.vd-marquee-copy {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 5.25rem 1.25rem 1.5rem;
+  text-align: center;
+}
+.vd-marquee-h {
+  font-size: clamp(2.3rem, 10vw, 4.6rem);
+  line-height: 1;
+  text-shadow: 0 3px 22px rgb(30 0 0 / 0.7);
+}
+.vd-marquee-line {
+  max-width: 28rem;
+  font-size: clamp(1.02rem, 3.6vw, 1.2rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.vd-marquee-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 1.25rem;
+  margin-top: 0.5rem;
+}
+.vd-marquee-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding-inline: 1.75rem;
+  border-radius: 999px;
+  background: #f7ebd8;
+  color: #2a0606;
+  font-weight: 750;
+  box-shadow: 0 8px 26px rgb(30 0 0 / 0.55);
+  transition: scale 0.2s;
+}
+.vd-marquee-btn:active {
+  scale: 0.97;
+}
+.vd-marquee-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+.vd-marquee a:focus-visible {
+  outline-color: #ffd9a0;
+}
+.vd-marquee-meta {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) {
+  .vd-marquee-btn:hover {
+    background: #fff;
+  }
+}
+@media (min-width: 64rem) {
+  .vd-marquee {
+    min-height: 26rem;
+    margin-top: 2rem;
+  }
+  .vd-marquee-copy {
+    padding-top: 7rem;
+  }
+}
+
 /* ── The room ───────────────────────────────────────────────────────────── */
 /* Kiru sits on the screen's top edge, so the room leaves him headroom. */
 .vd-room {

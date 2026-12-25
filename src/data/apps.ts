@@ -1650,6 +1650,34 @@ export const apps: App[] = [
       ],
     },
   },
+  {
+    slug: 'perimeter',
+    name: 'Perimeter',
+    description:
+      'One science fiction story in three short films. Two pilots guard a giant ring station, and learn too late what it is for.',
+    longDescription:
+      'Perimeter is six and a half minutes long, told in three episodes, each in its own style. It plays in a theater of its own: the curtain opens, the house lights go down, and when one episode ends the next is offered on the screen.',
+    thumbnailUrl: '/images/apps/perimeter-thumbnail.webp',
+    screenshotUrls: [
+      '/images/apps/perimeter-1.webp',
+      '/images/apps/perimeter-2.webp',
+      '/images/apps/perimeter-3.webp',
+    ],
+    techStack: ['Blender', 'Python', 'JavaScript', 'FFmpeg', 'ElevenLabs'],
+    category: 'Film',
+    status: 'live',
+    outcomes: [
+      'Episode 1, Black Box: an interrogation told backwards, printed like a graphic novel.',
+      'Episode 2, Unbroken: the flight itself, as one camera move with no visible cut.',
+      'Episode 3, Still Warm: what comes right after, seen through one pilot’s eyes.',
+      'The room takes its light from the film on the screen.',
+      'Captions, keyboard controls, lighter copies for slow connections, and a warning at the door for the flashing images.',
+    ],
+    buildDate: '2026-12',
+    hasFullBreakdown: false,
+    buildPlanAvailable: false,
+    liveUrl: '/perimeter',
+  },
 ];
 
 export function getAppBySlug(slug: string): App | undefined {

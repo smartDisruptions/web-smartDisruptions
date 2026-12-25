@@ -323,7 +323,7 @@ const siteCards: WorkCard[] = projects
  */
 const appCards: WorkCard[] = apps
   .filter((a) => !FEATURED_IDS.has(a.slug) && a.status === 'live' && a.liveUrl)
-  .filter((a) => a.slug !== 'samurai-kitchen')
+  .filter((a) => a.slug !== 'samurai-kitchen' && a.category !== 'Film')
   .map((a) => ({
     id: a.slug,
     kind:

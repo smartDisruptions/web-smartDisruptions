@@ -5,7 +5,7 @@ They are copies of Google Fonts families, all under the SIL Open Font License
 1.1 (https://openfontlicense.org): Alegreya, Alegreya Sans, Atkinson
 Hyperlegible, Bebas Neue, Bricolage Grotesque, Bungee, Bungee Shade, Caveat,
 Chakra Petch, Dela Gothic One, Fraunces, Gochi Hand, IBM Plex Mono, IBM Plex
-Sans, Inter, JetBrains Mono, Martian Mono, Monoton, Nunito, Playfair Display,
+Sans, Inter, JetBrains Mono, Jost, Martian Mono, Monoton, Nunito, Playfair Display,
 Share Tech Mono, Silkscreen, Unbounded and Zen Kaku Gothic New. Each family
 keeps its own copyright and license; the site's LICENSE does not cover them.
 

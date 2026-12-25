@@ -208,8 +208,8 @@ export const counts = {
 /**
  * The wall's chips, besides All (Josh, 2026-10-26). Other media (Josh,
  * 2026-11-17) holds what is neither a website, an app nor a game: Kiru, the
- * character, and the Videos page. The receipt still counts only websites,
- * apps and games, so neither adds to it.
+ * character, the Videos page and Perimeter, a series of short films. The receipt still counts only websites,
+ * apps and games, so none of them adds to it.
  */
 export type WorkKind = 'games' | 'apps' | 'websites' | 'media';
 
@@ -218,7 +218,7 @@ const MEDIA_SLUGS = new Set(['kiru']);
 
 /**
  * Other media that isn't one of the four: the Videos page, which isn't an
- * app but is on the wall all the same (Josh, 2026-11-17).
+ * app but is on the wall all the same (Josh, 2026-11-17), and Perimeter.
  */
 const otherMedia: WallItem[] = [
   {
@@ -228,6 +228,15 @@ const otherMedia: WallItem[] = [
     href: '/videos',
     src: '/images/websites/videos.webp',
     mark: markFor('videos'),
+    groups: ['media'],
+  },
+  {
+    key: 'perimeter',
+    name: 'Perimeter',
+    kind: 'Three short films',
+    href: '/built/perimeter',
+    src: '/images/apps/perimeter-thumbnail.webp',
+    mark: markFor('perimeter'),
     groups: ['media'],
   },
 ];

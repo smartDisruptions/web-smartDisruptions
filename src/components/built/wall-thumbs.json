@@ -67,6 +67,10 @@
     "thumb": "/images/wall/apps-patchs-beats-thumbnail.webp",
     "hash": "f81097d1cf42"
   },
+  "/images/apps/perimeter-thumbnail.webp": {
+    "thumb": "/images/wall/apps-perimeter-thumbnail.webp",
+    "hash": "edbbaea5873a"
+  },
   "/images/apps/pomodoro-thumbnail.webp": {
     "thumb": "/images/wall/apps-pomodoro-thumbnail.webp",
     "hash": "3218ae44e02a"

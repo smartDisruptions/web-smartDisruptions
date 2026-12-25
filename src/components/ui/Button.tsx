@@ -46,7 +46,8 @@ export default function Button({
     } ${className}`.trim();
 
   // Past designs under /archive, the single-file games under /games/<name>,
-  // the demos under /demo/<name> and Kiru's two cast pages are plain files
+  // the demos under /demo/<name>, the Perimeter theater and Kiru's two cast
+  // pages are plain files
   // with their own scripts, not pages of this app: open them with a full page
   // load, never the router. The router would also prefetch them, and a
   // prefetch of a plain file is a 404 (a wasted request and a console error
@@ -54,7 +55,8 @@ export default function Button({
   if (
     href &&
     !disabled &&
-    (href.startsWith('/archive/') ||
+    (href === '/perimeter' ||
+      href.startsWith('/archive/') ||
       href.startsWith('/games/') ||
       href.startsWith('/demo/') ||
       href.startsWith('/kiru/cast') ||

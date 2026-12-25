@@ -230,6 +230,7 @@ export const KANJI: KanjiEntry[] = [
     places: [
       p('About: Maintain', '/about'),
       p('Neo Dojo Survivors', '/built/neo-dojo-survivors'),
+      p('Perimeter', '/built/perimeter'),
       p('Market Storm: the ARKG report', ARKG),
     ],
   },

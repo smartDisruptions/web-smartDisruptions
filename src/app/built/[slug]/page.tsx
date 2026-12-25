@@ -471,6 +471,7 @@ function ProjectPage({ project }: { project: Project }) {
 function AppPage({ app }: { app: App }) {
   const frame = frameFor(app.thumbnailUrl, 'web-app');
   const game = GAME_SLUGS.includes(app.slug);
+  const film = app.category === 'Film';
   const how = getHowBuilt(app.slug);
   return (
     <div className="bt pb-16">
@@ -498,7 +499,7 @@ function AppPage({ app }: { app: App }) {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {app.liveUrl && (
               <Button href={app.liveUrl} size="lg">
-                {game ? 'Play' : 'Try it'}
+                {game ? 'Play' : film ? 'Enter the theater' : 'Try it'}
                 <IconExternal size={17} />
               </Button>
             )}
@@ -582,7 +583,7 @@ function AppPage({ app }: { app: App }) {
             <div className="bt-details mt-14 sm:mt-20">
               <RevealOnScroll className="sd-sheet p-6 sm:p-8">
                 <h2 className="font-display text-2xl text-[var(--sd-pen-ink)]">
-                  What it does
+                  {film ? 'What it is' : 'What it does'}
                 </h2>
                 <ul className="bt-bullets font-read mt-5 max-w-[62ch] text-[1.05rem] leading-[1.7] text-text-secondary">
                   {app.outcomes.map((outcome) => (
