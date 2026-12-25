@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Kiru from '@/components/kiru/Kiru';
 import LearnCard from '@/components/LearnCard';
 import Kanji from '@/components/brand/Kanji';
@@ -124,6 +125,45 @@ export default function VideosPage() {
             says which Claude model made it, how, and what it cost.
           </p>
         </header>
+
+        {/* Perimeter has a theater of its own (public/perimeter, a static
+            page, so a plain link). It leads the page; the library below keeps
+            one card for it. */}
+        <section className="vd-marquee" aria-labelledby="vd-marquee-h">
+          <picture>
+            <source
+              media="(max-width: 39.99rem)"
+              srcSet="/images/perimeter/curtain-phone.webp"
+              width={900}
+              height={760}
+            />
+            <img
+              src="/images/perimeter/curtain.webp"
+              width={2040}
+              height={680}
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div className="vd-marquee-copy">
+            <h2 id="vd-marquee-h" className="vd-marquee-h font-display">
+              Perimeter
+            </h2>
+            <p className="vd-marquee-line">
+              One story in three short films, in a theater of its own.
+            </p>
+            <div className="vd-marquee-go">
+              <a href="/perimeter" className="vd-marquee-btn">
+                Enter the theater
+              </a>
+              <Link href="/built/perimeter" className="vd-marquee-more">
+                How it was built
+              </Link>
+            </div>
+            <p className="vd-marquee-meta">3 episodes · 6:29 · Opus 5.6</p>
+          </div>
+        </section>
 
         <Library perch={<Kiru pose="sit" />} />
 

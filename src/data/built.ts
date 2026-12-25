@@ -17,11 +17,16 @@ export const BUILT_COVERED = new Set<string>([
   ...Object.keys(PROJECT_APP_SLUGS),
 ]);
 
-/** The apps listed as "everything else": not a game, not one of the four. */
+/**
+ * The apps listed as "everything else": not a game, not one of the four, and
+ * not a film. Perimeter has a page here like any build, but nothing counts it
+ * as an app: it hangs with the wall's other media (about/work/data.ts).
+ */
 export const builtCatalogueApps = apps.filter(
   (app) =>
     !(GAME_SLUGS as readonly string[]).includes(app.slug) &&
-    !BUILT_COVERED.has(app.slug)
+    !BUILT_COVERED.has(app.slug) &&
+    app.category !== 'Film'
 );
 
 /**

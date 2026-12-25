@@ -149,6 +149,7 @@ export const skillGroups: SkillGroup[] = [
         plain:
           'Asking for work, then measuring whether it was any good instead of accepting it because it looks finished.',
         used: 'I asked for ten image templates and kept four. What settled it was rendering both versions side by side rather than arguing about them, and measuring an instinct instead of acting on it — I thought the type would look wrong on a phone, and measuring showed a card renders at 341 pixels there, where 69% of the words were unreadable. The six I cut had each cleared a quality bar the AI wrote for itself.',
+        apps: ['perimeter'],
         links: [
           {
             kind: 'code',

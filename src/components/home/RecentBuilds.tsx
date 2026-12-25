@@ -27,16 +27,16 @@ import { IconArrowRight } from '@/components/icons';
  */
 const RECENT = [
   {
+    slug: 'perimeter',
+    line: 'One science fiction story in three short films, in a theater of its own.',
+  },
+  {
     slug: 'seal-smack',
     line: 'Golf in Antarctica, played by a seal who smacks the ball with his tail.',
   },
   {
     slug: 'atlas-blitz',
     line: 'A phone game that drills every country and fact for a geography quiz.',
-  },
-  {
-    slug: 'patchs-beats',
-    line: 'A beat maker with drums, bells and gongs from Haiti, Nigeria and the Philippines.',
   },
 ].map(({ slug, line }) => {
   const app = getAppBySlug(slug);

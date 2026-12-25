@@ -73,6 +73,10 @@ export const SIZES: Record<string, readonly [number, number]> = {
   '/images/apps/king-of-the-pole-2.webp': [780, 1688],
   '/images/apps/king-of-the-pole-3.webp': [1600, 900],
   '/images/apps/king-of-the-pole-thumbnail.webp': [1200, 630],
+  '/images/apps/perimeter-1.webp': [1600, 900],
+  '/images/apps/perimeter-2.webp': [1600, 900],
+  '/images/apps/perimeter-3.webp': [1600, 900],
+  '/images/apps/perimeter-thumbnail.webp': [1200, 630],
   '/images/apps/seal-smack-1.webp': [1600, 900],
   '/images/apps/seal-smack-2.webp': [1600, 900],
   '/images/apps/seal-smack-3.webp': [1600, 900],
@@ -205,6 +209,7 @@ const MARKS: Record<string, string> = {
   arcade: '戯', // play, as in 遊戯: the Arcade
   kiru: '切', // his name: 切る, kiru, "to cut"
   videos: '影', // shadow, as in 撮影, filming: the Videos page's own kanji
+  perimeter: '守', // guard: the two pilots' job at the ring station
   'broom-blade': '遊', // play: chores turned into a game
   'samurai-kitchen': '侍', // samurai
   voltic: '雷', // thunder: "liquid lightning"

@@ -874,6 +874,37 @@ export const HOW_BUILT: Record<string, HowBuilt> = {
       { value: '99 sounds', label: 'Made with ElevenLabs for 5,791 credits' },
     ],
   },
+  perimeter: {
+    when: 'December 2026',
+    lede: 'I asked for one two-minute science fiction film. AI agents wrote the code that draws it; I watched every version, sent notes and picked. Five days later it was three episodes and a theater.',
+    steps: [
+      {
+        title: 'Three takes, two episodes',
+        body: 'I asked for three different versions and meant to keep one. Black Box and Unbroken worked so well back to back that they became episodes one and two.',
+      },
+      {
+        title: 'Every frame from code',
+        body: 'The ships, the station and the pilots are 3D scenes built and lit by scripts in Blender. The voices are ElevenLabs.',
+      },
+      {
+        title: 'I chose by looking',
+        body: 'Ten pilot designs, six flight suits, three camera styles for the last episode. Each came as a page of choices, side by side, and I picked one.',
+      },
+      {
+        title: 'A place to watch it',
+        body: 'Three episodes needed a room: a curtain, seats, and an ending that offers you the next one. It was tested on 20 screen sizes and played right through.',
+      },
+      {
+        title: 'Drawn again, sharper',
+        body: 'Last, I asked what would make it look more premium. Episodes two and three were redrawn in full HD with new light, the upgrades I picked from side-by-side tests.',
+      },
+    ],
+    snag: 'My first episode three didn’t work. Five versions were finished, and I liked none of them: they repeated what you already knew. We threw the story out and started again.',
+    numbers: [
+      { value: '5 days', label: 'From the first brief to three episodes in a theater' },
+      { value: '9.3k frames', label: 'Across the three films, credits included' },
+    ],
+  },
   'the-moon-pearl': {
     when: 'October to November 2026',
     lede: 'It replaced an earlier escape room whose story I found hard to follow. AI agents wrote the code; I played each version and gave notes.',

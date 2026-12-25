@@ -84,6 +84,16 @@ function pick(f: Filter): Video[] {
   if (f.sort === 'newest') list.sort((a, b) => b.date.localeCompare(a.date));
   return list;
 }
+/**
+ * Perimeter: three films that play in order in a theater of their own, so the
+ * library holds one card for all three, and it opens the theater instead of
+ * playing here. It shows when the finder would leave it (a code film by Opus
+ * 5.6, about a story) and is never in the queue or the tally.
+ */
+const showsTheater = (f: Filter) =>
+  (f.kind === 'all' || f.kind === 'code-film') &&
+  (f.maker === 'any' || f.maker === 'opus-5-6') &&
+  (f.topic === 'any' || f.topic === 'stories');
 const count = (f: Filter) =>
   videos.reduce((n, v) => n + (fits(v, f) ? 1 : 0), 0);
 
@@ -635,8 +645,38 @@ export default function Library({ perch }: { perch?: ReactNode }) {
             </div>
           </div>
 
-          {list.length ? (
+          {list.length || showsTheater(f) ? (
             <ol className="vd-wall" role="list">
+              {showsTheater(f) ? (
+                <li style={{ '--vt': 'vd-perimeter' } as CSSProperties}>
+                  <a href="/perimeter" className="vd-card sd-card">
+                    <span className="sr-only">Enter the theater: </span>
+                    <span className="vd-thumb">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- see below */}
+                      <img
+                        src="/images/perimeter/thumb.webp"
+                        width={640}
+                        height={360}
+                        alt=""
+                        decoding="async"
+                      />
+                      <Stamp id="code-film" />
+                      <span className="vd-len" aria-hidden="true">
+                        3 films
+                      </span>
+                    </span>
+                    <span className="vd-card-text">
+                      <span className="vd-title">Perimeter</span>
+                      <span className="vd-sub">In its theater &middot; Opus 5.6</span>
+                      <span className="sr-only">, three films</span>
+                      <span className="vd-card-line">
+                        Two pilots guard a giant ring station and learn too
+                        late what it is for.
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ) : null}
               {list.map((x) => (
                 <li
                   key={x.slug}

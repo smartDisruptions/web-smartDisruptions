@@ -16,10 +16,10 @@ const nextConfig: NextConfig = {
    * tracer packs all of public/ into every function that touches a post. The
    * video files pushed one of those past Vercel's 250 MB limit (277 MB,
    * 2026-11-16) and the deploy was refused. Nothing on the server reads these
-   * two folders: the CDN serves them.
+   * folders: the CDN serves them.
    */
   outputFileTracingExcludes: {
-    '/*': ['public/videos/**/*', 'public/films/**/*'],
+    '/*': ['public/videos/**/*', 'public/films/**/*', 'public/perimeter/**/*'],
   },
   /**
    * The service worker must never be cached, or a fix to it could take days
@@ -38,6 +38,7 @@ const nextConfig: NextConfig = {
         '/images/:path+',
         '/videos/:path+',
         '/films/:path+',
+        '/perimeter/:path+',
         '/models/:path+',
       ].map((source) => ({
         source,
@@ -69,6 +70,11 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [],
       afterFiles: [
+        // Perimeter: a movie theater that plays its three short films in
+        // order. One static page and its files in public/perimeter (built by
+        // theater/site.py in the film's own project). Linked from /videos and
+        // /built/perimeter.
+        { source: '/perimeter', destination: '/perimeter/index.html' },
         { source: '/archive/:name', destination: '/archive/:name/index.html' },
         { source: '/archive/:name/:a', destination: '/archive/:name/:a.html' },
         {
