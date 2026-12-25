@@ -5,6 +5,7 @@ import Kanji from '@/components/brand/Kanji';
 import SubscribeForm from '@/components/SubscribeForm';
 import BuildSections from '@/components/build/sections/BuildSections';
 import { shareMeta } from '@/lib/shareCard';
+import LearnFilm from './Film';
 import './learn.css';
 
 const TITLE = 'Learn to build, together — SmartDisruptions';
@@ -23,10 +24,11 @@ export const metadata: Metadata = {
 // /learn — the email splash. 学 ("learn") is the page kanji and Kiru waves you
 // in. Its first job is the form, and the cards under it answer "what am I
 // signing up for"; every promise here must stay true of what the list
-// actually sends (see /privacy). Then the three things the headline promises,
-// one section each: Build Websites, Build Apps, Build Games, each opening its
-// own page (src/components/build/sections; they were on the home page until
-// October 2026). Styles: ./learn.css (ln-*).
+// actually sends (see /privacy). Between the two, Not Yet, the video about
+// how a build gets made, plays on a press. Then the three things the headline
+// promises, one section each: Build Websites, Build Apps, Build Games, each
+// opening its own page (src/components/build/sections; they were on the home
+// page until October 2026). Styles: ./learn.css (ln-*).
 
 const GETS = [
   {
@@ -64,6 +66,8 @@ export default function LearnPage() {
         </p>
         <SubscribeForm source="site" cta="Learn with me" className="ln-form" />
       </section>
+
+      <LearnFilm />
 
       <section className="ln-gets" aria-label="What you get">
         <ol className="ln-list">
