@@ -60,6 +60,7 @@ export const topics = [
   { id: 'science', label: 'Science', say: 'science' },
   { id: 'math', label: 'Math', say: 'math' },
   { id: 'nature', label: 'Nature', say: 'nature' },
+  { id: 'filmmaking', label: 'Filmmaking', say: 'filmmaking' },
   { id: 'rhythm', label: 'Rhythm', say: 'rhythm' },
   { id: 'stories', label: 'Stories', say: 'stories' },
   { id: 'work', label: 'Work and AI', say: 'work and AI' },
@@ -223,9 +224,35 @@ const FABLE_FILM_STEPS: VideoStep[] = [
     body: 'Each film keeps a list of what it says and where that comes from, and a second list of what was sped up, enlarged or simplified so you can see it. Spots and Stripes went back once: the first cheetah was weakly drawn, so it was redrawn and the whole film was rendered again.',
   },
 ];
+/** How the Made You Look films were made: Fable 5.2 began them, Opus 5.6 finished them. */
+const MADE_YOU_LOOK_STEPS: VideoStep[] = [
+  {
+    title: 'The brief was films that fool you.',
+    body: 'I asked for educational films better than the last set, with more care in the picture, the editing and the sound. The answer was a series called Made You Look: each film plays a trick on you while it explains the trick.',
+  },
+  {
+    title: 'Two models made them.',
+    body: 'Claude Fable 5.2 chose the subjects and began all of them, one agent to a film, until it reached its usage limit. Claude Opus 5.6 took over the unfinished work, revised it and finished every film. They are filed under Opus 5.6 because it made the final cuts, and its name is on the commits.',
+  },
+  {
+    title: 'Code draws every frame.',
+    body: 'Each film has its own renderer or drawing program, written for it. There is no camera and no footage, and no image or video model was used.',
+  },
+  {
+    title: 'The music is code. The voice and the effects are not.',
+    body: 'Each score is composed in code on the same clock as the picture. The narrator and the sound effects are made with ElevenLabs. The sound is mixed in 5.1 surround, and this page plays the stereo mix, which is best on headphones.',
+  },
+  {
+    title: 'Every claim has a source.',
+    body: 'Each film keeps a list of what it says and where that comes from, and a second list of what was slowed down, enlarged or simplified so you can see it.',
+  },
+];
 /** What a narrated science film cost: the narrator's voice and nothing else. */
 const voiceCost = (credits: number) =>
   `About ${credits} ElevenLabs credits for the narrator’s voice. No image or video model was used.`;
+/** The same, for a film whose sound effects came from ElevenLabs too. */
+const voiceAndEffectsCost = (credits: number) =>
+  `About ${credits} ElevenLabs credits for the voice and the sound effects. No image or video model was used.`;
 
 /** In the order the library shows them when nothing is sorted. */
 /** How Fable 5.2 made the Seal Smack trailer. */
@@ -360,6 +387,29 @@ export const videos: Video[] = [
     ],
   },
   {
+    slug: 'the-room',
+    kind: 'code-film',
+    title: 'The Room',
+    line: 'Echoes build a cathedral in the dark. Then the lights come on.',
+    about:
+      'You start in the dark and still know the place is huge and made of stone. The film shows how two ears work that out, and how a film mixer fakes it with one dry handclap. Until the end, the only light comes from sound: stone, tile and snow show up where a wave has just touched them. Wear headphones.',
+    date: '2026-12-28',
+    seconds: 90,
+    maker: 'opus-5-6',
+    topics: ['science', 'filmmaking'],
+    dir: '/films/opus-5-6/the-room',
+    captions: true,
+    tint: ['#d2794b', '#cbbc52'],
+    cost: voiceAndEffectsCost(400),
+    facts: [
+      'Best on headphones',
+      'Every echo worked out from the shape of its room',
+      'Sound waves light the walls',
+      'One handclap, three rooms',
+    ],
+    steps: MADE_YOU_LOOK_STEPS,
+  },
+  {
     slug: 'little-green-men',
     kind: 'code-film',
     title: 'Little Green Men',
@@ -443,6 +493,29 @@ export const videos: Video[] = [
       '60 frames a second',
     ],
     steps: TRAILER_STEPS,
+  },
+  {
+    slug: 'the-score',
+    kind: 'code-film',
+    title: 'The Score',
+    line: 'A man walks down a corridor to a door. The same ten seconds play under four different scores.',
+    about:
+      'The picture never changes between the four plays, only the music. In the middle the film shows what the music did: tempo, major and minor, tension, low and high, and silence, all acted out in the light of the same corridor.',
+    date: '2026-12-28',
+    seconds: 96,
+    maker: 'opus-5-6',
+    topics: ['filmmaking'],
+    dir: '/films/opus-5-6/the-score',
+    captions: true,
+    tint: ['#d2814b', '#cbc352'],
+    cost: voiceAndEffectsCost(320),
+    facts: [
+      'Film noir, lit from behind one door',
+      'The same frames, four times',
+      'One eight-note theme in all four scores',
+      'Played on recordings of real orchestra players',
+    ],
+    steps: MADE_YOU_LOOK_STEPS,
   },
   {
     slug: 'spots-and-stripes',
@@ -530,6 +603,29 @@ export const videos: Video[] = [
     steps: OPUS_FILM_STEPS,
   },
   {
+    slug: 'the-color',
+    kind: 'code-film',
+    title: 'The Color',
+    line: 'A lemon on your screen is bright yellow, and there is almost certainly no yellow light in it.',
+    about:
+      'One unbroken move flies into a lemon until the picture breaks into bars of red, green and blue. Later the camera flies back out and the yellow returns in front of you. In between, the film shows why your eye accepts the trade, and why magenta has no wavelength of its own.',
+    date: '2026-12-28',
+    seconds: 90,
+    maker: 'opus-5-6',
+    topics: ['science', 'filmmaking'],
+    dir: '/films/opus-5-6/the-color',
+    captions: true,
+    tint: ['#2d51f1', '#e9d235'],
+    cost: voiceAndEffectsCost(420),
+    facts: [
+      'A still life, with every ray of light traced',
+      'The screen redrawn bar by bar',
+      'A white beam split one nanometre at a time',
+      'Red, green and blue each have an instrument',
+    ],
+    steps: MADE_YOU_LOOK_STEPS,
+  },
+  {
     slug: 'drift',
     kind: 'code-film',
     title: 'Drift',
@@ -551,6 +647,29 @@ export const videos: Video[] = [
       '12 poses a second, like stop motion',
     ],
     steps: FABLE_FILM_STEPS,
+  },
+  {
+    slug: 'the-foley',
+    kind: 'code-film',
+    title: 'The Foley',
+    line: 'A rider gallops through a storm to a door. Then you see what was really making the noise.',
+    about:
+      'The horse is a coconut, the thunder is a sheet of steel and the rain is bacon. Film sound people call this Foley, after Jack Foley of Universal. Halfway through, the film plays you two sets of hooves and only one is a horse. The sounds here were generated to match each prop. Nobody stood in a room with a coconut.',
+    date: '2026-12-28',
+    seconds: 94,
+    maker: 'opus-5-6',
+    topics: ['filmmaking'],
+    dir: '/films/opus-5-6/the-foley',
+    captions: true,
+    tint: ['#d2814b', '#4b7cd2'],
+    cost: voiceAndEffectsCost(530),
+    facts: [
+      'A storybook storm, then a lamplit studio',
+      'Each hoof lands on the frame you hear it',
+      'Two rooms you can hear: a wet hall and a dry booth',
+      'Every sound effect generated',
+    ],
+    steps: MADE_YOU_LOOK_STEPS,
   },
   {
     slug: 'learn-again',
