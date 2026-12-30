@@ -9,6 +9,7 @@
  *                              three may be, `paintSize` the paint
  *   bump     how strong the bumps are       metal    0 ignores the orm's blue
  *   wet      a clear coat, 0 to 1           wear     a file from wear_export.gd
+ *   torso    a file from torso.py: the body under the clothes
  *
  * What it wears goes on as extra meshes hung from the bones, named `wear-…`,
  * so the viewer can leave them alone when it swaps the model's paint.
@@ -75,6 +76,35 @@ if (o.wet) {
   const coat = doc.createExtension(KHRMaterialsClearcoat).createClearcoat();
   coat.setClearcoatFactor(o.wet).setClearcoatRoughnessFactor(0.12);
   skin.setExtension('KHR_materials_clearcoat', coat);
+}
+
+if (o.torso) {
+  const t = JSON.parse(await readFile(o.torso, 'utf8'));
+  const dressed = root.listNodes().find((n) => n.getSkin() && n.getMesh());
+  const joints = dressed.getSkin().listJoints();
+  const at = t.bones.map((b) =>
+    joints.findIndex((j) => j.getName().split(':').pop() === b)
+  );
+  if (at.includes(-1)) throw new Error(`no bone for ${t.bones}`);
+  const array = (type, data) =>
+    doc.createAccessor().setType(type).setArray(data).setBuffer(buffer);
+  const which = new Uint8Array(t.j.map((j) => at[j]));
+  const prim = doc
+    .createPrimitive()
+    .setMaterial(skin)
+    .setIndices(array('SCALAR', new Uint16Array(t.i)))
+    .setAttribute('POSITION', array('VEC3', new Float32Array(t.p)))
+    .setAttribute('NORMAL', array('VEC3', new Float32Array(t.n)))
+    .setAttribute('TEXCOORD_0', array('VEC2', new Float32Array(t.uv)))
+    .setAttribute('JOINTS_0', array('VEC4', which))
+    .setAttribute('WEIGHTS_0', array('VEC4', new Float32Array(t.w)));
+  const node = doc
+    .createNode('torso')
+    .setMesh(doc.createMesh('torso').addPrimitive(prim))
+    .setSkin(dressed.getSkin());
+  const parent = dressed.getParentNode();
+  if (parent) parent.addChild(node);
+  else root.listScenes()[0].addChild(node);
 }
 
 if (o.wear) {

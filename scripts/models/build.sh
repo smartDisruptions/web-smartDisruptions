@@ -20,7 +20,8 @@
 #    (dress.mjs): bumps, roughness and metal from the game's own pictures, a
 #    clear coat on the kappa, a glow picture for the bow's lanterns
 #    (bow_glow.py), and the shackles and ropes the game builds in code
-#    (wear_export.gd writes them to $WEAR first).
+#    (wear_export.gd writes them to $WEAR first). The Red Oni also gets the
+#    body he never had under his clothes (torso.py).
 # 2. Everything goes through `gltf-transform optimize`: meshopt geometry and
 #    animation, WebP paint (2048 for characters and weapons, 1024 for props).
 #    Simplify is off, so the triangle counts on the page are the real ones.
@@ -65,7 +66,9 @@ bake "$M/keeper/keeper.glb" "$WORK/keeper.glb" $(fbx "$M/keeper/mixamo" \
   bow:bow plead:plead relief:relief tell:tell worried:worried)
 
 opt "$WORK/keeper.glb" keeper 2048
-dress "$WORK/oni.glb" oni "$M/oni/oni" "\"metal\":0,\"wear\":\"$WEAR/oni.json\""
+"$B" -b --python scripts/models/torso.py -- "$WORK/oni.glb" "$WORK/oni_torso.json" >/dev/null
+dress "$WORK/oni.glb" oni "$M/oni/oni" \
+  "\"metal\":0,\"wear\":\"$WEAR/oni.json\",\"torso\":\"$WORK/oni_torso.json\""
 dress "$WORK/ko_oni.glb" ko_oni "$M/ko_oni/ko_oni" "\"metal\":0,\"wear\":\"$WEAR/ko_oni.json\""
 dress "$WORK/kappa.glb" kappa "$M/kappa/kappa" '"metal":0,"bump":1.1,"wet":0.75'
 dress "$WORK/tengu.glb" tengu "$M/tengu/tengu" '"metal":0,"bump":0.8'
