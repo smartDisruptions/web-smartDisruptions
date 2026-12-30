@@ -87,6 +87,122 @@
   text-align: left;
 }
 
+/* ── The film ───────────────────────────────────────────────────────────── */
+/* Not Yet: one still with a play button on it, and the player it hands over
+   to. The frame holds its shape from the first paint, so nothing below it
+   moves. The screen is night in both themes: it holds a film. The play button
+   is the primary-button vermilion, as on /videos. */
+.ln-watch {
+  max-width: 60rem;
+  margin: 0 auto 2.75rem;
+  padding: 0 1rem;
+}
+/* On a phone the line wraps, and centred it would leave its diamond behind. */
+@media (min-width: 40rem) {
+  .ln-watch {
+    text-align: center;
+  }
+}
+.ln-film {
+  margin-top: 1.25rem;
+  aspect-ratio: 16 / 9;
+  background: #05060c;
+}
+.ln-film video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #05060c;
+}
+.ln-film-start {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #05060c;
+  cursor: pointer;
+}
+.ln-film-start img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ln-film-start:focus-visible {
+  outline-offset: -4px;
+}
+.ln-film-label {
+  position: absolute;
+  left: clamp(0.75rem, 2.5vw, 1.5rem);
+  bottom: clamp(0.75rem, 2.5vw, 1.5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border-radius: 999px;
+  background: rgba(5, 6, 12, 0.86);
+  padding: 0.45rem 1.3rem 0.45rem 0.45rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+}
+.ln-film-time {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #d5d8e4;
+}
+.ln-film-play {
+  position: relative;
+  flex: none;
+  width: clamp(2.9rem, 7vw, 3.75rem);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: #d63a22;
+  transition: scale 0.2s ease;
+}
+.ln-film-play::after {
+  content: '';
+  position: absolute;
+  left: 39%;
+  top: 29%;
+  width: 34%;
+  height: 42%;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+@media (hover: hover) {
+  .ln-film-start:hover .ln-film-play {
+    scale: 1.06;
+  }
+}
+.ln-film-start:active .ln-film-play {
+  scale: 0.94;
+}
+/* On a phone the picture is small, so the label takes less of it. */
+@media (max-width: 39.99rem) {
+  .ln-film-label {
+    gap: 0.55rem;
+    padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+    font-size: 0.85rem;
+  }
+  .ln-film-time {
+    margin-top: 0.05rem;
+    font-size: 0.72rem;
+  }
+  .ln-film-play {
+    width: 2.25rem;
+  }
+}
+
 /* ── What you get ───────────────────────────────────────────────────────── */
 .ln-gets {
   max-width: 60rem;

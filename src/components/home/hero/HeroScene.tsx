@@ -142,8 +142,8 @@ export default function HeroScene() {
           <Button variant="primary" size="lg" href="/apps">
             See what I&apos;ve built
           </Button>
-          <Button variant="secondary" size="lg" href="/about">
-            How it works
+          <Button variant="secondary" size="lg" href="/learn">
+            Learn
           </Button>
         </div>
         <p
